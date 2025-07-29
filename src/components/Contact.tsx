@@ -7,77 +7,90 @@ const Contact: React.FC = () => {
   return (
     <section
       id="contact"
-      className="py-20 px-4 sm:px-6 md:px-8 bg-gradient-to-b from-[#1c1e22] to-[#23262b] w-full"
+      className="py-24 px-4 sm:px-6 md:px-8 bg-gradient-to-b from-[#1c1e22] to-[#23262b] w-full text-white font-['Playfair_Display']"
     >
       <div className="max-w-screen-xl mx-auto">
         {/* Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4 tracking-tight">
-            Contact Us
+        <div className="text-center mb-20">
+          <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">
+            Let's Connect
           </h2>
           <p className="text-gray-400 text-base md:text-lg max-w-2xl mx-auto">
-            Get in touch for photography sessions, 3D services, or collaborations. Let’s bring your ideas to life.
+            Have a project in mind or just want to say hello? Reach out to us through any of the options below — we're excited to collaborate with you.
           </p>
         </div>
 
         {/* Contact Info Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-20">
           {[
             {
               icon: <Phone className="text-sky-400 h-8 w-8 mb-4" />,
               title: 'Call Us',
-              info: '+985 123 7856',
+              info: '+919426665595',
+              link: 'tel:+9851237856',
             },
             {
               icon: <Mail className="text-sky-400 h-8 w-8 mb-4" />,
-              title: 'Email',
-              info: 'website.kerri@gmail.com',
+              title: 'Email Us',
+              info: 'kruenzstudio@gmail.com',
+              link: 'mailto:website.kerri@gmail.com',
             },
             {
               icon: <MapPin className="text-sky-400 h-8 w-8 mb-4" />,
-              title: 'Office',
-              info: '202, Grasselli Street, Conway',
+              title: 'Visit Office',
+              info: 'Navsari',
+              link: 'https://maps.google.com?q=202, Grasselli Street, Conway',
             },
-          ].map((item, idx) => (
-            <div
+          ].map(({ icon, title, info, link }, idx) => (
+            <a
               key={idx}
-              className="bg-white/5 backdrop-blur-lg rounded-2xl p-8 flex flex-col items-center text-center shadow-md hover:shadow-sky-500/10 transition-transform hover:scale-[1.03]"
+              href={link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-white/5 hover:bg-white/10 backdrop-blur-xl rounded-2xl p-8 flex flex-col items-center text-center transition-all duration-300 hover:scale-[1.03] shadow-lg hover:shadow-sky-600/10"
             >
-              {item.icon}
-              <h4 className="text-xl font-semibold text-white">{item.title}</h4>
-              <p className="text-gray-400 text-sm mt-2">{item.info}</p>
-            </div>
+              {icon}
+              <h4 className="text-xl font-semibold mt-2">{title}</h4>
+              <p className="text-gray-400 text-sm mt-2">{info}</p>
+            </a>
           ))}
         </div>
 
-        {/* QR Code Section - Compact */}
-        <div className="flex flex-col sm:flex-row justify-center items-center gap-6 sm:gap-12">
+        {/* QR Codes */}
+        <div className="flex flex-col sm:flex-row justify-center items-center gap-8">
           {[
             {
               img: whatsappQR,
-              alt: 'WhatsApp QR',
-              label: 'WhatsApp Contact',
+              alt: 'WhatsApp QR Code',
+              label: 'Chat with us on WhatsApp',
             },
             {
               img: instagramQR,
-              alt: 'Instagram QR',
-              label: 'Follow on Instagram',
+              alt: 'Instagram QR Code',
+              label: 'Follow us on Instagram',
             },
-          ].map((qr, idx) => (
+          ].map(({ img, alt, label }, idx) => (
             <div
               key={idx}
-              className="bg-white/5 backdrop-blur-lg p-5 rounded-2xl shadow-md hover:shadow-sky-500/10 transition-transform hover:scale-[1.03] text-center"
+              className="bg-white/5 hover:bg-white/10 backdrop-blur-xl p-6 rounded-2xl text-center transition-all duration-300 hover:scale-[1.03] shadow-lg hover:shadow-sky-600/10"
             >
               <img
-                src={qr.img}
-                alt={qr.alt}
-                className="w-36 h-36 sm:w-40 sm:h-40 mx-auto mb-3 rounded-xl shadow-md"
+                src={img}
+                alt={alt}
+                className="w-36 h-36 sm:w-40 sm:h-40 mx-auto mb-4 rounded-xl shadow-md"
               />
-              <p className="text-white text-lg font-medium">{qr.label}</p>
+              <p className="text-white text-lg font-medium">{label}</p>
             </div>
           ))}
         </div>
       </div>
+      
+      {/* Add the font import in a style tag */}
+      <style>
+        {`
+          @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+        `}
+      </style>
     </section>
   );
 };

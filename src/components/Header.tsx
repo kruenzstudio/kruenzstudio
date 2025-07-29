@@ -1,7 +1,16 @@
 import React, { useState } from 'react';
-import { Menu, X, ChevronDown, Camera } from 'lucide-react';
+import {
+  Menu,
+  X,
+  ChevronDown,
+  Instagram,
+  Linkedin,
+  Youtube
+} from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ServiceCategory } from '../App';
+import logo from '../assets/logo.png';
+import symbol from '../assets/Symbol.png';
 
 interface HeaderProps {
   onCategorySelect: (category: ServiceCategory) => void;
@@ -12,41 +21,41 @@ const Header: React.FC<HeaderProps> = ({ onCategorySelect }) => {
   const [isMobileServiceOpen, setIsMobileServiceOpen] = useState(false);
 
   return (
-    <nav className="fixed top-0 left-0 w-full z-50 bg-black/70 backdrop-blur-md shadow-md transition-all duration-300">
+    <nav className="fixed top-0 left-0 w-full z-50 bg-black/70 backdrop-blur-md shadow-md transition-all duration-300 font-playfair">
       <div className="max-w-screen-2xl mx-auto px-4">
         <div className="flex justify-between items-center h-20">
-          {/* Logo */}
-          <div className="flex items-center space-x-3">
-            <Camera className="h-10 w-10 text-white" />
-            <span
-              className="text-3xl text-white font-bold tracking-wide"
-              style={{ fontFamily: 'Pacifico, cursive' }}
-            >
-              Kruenz Studio
-            </span>
-          </div>
+
+          {/* Left Logo Section with Symbol + Logo */}
+          <Link to="/" className="flex items-center space-x-3">
+            <img
+              src={symbol}
+              alt="Symbol Logo"
+              className="h-25 w-12 object-contain"
+            />
+            <img
+              src={logo}
+              alt="Kruenz Studio Logo"
+              className="h-10 object-contain"
+            />
+          </Link>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex absolute left-1/2 transform -translate-x-1/2 space-x-10 text-lg font-medium">
-            {/* Home Link */}
             <a href="#home" className="relative group transition duration-300">
               <span className="text-white group-hover:text-gray-300">Home</span>
               <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-white transition-all duration-300 group-hover:w-full" />
             </a>
 
-            {/* About Link */}
             <Link to="/about" className="relative group transition duration-300">
               <span className="text-white group-hover:text-gray-300">About</span>
               <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-white transition-all duration-300 group-hover:w-full" />
             </Link>
 
-            {/* Contact Link */}
             <a href="#contact" className="relative group transition duration-300">
               <span className="text-white group-hover:text-gray-300">Contact</span>
               <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-white transition-all duration-300 group-hover:w-full" />
             </a>
 
-            {/* Services Dropdown */}
             <div className="relative group">
               <button className="flex items-center text-white group-hover:text-gray-300 transition duration-300">
                 Service <ChevronDown className="ml-1 h-5 w-5" />
@@ -63,6 +72,19 @@ const Header: React.FC<HeaderProps> = ({ onCategorySelect }) => {
                 ))}
               </div>
             </div>
+          </div>
+
+          {/* Social Icons - Desktop */}
+          <div className="hidden md:flex space-x-4 text-white">
+            <a href="https://www.instagram.com/yourprofile" target="_blank" rel="noopener noreferrer" className="hover:text-pink-500 transition">
+              <Instagram className="h-5 w-5" />
+            </a>
+            <a href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener noreferrer" className="hover:text-sky-500 transition">
+              <Linkedin className="h-5 w-5" />
+            </a>
+            <a href="https://www.youtube.com/channel/your-channel" target="_blank" rel="noopener noreferrer" className="hover:text-red-500 transition">
+              <Youtube className="h-5 w-5" />
+            </a>
           </div>
 
           {/* Mobile Menu Toggle */}
@@ -95,7 +117,6 @@ const Header: React.FC<HeaderProps> = ({ onCategorySelect }) => {
         </div>
 
         <ul className="px-6 space-y-6 text-xl text-white">
-          {/* Home */}
           <li>
             <a
               href="#home"
@@ -105,8 +126,6 @@ const Header: React.FC<HeaderProps> = ({ onCategorySelect }) => {
               Home
             </a>
           </li>
-
-          {/* About */}
           <li>
             <Link
               to="/about"
@@ -116,8 +135,6 @@ const Header: React.FC<HeaderProps> = ({ onCategorySelect }) => {
               About
             </Link>
           </li>
-
-          {/* Contact */}
           <li>
             <a
               href="#contact"
@@ -141,7 +158,6 @@ const Header: React.FC<HeaderProps> = ({ onCategorySelect }) => {
                 }`}
               />
             </div>
-
             {isMobileServiceOpen && (
               <ul className="mt-2 ml-2 space-y-2">
                 {['Photo Studio', '3D Studio'].map((category) => (
@@ -159,6 +175,19 @@ const Header: React.FC<HeaderProps> = ({ onCategorySelect }) => {
                 ))}
               </ul>
             )}
+          </li>
+
+          {/* Social Icons - Mobile */}
+          <li className="flex space-x-5 mt-6">
+            <a href="https://www.instagram.com/yourprofile" target="_blank" rel="noopener noreferrer" className="hover:text-pink-500 transition">
+              <Instagram className="h-5 w-5" />
+            </a>
+            <a href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener noreferrer" className="hover:text-sky-500 transition">
+              <Linkedin className="h-5 w-5" />
+            </a>
+            <a href="https://www.youtube.com/channel/your-channel" target="_blank" rel="noopener noreferrer" className="hover:text-red-500 transition">
+              <Youtube className="h-5 w-5" />
+            </a>
           </li>
         </ul>
       </div>

@@ -1,133 +1,114 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { ServiceCategory } from '../App';
 import { albumData } from '../data/albumData';
+import { services } from '../data/serviceData';
+import { motion, AnimatePresence, Variants } from 'framer-motion';
 
 interface ServicesProps {
   selectedCategory: ServiceCategory;
   onOpenAlbum: (title: string, images: string[]) => void;
 }
 
-const services = {
-  'Photo Studio': [
-    {
-      title: 'Portrait Photography',
-      desc: 'Professional portrait sessions that capture your unique personality and style.',
-      img: 'https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg',
-    },
-    {
-      title: 'Theme-Based Photography',
-      desc: 'Creative themed shoots for fashion, artistic, and conceptual projects.',
-      img: 'https://images.pexels.com/photos/1043471/pexels-photo-1043471.jpeg',
-    },
-    {
-      title: 'Event Photography',
-      desc: 'Capture your special moments and celebrations with professional event coverage.',
-      img: 'https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg',
-    },
-    {
-      title: 'Kids Photography',
-      desc: 'Playful and natural photography sessions designed specifically for children.',
-      img: 'https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg',
-    },
-    {
-      title: 'Wedding Photography',
-      desc: 'Comprehensive wedding coverage capturing every precious moment of your special day.',
-      img: 'https://images.pexels.com/photos/1702373/pexels-photo-1702373.jpeg',
-    },
-    {
-      title: 'Prewedding Photography',
-      desc: 'Romantic and creative prewedding sessions in beautiful locations.',
-      img: 'https://images.pexels.com/photos/1236678/pexels-photo-1236678.jpeg',
-    },
-    {
-      title: 'Engagement Ceremony Shoot',
-      desc: 'Document your engagement ceremony with elegant and timeless photography.',
-      img: 'https://images.pexels.com/photos/1130626/pexels-photo-1130626.jpeg',
-    },
-    {
-      title: 'Festival Photography & Video',
-      desc: 'Vibrant coverage of festivals and cultural celebrations with photo and video.',
-      img: 'https://images.pexels.com/photos/1181263/pexels-photo-1181263.jpeg',
-    },
-    {
-      title: 'Product Photography',
-      desc: 'Professional product photography for e-commerce and marketing needs.',
-      img: 'https://images.pexels.com/photos/1112598/pexels-photo-1112598.jpeg',
-    },
-  ],
-  '3D Studio': [
-    {
-      title: '3D Modeling',
-      desc: 'High-quality 3D models for products, characters, and architectural elements.',
-      img: 'https://images.pexels.com/photos/1181248/pexels-photo-1181248.jpeg',
-    },
-    {
-      title: 'Product Visualization',
-      desc: 'Realistic product renders and visualizations for marketing and presentation.',
-      img: 'https://images.pexels.com/photos/1181271/pexels-photo-1181271.jpeg',
-    },
-    {
-      title: 'Architectural Renders',
-      desc: 'Stunning architectural visualizations and interior design renders.',
-      img: 'https://images.pexels.com/photos/1181280/pexels-photo-1181280.jpeg',
-    },
-    {
-      title: '3D Animation',
-      desc: 'Dynamic 3D animations for promotional videos and presentations.',
-      img: 'https://images.pexels.com/photos/1181298/pexels-photo-1181298.jpeg',
-    },
-    {
-      title: 'Virtual Tours',
-      desc: 'Immersive virtual tour experiences for real estate and businesses.',
-      img: 'https://images.pexels.com/photos/1181263/pexels-photo-1181263.jpeg',
-    },
-    {
-      title: 'Game Assets',
-      desc: 'Professional 3D assets and models designed for gaming applications.',
-      img: 'https://images.pexels.com/photos/1112598/pexels-photo-1112598.jpeg',
-    },
-  ],
+const cardVariants: Variants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { duration: 0.3, ease: "easeOut" }
+  },
+  hover: { scale: 1.02 },
+  tap: { scale: 0.98 }
 };
 
 const Services: React.FC<ServicesProps> = ({ selectedCategory, onOpenAlbum }) => {
+  const [visibleCards, setVisibleCards] = useState(4);
+  useEffect(() => {
+    setVisibleCards(4); // Start with fewer cards
+  }, [selectedCategory]);
+
   const handleCardClick = (title: string) => {
-    const images = albumData[selectedCategory][title as keyof typeof albumData[typeof selectedCategory]];
-    if (images) {
-      onOpenAlbum(title, images);
-    }
+    const albumKey = title as keyof typeof albumData[typeof selectedCategory];
+    const images = albumData[selectedCategory][albumKey];
+    if (images) onOpenAlbum(title, images);
+  };
+
+  const loadMoreCards = () => {
+    setVisibleCards(prev => Math.min(prev + 4, services[selectedCategory].length));
   };
 
   return (
-    <section id="our-services" className="w-full bg-[#18181b]">
-      <div className="max-w-[95vw] mx-auto px-6 py-12 md:py-16 lg:py-20">
-        <h2 className="text-3xl sm:text-4xl font-bold text-white text-center mb-12">
-          Our Protfolio
-        </h2>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-x-10 gap-y-10">
-          {services[selectedCategory].map((service, index) => (
-            <div
-              key={index}
-              onClick={() => handleCardClick(service.title)}
-              className="group relative bg-[#23262b] rounded-2xl overflow-hidden shadow-md transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] hover:shadow-xl hover:scale-[1.02] cursor-pointer"
-            >
-              <div className="overflow-hidden">
-                <img
-                  src={service.img}
-                  alt={service.title}
-                  className="w-full h-72 object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:scale-105"
-                />
-              </div>
-              <div className="p-6">
-                <h3 className="text-xl font-semibold text-white mb-2">{service.title}</h3>
-                <p className="text-gray-400 text-sm">{service.desc}</p>
-              </div>
-
-              {/* Glow effect */}
-              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-in-out bg-gradient-to-t from-black/70 to-transparent pointer-events-none rounded-2xl" />
-            </div>
-          ))}
+    <section id="our-services" className="w-full bg-gradient-to-b from-[#0f0f11] to-[#18181b]">
+      <div className="max-w-7xl mx-auto px-6 py-16 md:py-20 lg:py-24">
+        <motion.div 
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.4 }}
+          className="text-center mb-16 font-playfair bg-white/5 backdrop-blur-md rounded-xl p-8 border border-white/10 shadow-lg"
+          style={{ willChange: 'opacity' }}
+        >
+          <h2 className="text-4xl sm:text-5xl font-bold text-white mb-4">Our Portfolio</h2>
+          <p className="text-lg text-gray-300 max-w-2xl mx-auto">
+            Explore our exceptional work across different service categories
+          </p>
+        </motion.div>
+        
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+          <AnimatePresence>
+            {services[selectedCategory].slice(0, visibleCards).map((service, index) => (
+              <motion.div
+                key={`${service.title}-${index}`}
+                initial="hidden"
+                animate="visible"
+                whileHover="hover"
+                whileTap="tap"
+                variants={cardVariants}
+                transition={{ delay: index * 0.1 }}
+                onClick={() => handleCardClick(service.title)}
+                className="group relative bg-white/5 backdrop-blur-md rounded-xl overflow-hidden shadow-lg hover:shadow-2xl cursor-pointer border border-white/10 hover:border-indigo-500/30 font-playfair"
+                style={{ willChange: 'transform, opacity' }}
+                layout
+              >
+                <div className="overflow-hidden relative">
+                  <img
+                    src={service.img}
+                    alt={service.title}
+                    width={400}
+                    height={320}
+                    className="w-full h-80 object-cover object-center"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                </div>
+                
+                <div className="absolute inset-0 flex items-end p-6 z-10">
+                  <div className="transform transition-all duration-300 group-hover:-translate-y-1">
+                    <h3 className="text-2xl font-semibold text-white mb-2 drop-shadow-lg">{service.title}</h3>
+                    <div className="h-px w-0 bg-indigo-500 group-hover:w-16 transition-all duration-300 delay-75 mb-2" />
+                    <p className="text-gray-300 opacity-0 group-hover:opacity-100 transition-opacity duration-200 delay-100 text-sm">
+                      Click to view gallery
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </AnimatePresence>
         </div>
+
+        {visibleCards < services[selectedCategory].length && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: visibleCards * 0.05 }}
+            className="flex justify-center mt-12"
+          >
+            <button
+              onClick={loadMoreCards}
+              className="px-6 py-3 bg-indigo-600/20 hover:bg-indigo-600/30 backdrop-blur-md border border-indigo-500/30 rounded-lg text-white transition-all duration-300"
+            >
+              Load More
+            </button>
+          </motion.div>
+        )}
       </div>
     </section>
   );
