@@ -72,11 +72,7 @@ const LandingModal: React.FC<LandingModalProps> = ({
             </button>
           ))}
         </div>
-
-        {/* Footer Note */}
-        <p className="text-center text-gray-500 text-xs mt-8 font-light">
-          Crafting visual stories since 2020
-        </p>
+        
       </div>
     </div>
   );
