@@ -20,52 +20,76 @@ const Header: React.FC<HeaderProps> = ({ onCategorySelect }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMobileServiceOpen, setIsMobileServiceOpen] = useState(false);
 
+  const handleLinkClick = () => {
+    setIsMobileMenuOpen(false);
+    setIsMobileServiceOpen(false);
+  };
+
   return (
     <nav className="fixed top-0 left-0 w-full z-50 bg-black/70 backdrop-blur-md shadow-md transition-all duration-300 font-playfair border-b border-white/10">
-      <div className="max-w-screen-2xl mx-auto px-6 2xl:px-8">
-        <div className="flex justify-between items-center h-24 2xl:h-28">
+      <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 2xl:px-8">
+        <div className="flex justify-between items-center h-16 2xl:h-20">
 
           {/* Left Logo Section with Symbol + Logo */}
-          <Link to="/" className="flex items-center space-x-4 hover:opacity-90 transition-opacity">
+          <Link 
+            to="/" 
+            className="flex items-center space-x-3 hover:opacity-90 transition-opacity"
+            onClick={handleLinkClick}
+          >
             <img
               src={symbol}
               alt="Symbol Logo"
-              className="h-14 w-14 2xl:h-16 2xl:w-16 object-contain"
+              className="h-10 w-10 2xl:h-12 2xl:w-12 object-contain"
             />
             <img
               src={logo}
               alt="Kruenz Studio Logo"
-              className="h-12 2xl:h-14 object-contain"
+              className="h-8 2xl:h-10 object-contain"
             />
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex absolute left-1/2 transform -translate-x-1/2 space-x-12 2xl:space-x-16 text-lg 2xl:text-xl font-medium">
-            <a href="#home" className="relative group transition duration-300">
+          <div className="hidden md:flex absolute left-1/2 transform -translate-x-1/2 space-x-10 2xl:space-x-14 text-base 2xl:text-lg font-medium">
+            <Link 
+              to="/" 
+              className="relative group transition duration-300 px-2 py-1"
+              onClick={handleLinkClick}
+            >
               <span className="text-white group-hover:text-gray-300">Home</span>
-              <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-white transition-all duration-300 group-hover:w-full" />
-            </a>
-
-            <Link to="/about" className="relative group transition duration-300">
-              <span className="text-white group-hover:text-gray-300">About</span>
-              <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-white transition-all duration-300 group-hover:w-full" />
+              <span className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-[2px] bg-white transition-all duration-300 group-hover:w-full" />
             </Link>
 
-            <a href="#contact" className="relative group transition duration-300">
-              <span className="text-white group-hover:text-gray-300">Contact</span>
-              <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-white transition-all duration-300 group-hover:w-full" />
-            </a>
+            <Link 
+              to="/about" 
+              className="relative group transition duration-300 px-2 py-1"
+              onClick={handleLinkClick}
+            >
+              <span className="text-white group-hover:text-gray-300">About</span>
+              <span className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-[2px] bg-white transition-all duration-300 group-hover:w-full" />
+            </Link>
 
-            <div className="relative group">
+            <Link 
+              to="/contact" 
+              className="relative group transition duration-300 px-2 py-1"
+              onClick={handleLinkClick}
+            >
+              <span className="text-white group-hover:text-gray-300">Contact</span>
+              <span className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-[2px] bg-white transition-all duration-300 group-hover:w-full" />
+            </Link>
+
+            <div className="relative group px-2 py-1">
               <button className="flex items-center text-white group-hover:text-gray-300 transition duration-300">
-                Services <ChevronDown className="ml-1 h-5 w-5 2xl:h-6 2xl:w-6" />
+                Services <ChevronDown className="ml-1 h-4 w-4 2xl:h-5 2xl:w-5" />
               </button>
-              <div className="absolute top-12 2xl:top-14 left-0 w-52 2xl:w-60 rounded-xl shadow-xl opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 transform transition duration-200 origin-top z-40 bg-black/70 backdrop-blur-md border border-white/10 text-white overflow-hidden">
+              <div className="absolute top-full mt-2 left-0 w-48 2xl:w-56 rounded-xl shadow-xl opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 transform transition duration-200 origin-top z-40 bg-black/70 backdrop-blur-md border border-white/10 text-white overflow-hidden">
                 {['Photo Studio', '3D Studio'].map((category) => (
                   <button
                     key={category}
-                    onClick={() => onCategorySelect(category as ServiceCategory)}
-                    className="block w-full text-left px-5 py-3 2xl:py-3.5 hover:bg-gray-700/50 transition text-lg 2xl:text-xl"
+                    onClick={() => {
+                      onCategorySelect(category as ServiceCategory);
+                      handleLinkClick();
+                    }}
+                    className="block w-full text-left px-4 py-2 2xl:py-2.5 hover:bg-gray-700/50 transition text-base 2xl:text-lg"
                   >
                     {category}
                   </button>
@@ -75,15 +99,15 @@ const Header: React.FC<HeaderProps> = ({ onCategorySelect }) => {
           </div>
 
           {/* Social Icons - Desktop */}
-          <div className="hidden md:flex space-x-5 2xl:space-x-6 text-white">
+          <div className="hidden md:flex space-x-4 2xl:space-x-5 text-white">
             <a href="https://www.instagram.com/yourprofile" target="_blank" rel="noopener noreferrer" className="hover:text-pink-500 transition hover:scale-110">
-              <Instagram className="h-6 w-6 2xl:h-7 2xl:w-7" />
+              <Instagram className="h-5 w-5 2xl:h-6 2xl:w-6" />
             </a>
             <a href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener noreferrer" className="hover:text-sky-500 transition hover:scale-110">
-              <Linkedin className="h-6 w-6 2xl:h-7 2xl:w-7" />
+              <Linkedin className="h-5 w-5 2xl:h-6 2xl:w-6" />
             </a>
             <a href="https://www.youtube.com/channel/your-channel" target="_blank" rel="noopener noreferrer" className="hover:text-red-500 transition hover:scale-110">
-              <Youtube className="h-6 w-6 2xl:h-7 2xl:w-7" />
+              <Youtube className="h-5 w-5 2xl:h-6 2xl:w-6" />
             </a>
           </div>
 
@@ -91,10 +115,10 @@ const Header: React.FC<HeaderProps> = ({ onCategorySelect }) => {
           <div className="md:hidden">
             <button
               onClick={() => setIsMobileMenuOpen(true)}
-              className="text-white hover:opacity-80 transition"
+              className="text-white hover:opacity-80 transition p-1"
               aria-label="Open Menu"
             >
-              <Menu className="h-9 w-9" />
+              <Menu className="h-8 w-8" />
             </button>
           </div>
         </div>
@@ -102,72 +126,72 @@ const Header: React.FC<HeaderProps> = ({ onCategorySelect }) => {
 
       {/* Mobile Slide-Out Menu */}
       <div
-        className={`fixed top-0 right-0 h-screen w-80 2xl:w-96 bg-black/90 backdrop-blur-md z-50 shadow-lg transform transition-transform duration-300 ${
+        className={`fixed top-0 right-0 h-screen w-64 sm:w-80 bg-black/90 backdrop-blur-md z-50 shadow-lg transform transition-transform duration-300 ${
           isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
-        <div className="flex justify-end p-6 2xl:p-8">
+        <div className="flex justify-end p-4 sm:p-6">
           <button
             onClick={() => setIsMobileMenuOpen(false)}
-            className="text-white hover:opacity-80 transition"
+            className="text-white hover:opacity-80 transition p-1"
             aria-label="Close Menu"
           >
-            <X className="h-9 w-9 2xl:h-10 2xl:w-10" />
+            <X className="h-8 w-8 sm:h-9 sm:w-9" />
           </button>
         </div>
 
-        <ul className="px-8 2xl:px-10 space-y-7 2xl:space-y-8 text-xl 2xl:text-2xl text-white">
+        <ul className="px-6 sm:px-8 space-y-5 sm:space-y-6 text-lg sm:text-xl text-white">
           <li>
-            <a
-              href="#home"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="block hover:text-gray-300 transition transform active:scale-95 py-1"
+            <Link
+              to="/"
+              onClick={handleLinkClick}
+              className="block hover:text-gray-300 transition transform active:scale-95 py-1 px-3"
             >
               Home
-            </a>
+            </Link>
           </li>
           <li>
             <Link
               to="/about"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="block hover:text-gray-300 transition transform active:scale-95 py-1"
+              onClick={handleLinkClick}
+              className="block hover:text-gray-300 transition transform active:scale-95 py-1 px-3"
             >
               About
             </Link>
           </li>
           <li>
-            <a
-              href="#contact"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="block hover:text-gray-300 transition transform active:scale-95 py-1"
+            <Link
+              to="/contact"
+              onClick={handleLinkClick}
+              className="block hover:text-gray-300 transition transform active:scale-95 py-1 px-3"
             >
               Contact
-            </a>
+            </Link>
           </li>
 
           {/* Mobile Services Dropdown */}
-          <li className="pt-2">
+          <li className="pt-1">
             <div
-              className="flex items-center justify-between cursor-pointer hover:text-gray-300 transition py-2"
+              className="flex items-center justify-between cursor-pointer hover:text-gray-300 transition py-2 px-3"
               onClick={() => setIsMobileServiceOpen(!isMobileServiceOpen)}
             >
               <span>Services</span>
               <ChevronDown
-                className={`h-6 w-6 2xl:h-7 2xl:w-7 transition-transform ${
+                className={`h-5 w-5 transition-transform ${
                   isMobileServiceOpen ? 'rotate-180' : ''
                 }`}
               />
             </div>
             {isMobileServiceOpen && (
-              <ul className="mt-3 ml-4 space-y-3 2xl:space-y-4 border-l border-white/20 pl-4">
+              <ul className="mt-2 ml-4 space-y-2 border-l border-white/20 pl-4">
                 {['Photo Studio', '3D Studio'].map((category) => (
                   <li key={category}>
                     <button
                       onClick={() => {
                         onCategorySelect(category as ServiceCategory);
-                        setIsMobileMenuOpen(false);
+                        handleLinkClick();
                       }}
-                      className="block w-full text-left px-3 py-2 hover:bg-gray-700/50 rounded transition transform active:scale-95 text-lg 2xl:text-xl"
+                      className="block w-full text-left px-3 py-2 hover:bg-gray-700/50 rounded transition transform active:scale-95 text-base"
                     >
                       {category}
                     </button>
@@ -178,15 +202,15 @@ const Header: React.FC<HeaderProps> = ({ onCategorySelect }) => {
           </li>
 
           {/* Social Icons - Mobile */}
-          <li className="flex space-x-6 2xl:space-x-7 pt-6 2xl:pt-8">
+          <li className="flex space-x-5 pt-6 pl-3">
             <a href="https://www.instagram.com/yourprofile" target="_blank" rel="noopener noreferrer" className="hover:text-pink-500 transition hover:scale-110">
-              <Instagram className="h-7 w-7 2xl:h-8 2xl:w-8" />
+              <Instagram className="h-6 w-6" />
             </a>
             <a href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener noreferrer" className="hover:text-sky-500 transition hover:scale-110">
-              <Linkedin className="h-7 w-7 2xl:h-8 2xl:w-8" />
+              <Linkedin className="h-6 w-6" />
             </a>
             <a href="https://www.youtube.com/channel/your-channel" target="_blank" rel="noopener noreferrer" className="hover:text-red-500 transition hover:scale-110">
-              <Youtube className="h-7 w-7 2xl:h-8 2xl:w-8" />
+              <Youtube className="h-6 w-6" />
             </a>
           </li>
         </ul>

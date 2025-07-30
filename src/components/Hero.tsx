@@ -51,17 +51,9 @@ const Hero: React.FC<HeroProps> = ({ selectedCategory }) => {
     return () => clearInterval(interval);
   }, [featuredPhotos, isHovered]);
 
-  const nextSlide = () => {
-    setCurrentIndex((prev) => (prev + 1) % featuredPhotos.length);
-  };
-
-  const prevSlide = () => {
-    setCurrentIndex((prev) => (prev - 1 + featuredPhotos.length) % featuredPhotos.length);
-  };
-
-  const goToSlide = (index: number) => {
-    setCurrentIndex(index);
-  };
+  const nextSlide = () => setCurrentIndex((prev) => (prev + 1) % featuredPhotos.length);
+  const prevSlide = () => setCurrentIndex((prev) => (prev - 1 + featuredPhotos.length) % featuredPhotos.length);
+  const goToSlide = (index: number) => setCurrentIndex(index);
 
   const swipeHandlers = useSwipeable({
     onSwipedLeft: nextSlide,
@@ -76,58 +68,55 @@ const Hero: React.FC<HeroProps> = ({ selectedCategory }) => {
     <section
       id="home"
       {...swipeHandlers}
-      className="w-full h-screen max-h-[80vh] 2xl:max-h-[90vh] mt-16 bg-black relative overflow-hidden pb-0 flex items-center justify-center"
+      className="w-full h-[calc(100vh-60px)] bg-black relative overflow-hidden"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
       {featuredPhotos.length > 0 ? (
-        <div className="w-full h-full flex items-center justify-center">
+        <div className="absolute inset-0 w-full h-full flex items-end justify-center bg-black">
           <img
             src={current.img}
             alt={`Slide ${currentIndex + 1}`}
             loading="lazy"
-            className="w-full h-full min-h-full object-cover object-center"
+            className="w-full h-[90vh] object-cover object-center"
           />
         </div>
       ) : (
-        <div className="absolute inset-0 flex items-center justify-center bg-gray-900 text-white text-xl 2xl:text-2xl">
-          No images available for this category.
+        <div className="absolute inset-0 flex items-center justify-center bg-gray-900 text-white text-xl">
+          No images available
         </div>
       )}
 
-      {/* Gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent pointer-events-none z-10" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent pointer-events-none" />
 
-      {/* Arrows - larger on big screens */}
       {featuredPhotos.length > 0 && (
         <>
           <button
             onClick={prevSlide}
-            className="absolute z-20 left-8 2xl:left-12 top-1/2 -translate-y-1/2 bg-white/70 hover:bg-white text-gray-800 p-3 2xl:p-4 rounded-full shadow transition hover:scale-110"
+            className="hidden sm:block absolute z-20 left-8 top-1/2 -translate-y-1/2 bg-white/70 hover:bg-white text-gray-800 p-3 rounded-full shadow-lg hover:scale-110 transition-all duration-300"
             aria-label="Previous slide"
           >
-            <ChevronLeft className="h-6 w-6 2xl:h-8 2xl:w-8" />
+            <ChevronLeft className="h-8 w-8" />
           </button>
           <button
             onClick={nextSlide}
-            className="absolute z-20 right-8 2xl:right-12 top-1/2 -translate-y-1/2 bg-white/70 hover:bg-white text-gray-800 p-3 2xl:p-4 rounded-full shadow transition hover:scale-110"
+            className="hidden sm:block absolute z-20 right-8 top-1/2 -translate-y-1/2 bg-white/70 hover:bg-white text-gray-800 p-3 rounded-full shadow-lg hover:scale-110 transition-all duration-300"
             aria-label="Next slide"
           >
-            <ChevronRight className="h-6 w-6 2xl:h-8 2xl:w-8" />
+            <ChevronRight className="h-8 w-8" />
           </button>
         </>
       )}
 
-      {/* Indicators - larger on big screens */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-3 z-20">
         {featuredPhotos.map((_, index) => (
           <button
             key={index}
             onClick={() => goToSlide(index)}
-            className={`w-4 h-4 2xl:w-5 2xl:h-5 rounded-full border-2 transition ${
+            className={`w-4 h-4 md:w-5 md:h-5 rounded-full border-2 transition-all duration-300 ${
               currentIndex === index
-                ? 'bg-[#35b9cd] border-[#45dbc9]'
-                : 'bg-white/40 border-white/60 hover:bg-white/60'
+                ? 'bg-[#35b9cd] border-[#45dbc9] scale-125'
+                : 'bg-white/40 border-white/60 hover:bg-white/60 hover:scale-110'
             }`}
             aria-label={`Go to slide ${index + 1}`}
           />
