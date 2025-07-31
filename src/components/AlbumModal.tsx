@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { X, ChevronLeft, ChevronRight, Maximize2, Download } from 'lucide-react';
 
 interface AlbumModalProps {
@@ -13,6 +13,8 @@ const AlbumModal: React.FC<AlbumModalProps> = ({ isOpen, onClose, albumTitle, im
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
   const [isZoomed, setIsZoomed] = useState(false);
   const [zoomPosition, setZoomPosition] = useState({ x: 50, y: 50 });
+  const [loadedImages, setLoadedImages] = useState<Set<number>>(new Set());
+  const observerRefs = useRef<(HTMLImageElement | null)[]>([]);
 
   // Lock body scroll when modal is open
   useEffect(() => {
@@ -21,6 +23,67 @@ const AlbumModal: React.FC<AlbumModalProps> = ({ isOpen, onClose, albumTitle, im
       document.body.style.overflow = 'unset';
     };
   }, [isOpen]);
+
+  // Preload images when modal opens
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const preloadImages = async () => {
+      await Promise.all(
+        images.map((src, index) => {
+          return new Promise<void>((resolve) => {
+            const img = new Image();
+            img.src = src;
+            img.onload = () => {
+              setLoadedImages(prev => {
+                const newSet = new Set(prev);
+                newSet.add(index);
+                return newSet;
+              });
+              resolve();
+            };
+            img.onerror = () => resolve();
+          });
+        })
+      );
+    };
+
+    preloadImages();
+  }, [isOpen, images]);
+
+  // Set up IntersectionObserver for lazy loading
+  useEffect(() => {
+    if (!isOpen || fullscreenIndex !== null) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const index = Number(entry.target.getAttribute('data-index'));
+            if (!loadedImages.has(index)) {
+              const img = new Image();
+              img.src = images[index];
+              img.onload = () => {
+                setLoadedImages(prev => {
+                  const newSet = new Set(prev);
+                  newSet.add(index);
+                  return newSet;
+                });
+              };
+            }
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: '200px 0px', threshold: 0.01 }
+    );
+
+    observerRefs.current.forEach(ref => {
+      if (ref) observer.observe(ref);
+    });
+
+    return () => observer.disconnect();
+  }, [isOpen, images, loadedImages, fullscreenIndex]);
 
   // Navigation functions
   const nextImage = useCallback(() => {
@@ -112,7 +175,7 @@ const AlbumModal: React.FC<AlbumModalProps> = ({ isOpen, onClose, albumTitle, im
         {/* Header */}
         {fullscreenIndex === null && (
           <div className="flex justify-between items-center px-6 py-4 text-white bg-[#0f0f12] border-b border-gray-800 sticky top-0 z-10">
-            <h2 className="text-xl font-medium tracking-wide text-[#5de7f0]">{albumTitle}</h2>
+            <h2 className="text-xl font-medium tracking-wide text-[#e8eff0]">{albumTitle}</h2>
             <button 
               onClick={onClose} 
               className="p-2 hover:bg-white/10 rounded-full transition hover:text-[#5de7f0]"
@@ -152,8 +215,8 @@ const AlbumModal: React.FC<AlbumModalProps> = ({ isOpen, onClose, albumTitle, im
                 }`}
                 style={{
                   transformOrigin: `${zoomPosition.x}% ${zoomPosition.y}%`,
-                  maxHeight: '100vh',
-                  maxWidth: '100vw'
+                  maxHeight: '90vh',
+                  maxWidth: '90vw'
                 }}
               />
             </div>
@@ -198,20 +261,28 @@ const AlbumModal: React.FC<AlbumModalProps> = ({ isOpen, onClose, albumTitle, im
           </div>
         ) : (
           /* Thumbnail Grid View */
-          <div className="p-6 overflow-y-auto flex-1">
-            <div className="columns-2 sm:columns-3 lg:columns-4 gap-4">
+          <div className="p-4 overflow-y-auto flex-1">
+            <div className="columns-2 sm:columns-3 lg:columns-4 gap-2">
               {images.map((src, index) => (
                 <div key={index} className="mb-4 group relative">
                   <button
                     onClick={() => setFullscreenIndex(index)}
                     className="block w-full overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300"
                   >
-                    <img
-                      src={src}
-                      alt={`${albumTitle} - Thumbnail ${index + 1}`}
-                      className="w-full h-auto object-cover rounded-xl transition-transform duration-500 group-hover:scale-105"
-                      loading="lazy"
-                    />
+                    {loadedImages.has(index) ? (
+                      <img
+                        ref={el => observerRefs.current[index] = el}
+                        src={src}
+                        alt={`${albumTitle} - Thumbnail ${index + 1}`}
+                        className="max-w-full max-h-[80vh] object-cover rounded-xl transition-transform duration-500 group-hover:scale-105"
+                        loading="lazy"
+                        data-index={index}
+                      />
+                    ) : (
+                      <div className="w-full h-64 bg-gray-800 rounded-xl animate-pulse flex items-center justify-center">
+                        <div className="text-gray-500">Loading...</div>
+                      </div>
+                    )}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
                       <span className="text-white text-sm font-medium tracking-wide">View Full Image</span>
                     </div>

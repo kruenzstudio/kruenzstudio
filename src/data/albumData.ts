@@ -13,11 +13,21 @@ import pr12 from '../Portrait/pr12.jpg';
 import pr13 from '../Portrait/pr13.jpg';
 import pr14 from '../Portrait/pr14.jpg';
 
+
+import th1 from '../Thembased/th1.jpg';
+import th2 from '../Thembased/th2.jpg';
+import th3 from '../Thembased/th3.jpg';
+import th4 from '../Thembased/th4.jpg';
+import th5 from '../Thembased/th5.jpg';
+
+
 export const albumData = {
   'Photo Studio': {
     'Portrait Photography': [
      pr1,pr2,pr3,pr4,pr5,pr6,pr7,pr8,pr9,pr10,pr11,pr12,pr13,pr14 ],
-    'Theme-Based Photography': [],
+    'Theme-Based Photography': [
+      th1,th2,th3,th4,th5
+    ],
     'Event Photography': [],
     'Kids Photography': [],
     'Wedding Photography': [

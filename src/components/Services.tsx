@@ -14,16 +14,20 @@ const cardVariants: Variants = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.4, ease: "easeOut" }
+    transition: { duration: 0.4, ease: 'easeOut' }
   },
   hover: {
     scale: 1.03,
-    boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.1)"
+    boxShadow:
+      '0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.1)'
   },
   tap: { scale: 0.98 }
 };
 
-const Services: React.FC<ServicesProps> = ({ selectedCategory, onOpenAlbum }) => {
+const Services: React.FC<ServicesProps> = ({
+  selectedCategory,
+  onOpenAlbum
+}) => {
   const [visibleCards, setVisibleCards] = useState(8);
 
   useEffect(() => {
@@ -37,63 +41,72 @@ const Services: React.FC<ServicesProps> = ({ selectedCategory, onOpenAlbum }) =>
   };
 
   const loadMoreCards = () => {
-    setVisibleCards(prev => Math.min(prev + 8, services[selectedCategory].length));
+    setVisibleCards(prev =>
+      Math.min(prev + 8, services[selectedCategory].length)
+    );
   };
 
   return (
-    <section id="our-services" className="w-full bg-gradient-to-b from-[#0f0f11] to-[#18181b] text-white">
-      <div className="max-w-7xl mx-auto px-6 py-16 md:py-20 lg:py-24">
+    <section
+      id="our-services"
+      className="w-full bg-gradient-to-b from-[#0f0f11] to-[#18181b] text-white"
+    >
+      <div className="max-w-full mx-auto px-6 py-16 md:py-20 lg:py-24 lg:px-16">
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           className="text-center mb-16 font-playfair"
         >
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Our Portfolio</h2>
+          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+            Our Portfolio
+          </h2>
           <p className="text-lg text-white max-w-3xl mx-auto">
             Explore our exceptional work across different service categories
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-10 2xl:gap-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-4 gap-10 2xl:gap-12">
           <AnimatePresence>
-            {services[selectedCategory].slice(0, visibleCards).map((service, index) => (
-              <motion.div
-                key={`${service.title}-${index}`}
-                initial="hidden"
-                animate="visible"
-                whileHover="hover"
-                whileTap="tap"
-                variants={cardVariants}
-                transition={{ delay: index * 0.05 }}
-                onClick={() => handleCardClick(service.title)}
-                className="group relative bg-white/5 backdrop-blur-md rounded-xl overflow-hidden shadow-xl hover:shadow-2xl cursor-pointer border border-white/10 hover:border-indigo-500/50 font-playfair transition-all duration-300"
-                layout
-              >
-                <div className="overflow-hidden relative">
-                  <img
-                    src={service.img}
-                    alt={service.title}
-                    width={500}
-                    height={400}
-                    className="w-full h-96 2xl:h-[420px] object-cover object-center transform group-hover:scale-105 transition-transform duration-500"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                </div>
-
-                <div className="absolute inset-0 flex items-end p-6 2xl:p-8 z-10">
-                  <div className="transform transition-all duration-500 group-hover:-translate-y-2">
-                    <h3 className="text-2xl 2xl:text-3xl font-semibold text-white mb-3 drop-shadow-xl">{service.title}</h3>
-                    <div className="h-px w-0 bg-indigo-500 group-hover:w-20 transition-all duration-500 delay-100 mb-3" />
-                    <p className="text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-150 text-sm 2xl:text-base">
-                      Click to view gallery
-                    </p>
+            {services[selectedCategory]
+              .slice(0, visibleCards)
+              .map((service, index) => (
+                <motion.div
+                  key={`${service.title}-${index}`}
+                  initial="hidden"
+                  animate="visible"
+                  whileHover="hover"
+                  whileTap="tap"
+                  variants={cardVariants}
+                  transition={{ delay: index * 0.05 }}
+                  onClick={() => handleCardClick(service.title)}
+                  className="group relative bg-white/5 backdrop-blur-md rounded-xl overflow-hidden shadow-xl hover:shadow-2xl cursor-pointer border border-white/10 hover:border-indigo-500/50 font-playfair transition-all duration-300"
+                  layout
+                >
+                  <div className="overflow-hidden relative">
+                    <img
+                      src={service.img}
+                      alt={service.title}
+                      width={500}
+                      height={400}
+                      className="w-full h-96 2xl:h-[420px] object-cover object-center transform group-hover:scale-105 transition-transform duration-500"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                   </div>
-                </div>
-              </motion.div>
-            ))}
+
+                  <div className="absolute inset-0 flex items-end p-6 2xl:p-8 z-10">
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-100 transition-opacity duration-500" />
+                    <div className="mt-auto">
+                      <h3 className="text-xl 2xl:text-2xl font-semibold text-white mb-2 drop-shadow-xl">
+                        {service.title}
+                      </h3>
+                      <div className="h-px w-0 bg-indigo-500 group-hover:w-20 transition-all duration-500 delay-100 mb-1" />
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
           </AnimatePresence>
         </div>
 

@@ -7,7 +7,7 @@ import {
   Linkedin,
   Youtube
 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { ServiceCategory } from '../App';
 import logo from '../assets/logo.png';
 import symbol from '../assets/Symbol.png';
@@ -20,62 +20,72 @@ const Header: React.FC<HeaderProps> = ({ onCategorySelect }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMobileServiceOpen, setIsMobileServiceOpen] = useState(false);
 
+  const navigate = useNavigate();
+  const location = useLocation();
+
   const handleLinkClick = () => {
     setIsMobileMenuOpen(false);
     setIsMobileServiceOpen(false);
   };
 
+  const handleHeroClick = () => {
+    if (location.pathname === '/') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      navigate('/');
+    }
+    handleLinkClick();
+  };
+
+  const handleContactClick = () => {
+    const scrollToContact = () => {
+      const contactSection = document.getElementById('contact');
+      if (contactSection) {
+        contactSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    };
+
+    if (location.pathname === '/') {
+      scrollToContact();
+    } else {
+      navigate('/');
+      setTimeout(scrollToContact, 300); // Delay for homepage to load
+    }
+
+    handleLinkClick();
+  };
+
   return (
     <nav className="fixed top-0 left-0 w-full z-50 bg-black/70 backdrop-blur-md shadow-md transition-all duration-300 font-playfair border-b border-white/10">
-      <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 2xl:px-8">
+      <div className="max-w-screen-3xl mx-auto px-4 sm:px-6 2xl:px-8">
         <div className="flex justify-between items-center h-16 2xl:h-20">
 
-          {/* Left Logo Section with Symbol + Logo */}
+          {/* Left Logo */}
           <Link 
             to="/" 
             className="flex items-center space-x-3 hover:opacity-90 transition-opacity"
             onClick={handleLinkClick}
           >
-            <img
-              src={symbol}
-              alt="Symbol Logo"
-              className="h-10 w-10 2xl:h-12 2xl:w-12 object-contain"
-            />
-            <img
-              src={logo}
-              alt="Kruenz Studio Logo"
-              className="h-8 2xl:h-10 object-contain"
-            />
+            <img src={symbol} alt="Symbol Logo" className="h-10 w-10 2xl:h-12 2xl:w-12 object-contain" />
+            <img src={logo} alt="Kruenz Studio Logo" className="h-8 2xl:h-10 object-contain" />
           </Link>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex absolute left-1/2 transform -translate-x-1/2 space-x-10 2xl:space-x-14 text-base 2xl:text-lg font-medium">
-            <Link 
-              to="/" 
-              className="relative group transition duration-300 px-2 py-1"
-              onClick={handleLinkClick}
-            >
+            <button onClick={handleHeroClick} className="relative group px-2 py-1 transition duration-300">
               <span className="text-white group-hover:text-gray-300">Home</span>
               <span className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-[2px] bg-white transition-all duration-300 group-hover:w-full" />
-            </Link>
+            </button>
 
-            <Link 
-              to="/about" 
-              className="relative group transition duration-300 px-2 py-1"
-              onClick={handleLinkClick}
-            >
+            <Link to="/about" onClick={handleLinkClick} className="relative group px-2 py-1 transition duration-300">
               <span className="text-white group-hover:text-gray-300">About</span>
               <span className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-[2px] bg-white transition-all duration-300 group-hover:w-full" />
             </Link>
 
-            <Link 
-              to="/contact" 
-              className="relative group transition duration-300 px-2 py-1"
-              onClick={handleLinkClick}
-            >
+            <button onClick={handleContactClick} className="relative group px-2 py-1 transition duration-300">
               <span className="text-white group-hover:text-gray-300">Contact</span>
               <span className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-[2px] bg-white transition-all duration-300 group-hover:w-full" />
-            </Link>
+            </button>
 
             <div className="relative group px-2 py-1">
               <button className="flex items-center text-white group-hover:text-gray-300 transition duration-300">
@@ -113,74 +123,47 @@ const Header: React.FC<HeaderProps> = ({ onCategorySelect }) => {
 
           {/* Mobile Menu Toggle */}
           <div className="md:hidden">
-            <button
-              onClick={() => setIsMobileMenuOpen(true)}
-              className="text-white hover:opacity-80 transition p-1"
-              aria-label="Open Menu"
-            >
+            <button onClick={() => setIsMobileMenuOpen(true)} className="text-white hover:opacity-80 transition p-1" aria-label="Open Menu">
               <Menu className="h-8 w-8" />
             </button>
           </div>
         </div>
       </div>
 
-      {/* Mobile Slide-Out Menu */}
+      {/* Mobile Menu */}
       <div
         className={`fixed top-0 right-0 h-screen w-64 sm:w-80 bg-black/90 backdrop-blur-md z-50 shadow-lg transform transition-transform duration-300 ${
           isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
         <div className="flex justify-end p-4 sm:p-6">
-          <button
-            onClick={() => setIsMobileMenuOpen(false)}
-            className="text-white hover:opacity-80 transition p-1"
-            aria-label="Close Menu"
-          >
+          <button onClick={() => setIsMobileMenuOpen(false)} className="text-white hover:opacity-80 transition p-1" aria-label="Close Menu">
             <X className="h-8 w-8 sm:h-9 sm:w-9" />
           </button>
         </div>
 
         <ul className="px-6 sm:px-8 space-y-5 sm:space-y-6 text-lg sm:text-xl text-white">
           <li>
-            <Link
-              to="/"
-              onClick={handleLinkClick}
-              className="block hover:text-gray-300 transition transform active:scale-95 py-1 px-3"
-            >
+            <button onClick={handleHeroClick} className="block w-full text-left hover:text-gray-300 transition transform active:scale-95 py-1 px-3">
               Home
-            </Link>
+            </button>
           </li>
           <li>
-            <Link
-              to="/about"
-              onClick={handleLinkClick}
-              className="block hover:text-gray-300 transition transform active:scale-95 py-1 px-3"
-            >
+            <Link to="/about" onClick={handleLinkClick} className="block hover:text-gray-300 transition transform active:scale-95 py-1 px-3">
               About
             </Link>
           </li>
           <li>
-            <Link
-              to="/contact"
-              onClick={handleLinkClick}
-              className="block hover:text-gray-300 transition transform active:scale-95 py-1 px-3"
-            >
+            <button onClick={handleContactClick} className="block w-full text-left hover:text-gray-300 transition transform active:scale-95 py-1 px-3">
               Contact
-            </Link>
+            </button>
           </li>
 
           {/* Mobile Services Dropdown */}
           <li className="pt-1">
-            <div
-              className="flex items-center justify-between cursor-pointer hover:text-gray-300 transition py-2 px-3"
-              onClick={() => setIsMobileServiceOpen(!isMobileServiceOpen)}
-            >
+            <div className="flex items-center justify-between cursor-pointer hover:text-gray-300 transition py-2 px-3" onClick={() => setIsMobileServiceOpen(!isMobileServiceOpen)}>
               <span>Services</span>
-              <ChevronDown
-                className={`h-5 w-5 transition-transform ${
-                  isMobileServiceOpen ? 'rotate-180' : ''
-                }`}
-              />
+              <ChevronDown className={`h-5 w-5 transition-transform ${isMobileServiceOpen ? 'rotate-180' : ''}`} />
             </div>
             {isMobileServiceOpen && (
               <ul className="mt-2 ml-4 space-y-2 border-l border-white/20 pl-4">
