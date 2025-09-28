@@ -51,7 +51,7 @@ const Services: React.FC = () => {
     <section className="relative w-full text-white overflow-hidden">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(10,10,10,1)_0%,rgba(15,15,15,0.95)_30%,rgba(30,30,30,0.7)_70%,rgba(60,60,60,0.5)_100%)]" />
 
-<div className="relative max-w-[1800px] mx-auto px-6 pt-12 pb-20 lg:pt-16 lg:pb-24 lg:px-16">        {/* Header */}
+      <div className="relative max-w-[1800px] mx-auto px-6 pt-12 pb-20 lg:pt-16 lg:pb-24 lg:px-16">        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -81,10 +81,9 @@ const Services: React.FC = () => {
               key={cat.key}
               onClick={() => setActiveCategory(cat.key as ServiceCategory)}
               className={`relative px-8 py-3 rounded-full font-gilda flex items-center gap-2 transition-all duration-300 backdrop-blur-md border/10
-                ${
-                  activeCategory === cat.key
-                    ? 'bg-gradient-to-r from-white/20 to-black-500 text-[#dfce82] shadow-lg shadow-black/30'
-                    : 'bg-white/10 text-gray-300 hover:text-[#dfce82] hover:bg-white/20 border border-white/20'
+                ${activeCategory === cat.key
+                  ? 'bg-gradient-to-r from-white/20 to-black-500 text-[#dfce82] shadow-lg shadow-black/30'
+                  : 'bg-white/10 text-gray-300 hover:text-[#dfce82] hover:bg-white/20 border border-white/20'
                 }`}
             >
               <span className="flex items-center gap-2">{cat.icon}{cat.label}</span>
