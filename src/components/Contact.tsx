@@ -1,96 +1,134 @@
-import React from 'react';
-import { Phone, Mail, MapPin } from 'lucide-react';
-import whatsappQR from '../whatsapp-qr.png';
-import instagramQR from '../instagram-qr.png';
+import React from "react";
+import { motion, Variants } from "framer-motion";
+import { Phone, Mail, MapPin, MessageCircle, Instagram } from "lucide-react";
+import whatsappQR from "../whatsapp-qr.png";
+import instagramQR from "../instagram-qr.png";
+
+// ✅ Type-safe Variants with easing cast
+const cardVariants: Variants = {
+  hidden: { opacity: 0, y: 40 },
+  visible: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.6,
+      delay: i * 0.2,
+      ease: [0.42, 0, 0.58, 1] as [number, number, number, number],
+    },
+  }),
+};
 
 const Contact: React.FC = () => {
   return (
     <section
-      id="contact"
-      className="py-24 px-4 sm:px-6 md:px-8 bg-gradient-to-b from-[#1c1e22] to-[#23262b] w-full text-white font-['Playfair_Display']"
-    >
-      <div className="max-w-screen-xl mx-auto">
-        {/* Header */}
-        <div className="text-center mb-20">
-          <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">
-            Let's Connect
-          </h2>
-          <p className="text-gray-400 text-base md:text-lg max-w-2xl mx-auto">
-            Have a project in mind or just want to say hello? Reach out to us through any of the options below — we're excited to collaborate with you.
-          </p>
-        </div>
+  id="contact"
+  className="pt-16 pb-24 px-6 md:px-12 bg-gradient-to-br from-[#0a0a0b] via-[#0f1011] to-[#070709] 
+             w-full text-white font-baskerville relative overflow-hidden"
+>
+      {/* Subtle background pattern */}
+      <div className="absolute inset-0 opacity-10 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgdmlld0JveD0iMCAwIDYwIDYwIj48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNkZmNlODIiIHN0cm9rZS13aWR0aD0iMC41Ij48cGF0aCBkPSJNMCwwIEw2MCw2ME02MCwwIEwwLDYwIi8+PC9nPjwvc3ZnPg==')]"></div>
 
-        {/* Contact Info Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-20">
+      <div className="max-w-7xl mx-auto relative z-10">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          viewport={{ once: true }}
+          className="text-center mb-24"
+        >
+          <h2 className="text-4xl md:text-4xl mb-6 text-[clamp(2rem,4vw,3rem)] tracking-tight font-gilda bg-clip-text">
+            Let&apos;s Connect
+          </h2>
+          <p className="text-lg text-gray-200 max-w-2xl mx-auto leading-relaxed font-gilda">
+            I would be delighted to connect with you. Whether you&apos;re
+            looking for services from our photo studio or 3D studio, feel free
+            to reach out.
+          </p>
+        </motion.div>
+
+        {/* Contact Cards */}
+        <div className="grid grid-cols-1 font-gilda md:grid-cols-3 gap-8 mb-24">
           {[
             {
-              icon: <Phone className="text-sky-400 h-8 w-8 mb-4" />,
-              title: 'Call Us',
-              info: '+919426665595',
-              link: 'tel:+9851237856',
+              icon: <Phone className="text-[#dfce82] h-10 w-10 mb-4" />,
+              title: "Call Us",
+              info: "+91 9426665595",
+              link: "tel:+91 9426665595",
             },
             {
-              icon: <Mail className="text-sky-400 h-8 w-8 mb-4" />,
-              title: 'Email Us',
-              info: 'kruenzstudio@gmail.com',
-              link: 'mailto:website.kerri@gmail.com',
+              icon: <Mail className="text-[#dfce82] h-10 w-10 mb-4" />,
+              title: "Email Us",
+              info: "kruenzstudio@gmail.com",
+              link: "mailto:kruenzstudio@gmail.com",
             },
             {
-              icon: <MapPin className="text-sky-400 h-8 w-8 mb-4" />,
-              title: 'Visit Office',
-              info: 'Navsari',
-              link: 'https://maps.google.com?q=202, Grasselli Street, Conway',
+              icon: <MapPin className="text-[#dfce82] h-10 w-10 mb-4" />,
+              title: "Location",
+              info: "Navsari, Gujarat",
+              link: "https://maps.google.com?q=Navsari,Gujarat",
             },
-          ].map(({ icon, title, info, link }, idx) => (
-            <a
-              key={idx}
+          ].map(({ icon, title, info, link }, i) => (
+            <motion.a
+              key={i}
               href={link}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-white/5 hover:bg-white/10 backdrop-blur-xl rounded-2xl p-8 flex flex-col items-center text-center transition-all duration-300 hover:scale-[1.03] shadow-lg hover:shadow-sky-600/10"
+              custom={i}
+              initial="hidden"
+              whileInView="visible"
+              variants={cardVariants}
+              viewport={{ once: true }}
+              className="group bg-gradient-to-b from-white/5 to-transparent hover:from-white/10 border border-[#dfce82]/30 
+                backdrop-blur-xl rounded-xl p-8 flex flex-col items-center text-center 
+                transition-all duration-500 hover:-translate-y-2 shadow-lg hover:shadow-xl hover:shadow-[#dfce82]/10 font-baskerville"
             >
-              {icon}
-              <h4 className="text-xl font-semibold mt-2">{title}</h4>
-              <p className="text-gray-400 text-sm mt-2">{info}</p>
-            </a>
+              <div className="transform group-hover:scale-110 transition-transform duration-300 mb-2">
+                {icon}
+              </div>
+              <h4 className="text-xl font-gilda mt-2 text-white mb-2">
+                {title}
+              </h4>
+              <p className="text-gray-300 text-base font-light">{info}</p>
+            </motion.a>
           ))}
         </div>
 
         {/* QR Codes */}
-        <div className="flex flex-col sm:flex-row justify-center items-center gap-8">
+        <div className="flex flex-col sm:flex-row justify-center items-center gap-12">
           {[
             {
               img: whatsappQR,
-              alt: 'WhatsApp QR Code',
-              label: 'Chat with us on WhatsApp',
+              alt: "WhatsApp QR Code",
+              label: "Chat with us on WhatsApp",
+              icon: <MessageCircle className="h-5 w-5 mr-2" />,
             },
             {
               img: instagramQR,
-              alt: 'Instagram QR Code',
-              label: 'Follow us on Instagram',
+              alt: "Instagram QR Code",
+              label: "Follow us on Instagram",
+              icon: <Instagram className="h-5 w-5 mr-2" />,
             },
-          ].map(({ img, alt, label }, idx) => (
+          ].map(({ img, alt, label, icon }, idx) => (
             <div
               key={idx}
-              className="bg-white/5 hover:bg-white/10 backdrop-blur-xl p-6 rounded-2xl text-center transition-all duration-300 hover:scale-[1.03] shadow-lg hover:shadow-sky-600/10"
+              className="bg-gradient-to-b from-white/5 to-transparent border border-[#dfce82]/20
+                backdrop-blur-xl p-8 rounded-xl text-center shadow-lg font-gilda"
             >
-              <img
-                src={img}
-                alt={alt}
-                className="w-36 h-36 sm:w-40 sm:h-40 mx-auto mb-4 rounded-xl shadow-md"
-              />
-              <p className="text-white text-lg font-medium">{label}</p>
+              <div>
+                <img
+                  src={img}
+                  alt={alt}
+                  className="w-44 h-44 mx-auto mb-6 rounded-lg shadow-lg"
+                />
+              </div>
+              <p className="text-gray-200 text-lg font-gilda flex items-center justify-center">
+                {icon} {label}
+              </p>
             </div>
           ))}
         </div>
       </div>
-      
-      {/* Add the font import in a style tag */}
-      <style>
-        {`
-          @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
-        `}
-      </style>
     </section>
   );
 };

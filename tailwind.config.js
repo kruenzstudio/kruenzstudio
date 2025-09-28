@@ -4,7 +4,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        playfair: ['"Playfair Display"', 'serif'],
+        baskerville: ['"Libre Baskerville"', 'serif'],
       },
       colors: {
         primary: {
@@ -16,8 +16,8 @@ export default {
         },
         accent: {
           DEFAULT: '#6366f1', // indigo-500
-          light: '#818cf8', // indigo-400
-          dark: '#4f46e5', // indigo-600
+          light: '#818cf8',   // indigo-400
+          dark: '#4f46e5',    // indigo-600
         },
       },
       backgroundImage: {
@@ -36,6 +36,12 @@ export default {
           '0%': { opacity: '0', transform: 'translateY(20px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
+      },
+      screens: {
+        '3xl': '1920px', // 👈 custom breakpoint for 32-inch screens
+      },
+      maxWidth: {
+        'screen-3xl': '1920px', // 👈 constrain containers nicely on big screens
       },
     },
   },

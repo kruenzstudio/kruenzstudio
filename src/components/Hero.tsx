@@ -42,7 +42,7 @@ const carousels: Record<ServiceCategory, { img: string; caption: string }[]> = {
     { img: img12, caption: 'img12' },
     { img: img13, caption: 'img13' },
     { img: img14, caption: 'img14' },
-    { img: img15, caption: 'img15' },
+    { img: img15, caption: 'img15' }
 
   ],
 };
@@ -66,7 +66,6 @@ const Hero: React.FC<HeroProps> = ({ selectedCategory }) => {
 
   const nextSlide = () => setCurrentIndex((prev) => (prev + 1) % featuredPhotos.length);
   const prevSlide = () => setCurrentIndex((prev) => (prev - 1 + featuredPhotos.length) % featuredPhotos.length);
-  const goToSlide = (index: number) => setCurrentIndex(index);
 
   const swipeHandlers = useSwipeable({
     onSwipedLeft: nextSlide,
@@ -81,12 +80,12 @@ const Hero: React.FC<HeroProps> = ({ selectedCategory }) => {
     <section
      id="hero"
      {...swipeHandlers}
-     className="m-0 mt-16 !p-0s w-screen h-full min-h-[calc(100vh-520px)] md:min-h-[calc(100vh+350px)] pt-[80px] bg-black relative overflow-hidden"
+     className="m-0 p-0 w-screen h-full pt-[65px] bg-black relative overflow-hidden"
      onMouseEnter={() => setIsHovered(true)}
      onMouseLeave={() => setIsHovered(false)}
 >
   {featuredPhotos.length > 0 ? (
-    <div className="absolute inset-0 w-full h-full flex items-center justify-center bg-black">
+    <div className="inset-0 w-full h-full flex items-center justify-center bg-black">
       <img
         src={current.img}
         alt={`Slide ${currentIndex + 1}`}
@@ -96,12 +95,12 @@ const Hero: React.FC<HeroProps> = ({ selectedCategory }) => {
       />
     </div>
   ) : (
-    <div className="absolute inset-0 flex items-center justify-center bg-gray-900 text-white text-xl">
+    <div className="inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent flex pointer-events-none">
       No images available
     </div>
   )}
 
-      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent pointer-events-none" />
+      <div className="inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent pointer-events-none" />
 
       {featuredPhotos.length > 0 && (
         <>
@@ -122,20 +121,6 @@ const Hero: React.FC<HeroProps> = ({ selectedCategory }) => {
         </>
       )}
 
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-3 z-20">
-        {featuredPhotos.map((_, index) => (
-          <button
-            key={index}
-            onClick={() => goToSlide(index)}
-            className={`w-3 h-3 md:w-3 md:h-3 rounded-full border-2 transition-all duration-300 ${
-              currentIndex === index
-                ? 'bg-[#35b9cd] border-[#45dbc9] scale-125'
-                : 'bg-white/40 border-white/60 hover:bg-white/60 hover:scale-110'
-            }`}
-            aria-label={`Go to slide ${index + 1}`}
-          />
-        ))}
-      </div>
     </section>
   );
 };

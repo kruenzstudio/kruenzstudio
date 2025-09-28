@@ -1,299 +1,757 @@
-import React, { useEffect, useState, useCallback, useRef } from 'react';
-import { X, ChevronLeft, ChevronRight, Maximize2, Download } from 'lucide-react';
+import React, {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import {
+  X,
+  ChevronLeft,
+  ChevronRight,
+  Maximize2,
+  Eye,
+  ZoomIn,
+  ZoomOut,
+  Grid3X3,
+  Square,
+} from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ReactCompareSlider, ReactCompareSliderImage } from "react-compare-slider";
+import logo from "../assets/logo.png";
+import type { AlbumItem } from "../data/albumData"; // keep your original import
 
-interface AlbumModalProps {
+// ---------- Local Types & Guards ----------
+type BeforeAfter = { before: string; after: string };
+type MediaObject = { src: string; caption?: string };
+type Media = string | BeforeAfter | MediaObject;
+
+// AlbumItem from your data might be compatible with Media; keep using AlbumItem but be defensive
+const isString = (v: any): v is string => typeof v === "string";
+const isBeforeAfter = (v: any): v is BeforeAfter =>
+  v && typeof v === "object" && "before" in v && "after" in v;
+const isMediaObject = (v: any): v is MediaObject =>
+  v && typeof v === "object" && "src" in v && typeof v.src === "string";
+
+// helper to extract a usable src for thumbnail/preview
+const getSrc = (item: Media | AlbumItem): string => {
+  if (isString(item)) return item;
+  if (isBeforeAfter(item)) return item.after || item.before || "";
+  if (isMediaObject(item)) return item.src;
+  // fallback to empty string
+  return "";
+};
+
+// ---------- Props ----------
+export interface AlbumModalProps {
   isOpen: boolean;
   onClose: () => void;
   albumTitle: string;
-  images: string[];
+  images: AlbumItem[] | Record<string, AlbumItem[]>;
 }
 
-const AlbumModal: React.FC<AlbumModalProps> = ({ isOpen, onClose, albumTitle, images }) => {
+// ---------- Component ----------
+const AlbumModal: React.FC<AlbumModalProps> = ({
+  isOpen,
+  onClose,
+  albumTitle,
+  images,
+}) => {
+  // ---------- State ----------
   const [fullscreenIndex, setFullscreenIndex] = useState<number | null>(null);
-  const [touchStartX, setTouchStartX] = useState<number | null>(null);
+  const [currentAlbum, setCurrentAlbum] = useState<AlbumItem[]>([]);
+  const [currentAlbumKey, setCurrentAlbumKey] = useState<string>("");
   const [isZoomed, setIsZoomed] = useState(false);
-  const [zoomPosition, setZoomPosition] = useState({ x: 50, y: 50 });
-  const [loadedImages, setLoadedImages] = useState<Set<number>>(new Set());
-  const observerRefs = useRef<(HTMLImageElement | null)[]>([]);
+  const [isDragging, setIsDragging] = useState(false);
+  const [zoomOrigin, setZoomOrigin] = useState<{ x: number; y: number }>({ x: 50, y: 50 });
+  const [dragPos, setDragPos] = useState<{ x: number; y: number }>({ x: 0, y: 0 }); // visible state for transforms
+  const dragStartRef = useRef<{ x: number; y: number } | null>(null);
+  const [viewMode, setViewMode] = useState<"single" | "grid">("single");
+  const [savedScrollPosition, setSavedScrollPosition] = useState<number>(0);
 
-  // Lock body scroll when modal is open
-  useEffect(() => {
-    document.body.style.overflow = isOpen ? 'hidden' : 'unset';
-    return () => {
-      document.body.style.overflow = 'unset';
-    };
-  }, [isOpen]);
-
-  // Preload images when modal opens
+  // ---------- Refs ----------
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+  const imgRef = useRef<HTMLImageElement | null>(null);
+  const lastKeydownRef = useRef<number>(0);
+  const lastScrollTimeRef = useRef<number>(0);
+  // ---------- Derived / Memo ----------
+  // Normalize images into current album when modal opens or images prop changes
   useEffect(() => {
     if (!isOpen) return;
 
-    const preloadImages = async () => {
-      await Promise.all(
-        images.map((src, index) => {
-          return new Promise<void>((resolve) => {
-            const img = new Image();
-            img.src = src;
-            img.onload = () => {
-              setLoadedImages(prev => {
-                const newSet = new Set(prev);
-                newSet.add(index);
-                return newSet;
-              });
-              resolve();
-            };
-            img.onerror = () => resolve();
-          });
-        })
-      );
-    };
+    // if images is array, use it; if object, pick first key
+    if (Array.isArray(images)) {
+      setCurrentAlbum(images);
+      setCurrentAlbumKey("");
+    } else {
+      const keys = Object.keys(images);
+      const key = keys.length ? keys[0] : "";
+      setCurrentAlbum(images[key] || []);
+      setCurrentAlbumKey(key);
+    }
 
-    preloadImages();
+    // reset viewer state only when modal opens
+    setFullscreenIndex(null);
+    setIsZoomed(false);
+    setIsDragging(false);
+    setDragPos({ x: 0, y: 0 });
+    setZoomOrigin({ x: 50, y: 50 });
+    setViewMode("single");
+    setSavedScrollPosition(0);
   }, [isOpen, images]);
 
-  // Set up IntersectionObserver for lazy loading
+  // restore scroll when leaving fullscreen back to grid
+  console.log(scrollRef.current, fullscreenIndex)
   useEffect(() => {
-    if (!isOpen || fullscreenIndex !== null) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            const index = Number(entry.target.getAttribute('data-index'));
-            if (!loadedImages.has(index)) {
-              const img = new Image();
-              img.src = images[index];
-              img.onload = () => {
-                setLoadedImages(prev => {
-                  const newSet = new Set(prev);
-                  newSet.add(index);
-                  return newSet;
-                });
-              };
-            }
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { rootMargin: '200px 0px', threshold: 0.01 }
-    );
-
-    observerRefs.current.forEach(ref => {
-      if (ref) observer.observe(ref);
-    });
-
-    return () => observer.disconnect();
-  }, [isOpen, images, loadedImages, fullscreenIndex]);
-
-  // Navigation functions
-  const nextImage = useCallback(() => {
-    if (fullscreenIndex !== null) {
-      setIsZoomed(false);
-      setFullscreenIndex((prev) => (prev! + 1) % images.length);
+    if (fullscreenIndex === null && scrollRef.current) {
+      requestAnimationFrame(() => {
+        scrollRef.current!.scrollTop = savedScrollPosition || 0;
+      });
     }
-  }, [fullscreenIndex, images]);
+  }, [fullscreenIndex, savedScrollPosition]);
 
-  const prevImage = useCallback(() => {
-    if (fullscreenIndex !== null) {
-      setIsZoomed(false);
-      setFullscreenIndex((prev) => (prev! - 1 + images.length) % images.length);
-    }
-  }, [fullscreenIndex, images]);
-
-  // Keyboard navigation
-  const handleKeyDown = useCallback(
-    (e: KeyboardEvent) => {
-      if (!isOpen) return;
-      if (e.key === 'Escape') {
-        if (isZoomed) {
-          setIsZoomed(false);
-        } else {
-          fullscreenIndex === null ? onClose() : setFullscreenIndex(null);
+  // ---------- Preload neighbors for smoother navigation ----------
+  const preloadNeighbor = useCallback(
+    (index: number | null) => {
+      if (index === null || currentAlbum.length === 0) return;
+      const idxs = [index - 1, index + 1].map((i) =>
+        (i + currentAlbum.length) % currentAlbum.length
+      );
+      idxs.forEach((i) => {
+        const src = getSrc(currentAlbum[i]);
+        if (src && (src.endsWith(".jpg") || src.endsWith(".jpeg") || src.endsWith(".png") || src.includes("data:"))) {
+          const im = new Image();
+          im.src = src;
         }
-      }
-      if (e.key === 'ArrowLeft') prevImage();
-      if (e.key === 'ArrowRight') nextImage();
-      if (e.key === ' ' || e.key === 'Enter') {
-        if (fullscreenIndex === null && images.length > 0) {
-          setFullscreenIndex(0);
-        }
-      }
+      });
     },
-    [fullscreenIndex, isOpen, isZoomed, nextImage, prevImage, onClose, images]
+    [currentAlbum]
   );
 
-  // Touch gestures for mobile
-  const handleTouchStart = (e: React.TouchEvent) => {
-    setTouchStartX(e.touches[0].clientX);
-  };
-
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartX === null || isZoomed) return;
-    const deltaX = e.changedTouches[0].clientX - touchStartX;
-    if (deltaX > 50) prevImage();
-    else if (deltaX < -50) nextImage();
-    setTouchStartX(null);
-  };
-
-  // Zoom functionality
-  const handleZoom = (e: React.MouseEvent) => {
-    if (fullscreenIndex === null) return;
-    
-    const container = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - container.left) / container.width) * 100;
-    const y = ((e.clientY - container.top) / container.height) * 100;
-    
-    setZoomPosition({ x, y });
-    setIsZoomed(!isZoomed);
-  };
-
-  // Download image
-  const handleDownload = () => {
-    if (fullscreenIndex === null) return;
-    const link = document.createElement('a');
-    link.href = images[fullscreenIndex];
-    link.download = `${albumTitle}-${fullscreenIndex + 1}.jpg`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
-
   useEffect(() => {
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [handleKeyDown]);
+    preloadNeighbor(fullscreenIndex);
+  }, [fullscreenIndex, preloadNeighbor]);
 
-  if (!isOpen) return null;
+  // ---------- Navigation ----------
+  const nextImage = useCallback(() => {
+    if (fullscreenIndex === null || currentAlbum.length === 0) return;
+    setIsZoomed(false);
+    setIsDragging(false);
+    setDragPos({ x: 0, y: 0 });
+    setFullscreenIndex((prev) => ((prev! + 1) % currentAlbum.length));
+  }, [fullscreenIndex, currentAlbum.length]);
 
-  return (
-    <div className="fixed inset-0 z-[100] bg-black/95 backdrop-blur-lg flex items-center justify-center animate-fadeIn font-['Playfair_Display']">
+  const prevImage = useCallback(() => {
+    if (fullscreenIndex === null || currentAlbum.length === 0) return;
+    setIsZoomed(false);
+    setIsDragging(false);
+    setDragPos({ x: 0, y: 0 });
+    setFullscreenIndex((prev) => ((prev! - 1 + currentAlbum.length) % currentAlbum.length));
+  }, [fullscreenIndex, currentAlbum.length]);
+
+  // ---------- Throttled scroll for gallery ----------
+  const throttledScroll = useCallback((direction: "up" | "down") => {
+    const now = Date.now();
+    if (now - lastScrollTimeRef.current < 40) return; // throttle ~25fps
+    lastScrollTimeRef.current = now;
+    const scrollAmount = 150;
+    if (!scrollRef.current) return;
+    const nextTop = direction === "down"
+      ? scrollRef.current.scrollTop + scrollAmount
+      : scrollRef.current.scrollTop - scrollAmount;
+    requestAnimationFrame(() => scrollRef.current && scrollRef.current.scrollTo({ top: nextTop }));
+  }, []);
+
+  // ---------- Keyboard shortcuts ----------
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKey = (e: KeyboardEvent) => {
+      // small rate limit to avoid repeated handling in some browsers
+      const now = Date.now();
+      if (now - lastKeydownRef.current < 20) return;
+      lastKeydownRef.current = now;
+
+      if (!isOpen) return;
+      const key = e.key;
+
+      if (key === "Escape") {
+        if (isZoomed) {
+          // exit zoom
+          setIsZoomed(false);
+          setIsDragging(false);
+          setDragPos({ x: 0, y: 0 });
+        } else if (fullscreenIndex !== null) {
+          // go back to gallery, preserve scroll
+          if (scrollRef.current) setSavedScrollPosition(scrollRef.current.scrollTop);
+          setFullscreenIndex(null);
+        } else {
+          onClose();
+        }
+      } else if (key === "ArrowLeft") {
+        if (fullscreenIndex !== null) prevImage();
+      } else if (key === "ArrowRight") {
+        if (fullscreenIndex !== null) nextImage();
+      } else if (key === " " || key === "Spacebar") {
+        if (fullscreenIndex !== null) {
+          e.preventDefault();
+          nextImage();
+        }
+      } else if (key === "ArrowDown") {
+        if (fullscreenIndex === null) {
+          e.preventDefault();
+          throttledScroll("down");
+        }
+      } else if (key === "ArrowUp") {
+        if (fullscreenIndex === null) {
+          e.preventDefault();
+          throttledScroll("up");
+        }
+      }
+    };
+
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [isOpen, fullscreenIndex, isZoomed, nextImage, prevImage, onClose, throttledScroll]);
+
+  // ---------- Zoom/pan event handlers ----------
+  const onToggleZoom = useCallback(
+    (e: React.MouseEvent) => {
+      if (fullscreenIndex === null) return;
+      const target = e.currentTarget as HTMLElement;
+      const rect = target.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      setZoomOrigin({ x, y });
+
+      if (!isZoomed) {
+        setIsZoomed(true);
+        setIsDragging(false);
+        setDragPos({ x: 0, y: 0 });
+      } else {
+        setIsZoomed(false);
+        setIsDragging(false);
+        setDragPos({ x: 0, y: 0 });
+      }
+    },
+    [fullscreenIndex, isZoomed]
+  );
+
+  const onMouseDown = useCallback((e: React.MouseEvent) => {
+    if (!isZoomed) return;
+    e.preventDefault();
+    setIsDragging(true);
+    dragStartRef.current = { x: e.clientX - dragPos.x, y: e.clientY - dragPos.y };
+  }, [isZoomed, dragPos]);
+
+  const onMouseMove = useCallback((e: React.MouseEvent) => {
+    if (!isZoomed || !isDragging || !dragStartRef.current) return;
+    e.preventDefault();
+    const deltaX = e.clientX - dragStartRef.current.x;
+    const deltaY = e.clientY - dragStartRef.current.y;
+
+    // clamp
+    const clamp = (v: number, min = -1000, max = 1000) => Math.max(min, Math.min(max, v));
+    setDragPos({ x: clamp(deltaX, -600, 600), y: clamp(deltaY, -600, 600) });
+  }, [isZoomed, isDragging]);
+
+  const onMouseUp = useCallback(() => {
+    setIsDragging(false);
+    dragStartRef.current = null;
+  }, []);
+
+  // Touch counterparts
+  const onTouchStart = useCallback((e: React.TouchEvent) => {
+    if (!isZoomed) return;
+    const t = e.touches[0];
+    setIsDragging(true);
+    dragStartRef.current = { x: t.clientX - dragPos.x, y: t.clientY - dragPos.y };
+  }, [isZoomed, dragPos]);
+
+  const onTouchMove = useCallback((e: React.TouchEvent) => {
+    if (!isZoomed || !isDragging || !dragStartRef.current) return;
+    const t = e.touches[0];
+    const deltaX = t.clientX - dragStartRef.current.x;
+    const deltaY = t.clientY - dragStartRef.current.y;
+    const clamp = (v: number, min = -1000, max = 1000) => Math.max(min, Math.min(max, v));
+    setDragPos({ x: clamp(deltaX, -600, 600), y: clamp(deltaY, -600, 600) });
+  }, [isZoomed, isDragging]);
+
+  const onTouchEnd = useCallback(() => {
+    setIsDragging(false);
+    dragStartRef.current = null;
+  }, []);
+
+  // ---------- Image click open (handles sub-albums) ----------
+  const handleImageClick = useCallback((arr: AlbumItem[], idx: number, key?: string) => {
+    if (scrollRef.current) setSavedScrollPosition(scrollRef.current.scrollTop);
+    if (key && key !== currentAlbumKey) {
+      setCurrentAlbumKey(key);
+    }
+    setCurrentAlbum(arr);
+    setFullscreenIndex(idx);
+  }, [currentAlbumKey]);
+
+  // ---------- Render helpers ----------
+  // Before/After Slider component (memo-friendly)
+  const BeforeAfterSlider: React.FC<{
+    before: string;
+    after: string;
+    fullscreen?: boolean;
+    alt?: string;
+    onClick?: (e?: any) => void;
+  }> = ({ before, after, fullscreen = false, alt = "Before/After", onClick }) => {
+    return (
       <div
-        className={`relative w-full h-full overflow-hidden flex flex-col ${
-          fullscreenIndex === null ? 'bg-[#0f0f12]' : 'bg-black'
-        }`}
+        onClick={onClick}
+        className={`relative flex items-center justify-center ${fullscreen ? "w-[90vw] max-h-[80vh]" : "w-full h-full aspect-[4/5]"
+          }`}
+        aria-label={alt}
       >
-        {/* Header */}
-        {fullscreenIndex === null && (
-          <div className="flex justify-between items-center px-6 py-4 text-white bg-[#0f0f12] border-b border-gray-800 sticky top-0 z-10">
-            <h2 className="text-xl font-medium tracking-wide text-[#e8eff0]">{albumTitle}</h2>
-            <button 
-              onClick={onClose} 
-              className="p-2 hover:bg-white/10 rounded-full transition hover:text-[#5de7f0]"
-              aria-label="Close gallery"
-            >
-              <X className="w-6 h-6" />
-            </button>
+        <ReactCompareSlider
+          itemOne={<ReactCompareSliderImage src={before} alt={`${alt} before`} />}
+          itemTwo={<ReactCompareSliderImage src={after} alt={`${alt} after`} />}
+          className={`rounded-2xl overflow-hidden ${fullscreen ? "w-full h-[80vh] max-w-[90vw]" : "w-full h-full"}`}
+          position={50}
+          handle={
+            <div className="w-10 h-10 bg-white/80 border border-black/20 rounded-full shadow-lg flex items-center justify-center">
+              <span className="w-2 h-6 bg-gray-700 rounded-full" />
+            </div>
+          }
+        />
+        <span className="absolute top-3 left-3 bg-black/60 text-white text-xs sm:text-sm font-gilda px-3 py-1 rounded-md">
+          Before
+        </span>
+        <span className="absolute top-3 right-3 bg-black/60 text-white text-xs sm:text-sm font-gilda px-3 py-1 rounded-md">
+          After
+        </span>
+      </div>
+    );
+  };
+
+  // render media (image/video/youtube/before-after)
+  const renderMedia = useCallback((item: AlbumItem | Media, idx: number, fullscreen = false) => {
+    // before/after
+    if (isBeforeAfter(item)) {
+      return (
+        <BeforeAfterSlider
+          key={`ba-${idx}`}
+          before={item.before}
+          after={item.after}
+          fullscreen={fullscreen}
+          alt={`${albumTitle} - ${idx + 1}`}
+        />
+      );
+    }
+
+    const src = getSrc(item as any);
+    if (!src) return null;
+
+    // youtube
+    const isYouTube = src.includes("youtube.com") || src.includes("youtu.be");
+    if (isYouTube) {
+      const getVideoId = (url: string) => {
+        try {
+          if (url.includes("youtube.com")) {
+            return new URL(url).searchParams.get("v");
+          } else {
+            return url.split("/").pop()?.split("?")[0];
+          }
+        } catch {
+          return null;
+        }
+      };
+      const id = getVideoId(src);
+      if (!id) return null;
+      return (
+        <div
+          key={`yt-${idx}`}
+          className={`${fullscreen ? "w-[90vw] h-[80vh]" : "w-full h-full aspect-[4/5]"} rounded-2xl overflow-hidden shadow-lg bg-black`}
+        >
+          <iframe
+            src={`https://www.youtube.com/embed/${id}`}
+            title={`YouTube video ${idx + 1}`}
+            frameBorder={0}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+            className="w-full h-full"
+          />
+        </div>
+      );
+    }
+
+    // video files
+    const lower = src.toLowerCase();
+    if (lower.endsWith(".mp4") || lower.endsWith(".webm") || lower.endsWith(".mov")) {
+      return (
+        <video
+          key={`vid-${idx}`}
+          controls
+          autoPlay={fullscreen}
+          loop
+          muted
+          playsInline
+          className={`${fullscreen ? "max-h-[90vh] max-w-[95vw] object-contain" : "w-full h-full object-cover aspect-[4/5]"} rounded-2xl shadow-lg bg-black`}
+        >
+          <source src={src} />
+          Your browser does not support the video tag.
+        </video>
+      );
+    }
+
+    // image
+    // compute className and inline style for transform when zoomed
+    const transformStyle: React.CSSProperties | undefined = fullscreen && isZoomed
+      ? {
+        transform: `scale(2) translate(${dragPos.x}px, ${dragPos.y}px)`,
+        transformOrigin: `${zoomOrigin.x}% ${zoomOrigin.y}%`,
+        transition: isDragging ? "none" : "transform 0.2s ease-out",
+      }
+      : { transform: "scale(1)", transition: "transform 0.3s ease" };
+
+    const cursorClass = fullscreen
+      ? isZoomed ? (isDragging ? "cursor-grabbing" : "cursor-grab") : "cursor-zoom-in"
+      : "cursor-pointer";
+
+    return (
+      <motion.img
+        key={`img-${idx}`}
+        ref={fullscreen ? (imgRef as any) : null}
+        src={src}
+        alt={`${albumTitle} - ${idx + 1}`}
+        loading="lazy"
+        decoding="async"
+        className={`rounded-2xl select-none ${fullscreen ? "max-h-[90vh] max-w-[95vw] object-contain" : "w-full h-full object-cover aspect-[4/5]"} ${cursorClass}`}
+        style={transformStyle}
+        onClick={fullscreen ? onToggleZoom : undefined}
+        onMouseDown={fullscreen ? onMouseDown : undefined}
+        onMouseMove={fullscreen ? onMouseMove : undefined}
+        onMouseUp={fullscreen ? onMouseUp : undefined}
+        onMouseLeave={fullscreen ? onMouseUp : undefined}
+        onTouchStart={fullscreen ? onTouchStart : undefined}
+        onTouchMove={fullscreen ? onTouchMove : undefined}
+        onTouchEnd={fullscreen ? onTouchEnd : undefined}
+      />
+    );
+  }, [albumTitle, isZoomed, isDragging, dragPos, zoomOrigin, onToggleZoom, onMouseDown, onMouseMove, onMouseUp, onTouchStart, onTouchMove, onTouchEnd]);
+
+  // ---------- Grid rendering ----------
+  const renderImageGrid = useCallback((arr: AlbumItem[], name?: string) => {
+    return (
+      <div key={name || "main"} className={name ? "mb-12" : ""}>
+        {name && (
+          <div className="mb-6">
+            <h3 className="text-white text-2xl font-gilda  tracking-wide mb-2">
+              {name}
+            </h3>
+            <div className="h-px bg-gradient-to-r from-transparent via-white/30 to-transparent" />
           </div>
         )}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          {arr.map((item, idx) => {
+            const ba = isBeforeAfter(item);
+            const thumbnail = getSrc(item as any);
 
-        {/* Fullscreen Viewer */}
-        {fullscreenIndex !== null ? (
-          <div
-            className="absolute inset-0 z-[101] flex items-center justify-center bg-black"
-            onTouchStart={handleTouchStart}
-            onTouchEnd={handleTouchEnd}
-          >
-            {/* Navigation Arrows */}
-            <button
-              onClick={prevImage}
-              className="absolute left-6 p-3 bg-black/60 hover:bg-[#5de7f0]/30 text-white rounded-full z-10 transition-all hover:scale-110 shadow-lg"
-              aria-label="Previous image"
-            >
-              <ChevronLeft className="h-7 w-7" />
-            </button>
-
-            {/* Main Image with Zoom */}
-            <div 
-              className="relative w-full h-full flex items-center justify-center cursor-zoom-in"
-              onClick={handleZoom}
-            >
-              <img
-                src={images[fullscreenIndex]}
-                alt={`${albumTitle} - Image ${fullscreenIndex + 1}`}
-                className={`max-w-full max-h-full w-auto h-auto object-contain transition-transform duration-300 ease-out ${
-                  isZoomed ? 'scale-150' : 'scale-100'
-                }`}
-                style={{
-                  transformOrigin: `${zoomPosition.x}% ${zoomPosition.y}%`,
-                  maxHeight: '90vh',
-                  maxWidth: '90vw'
-                }}
-              />
-            </div>
-
-            <button
-              onClick={nextImage}
-              className="absolute right-6 p-3 bg-black/60 hover:bg-[#5de7f0]/30 text-white rounded-full z-10 transition-all hover:scale-110 shadow-lg"
-              aria-label="Next image"
-            >
-              <ChevronRight className="h-7 w-7" />
-            </button>
-
-            {/* Image Counter */}
-            <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 px-4 py-2 bg-black/70 text-gray-200 text-sm rounded-full backdrop-blur-sm">
-              {fullscreenIndex + 1} / {images.length}
-            </div>
-
-            {/* Action Buttons */}
-            <div className="absolute top-6 right-6 flex gap-3">
-              <button
-                onClick={handleDownload}
-                className="p-2.5 bg-black/60 hover:bg-[#5de7f0]/30 rounded-full z-10 transition-all hover:scale-110"
-                aria-label="Download image"
+            return (
+              <motion.div
+                key={idx}
+                className="relative group overflow-hidden rounded-2xl shadow-2xl bg-gradient-to-br from-gray-800/30 to-gray-900/50 aspect-[4/5] border border-white/10 backdrop-blur-sm"
+                whileHover={{ scale: 1.03, y: -6 }}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35, delay: idx * 0.03 }}
               >
-                <Download className="w-5 h-5 text-white" />
-              </button>
-              <button
-                onClick={() => setIsZoomed(!isZoomed)}
-                className="p-2.5 bg-black/60 hover:bg-[#5de7f0]/30 rounded-full z-10 transition-all hover:scale-110"
-                aria-label={isZoomed ? "Zoom out" : "Zoom in"}
-              >
-                <Maximize2 className="w-5 h-5 text-white" />
-              </button>
-              <button
-                onClick={() => setFullscreenIndex(null)}
-                className="p-2.5 bg-black/60 hover:bg-[#5de7f0]/30 rounded-full z-10 transition-all hover:scale-110"
-                aria-label="Exit fullscreen"
-              >
-                <X className="w-5 h-5 text-white" />
-              </button>
-            </div>
-          </div>
-        ) : (
-          /* Thumbnail Grid View */
-          <div className="p-4 overflow-y-auto flex-1">
-            <div className="columns-2 sm:columns-3 lg:columns-4 gap-2">
-              {images.map((src, index) => (
-                <div key={index} className="mb-4 group relative">
-                  <button
-                    onClick={() => setFullscreenIndex(index)}
-                    className="block w-full overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300"
+                {ba ? (
+                  <div
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`Open before/after ${idx + 1}`}
+                    onClick={() => handleImageClick(arr, idx, name)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        handleImageClick(arr, idx, name);
+                      }
+                    }}
+                    className="w-full h-full block focus:outline-none focus:ring-2 focus:ring-white/30 rounded-2xl cursor-pointer"
                   >
-                    {loadedImages.has(index) ? (
-                      <img
-                        ref={el => observerRefs.current[index] = el}
-                        src={src}
-                        alt={`${albumTitle} - Thumbnail ${index + 1}`}
-                        className="max-w-full max-h-[80vh] object-cover rounded-xl transition-transform duration-500 group-hover:scale-105"
-                        loading="lazy"
-                        data-index={index}
-                      />
-                    ) : (
-                      <div className="w-full h-64 bg-gray-800 rounded-xl animate-pulse flex items-center justify-center">
-                        <div className="text-gray-500">Loading...</div>
+                    {renderMedia(item, idx)}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 flex items-center justify-center transition-all duration-500">
+                      <div className="bg-white/20 backdrop-blur-md rounded-full p-4 border border-white/30">
+                        <Eye className="text-white w-8 h-8" />
                       </div>
+                    </div>
+                    <div className="absolute top-3 right-3 bg-black/60 text-white text-xs px-3 py-1 rounded-full opacity-0 group-hover:opacity-100 transition">
+                      Before/After
+                    </div>
+                  </div>
+                ) : (
+                  <button
+                    onClick={() => handleImageClick(arr, idx, name)}
+                    className="w-full h-full block focus:outline-none focus:ring-2 focus:ring-white/30 rounded-2xl"
+                    aria-label={`Open image ${idx + 1}`}
+                  >
+                    {thumbnail ? (
+                      <img src={thumbnail} alt={`${albumTitle} ${idx + 1}`} className="w-full h-full object-cover" loading="lazy" />
+                    ) : (
+                      <div className="w-full h-full bg-white/5 flex items-center justify-center">No preview</div>
                     )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-                      <span className="text-white text-sm font-medium tracking-wide">View Full Image</span>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-center justify-center">
+                      <div className="bg-white/20 backdrop-blur-md rounded-full p-4 border border-white/30">
+                        <Eye className="text-white w-8 h-8" />
+                      </div>
+                    </div>
+                    <div className="absolute top-3 right-3 bg-black/60 text-white text-xs px-3 py-1  opacity-0 group-hover:opacity-100 transition">
+                      {idx + 1}
                     </div>
                   </button>
+                )}
+              </motion.div>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }, [albumTitle, handleImageClick, renderMedia]);
+
+  const renderGrid = useCallback(() => {
+    if (Array.isArray(images)) {
+      return renderImageGrid(images);
+    } else {
+      return Object.entries(images).map(([k, arr]) => renderImageGrid(arr, k));
+    }
+  }, [images, renderImageGrid]);
+
+  // ---------- Fullscreen grid (for viewMode grid inside fullscreen) ----------
+  const renderFullscreenGrid = useCallback(() => {
+    return (
+      <div className="w-full h-full overflow-y-auto p-6 scrollbar-thin scrollbar-thumb-white/20 scrollbar-track-transparent">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+          {currentAlbum.map((item, idx) => (
+            <motion.div
+              key={idx}
+              className="relative group overflow-hidden rounded-xl shadow-lg bg-gradient-to-br from-gray-800/30 to-gray-900/50 aspect-square border border-white/10 backdrop-blur-sm cursor-pointer"
+              whileHover={{ scale: 1.05 }}
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.25, delay: idx * 0.02 }}
+              onClick={() => { setViewMode("single"); setFullscreenIndex(idx); }}
+            >
+              {isBeforeAfter(item) ? (
+                <BeforeAfterSlider before={item.before} after={item.after} />
+              ) : (
+                <img src={getSrc(item as any)} alt={`img-${idx}`} className="w-full h-full object-cover" loading="lazy" />
+              )}
+
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 flex items-center justify-center transition-all duration-300">
+                <div className="bg-white/20 backdrop-blur-md rounded-full p-2 border border-white/30">
+                  <Eye className="w-5 h-5 text-white" />
                 </div>
-              ))}
+              </div>
+
+              <div className="absolute top-2 right-2 bg-black/60 text-white text-xs px-2 py-1 rounded-full opacity-0 group-hover:opacity-100 transition">
+                {idx + 1}
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    );
+  }, [currentAlbum]);
+
+  // ---------- Early return if closed ----------
+  if (!isOpen) return null;
+
+  // ---------- Render ----------
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          className="fixed inset-0 z-50 bg-gradient-to-br from-black/98 via-gray-900/95 to-black/98 backdrop-blur-2xl flex items-center justify-center p-4"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.25 }}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${albumTitle} gallery`}
+        >
+          <div className="relative w-full h-full max-w-7xl mx-auto flex flex-col bg-gradient-to-br from-gray-900/40 via-gray-800/30 to-gray-900/40 backdrop-blur-xl rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
+            {/* Header (only show when not fullscreen view) */}
+            {fullscreenIndex === null && (
+              <div className="flex justify-between items-center px-6 py-5 bg-gradient-to-r from-black/80 via-gray-900/60 to-black/80 sticky top-0 z-10 border-b border-white/10">
+                <div className="flex items-center space-x-3">
+                  <img src={logo} alt="Logo" className="h-10" />
+                  <div className="h-8 w-px bg-gradient-to-b from-transparent via-white/30 to-transparent" />
+                  <div className="text-white/80 text-sm font-glida">PHOTOGRAPHY STUDIO</div>
+                </div>
+
+                <div className="flex-1 text-justify-center text-center">
+                  <h2 className="text-white text-2xl font-gilda font-light tracking-wide">
+                    {albumTitle}
+                    {currentAlbumKey && <span className="text-white/60 text-lg ml-2">• {currentAlbumKey}</span>}
+                  </h2>
+                  <div className="text-white/50 text-sm mt-1 font-glida">
+                    {currentAlbum.length} {currentAlbum.length === 1 ? "Image" : "Images"}
+                  </div>
+                </div>
+
+                <button
+                  onClick={onClose}
+                  className="group p-3 bg-white/5 hover:bg-white/15 rounded-2xl transition focus:outline-none focus:ring-2 focus:ring-white/30 border border-white/10"
+                  aria-label="Close gallery"
+                >
+                  <X className="w-6 h-6 text-white" />
+                </button>
+              </div>
+            )}
+
+            {/* Content */}
+            <div className="flex-1 overflow-hidden">
+              {/* <AnimatePresence mode="wait"> */}
+              {fullscreenIndex !== null && (
+                <motion.div
+                  key="viewer"
+                  className="relative w-full h-full flex items-center justify-center bg-gradient-to-br from-gray-900 via-black to-gray-900"
+                  initial={{ opacity: 0, scale: 0.98 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.98 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  {/* Top-left view toggles */}
+                  <div className="absolute top-6 left-6 z-20 flex gap-2">
+                    <button
+                      onClick={() => setViewMode("single")}
+                      className={`group p-3 rounded-2xl transition focus:outline-none focus:ring-2 focus:ring-white/30 border ${viewMode === "single" ? "bg-white/15 border-white/30 text-white" : "bg-white/5 border-white/10 text-white/60 hover:bg-white/10"}`}
+                      aria-label="Single view"
+                    >
+                      <Square className="w-5 h-5" />
+                    </button>
+                    <button
+                      onClick={() => setViewMode("grid")}
+                      className={`group p-3 rounded-2xl transition focus:outline-none focus:ring-2 focus:ring-white/30 border ${viewMode === "grid" ? "bg-white/15 border-white/30 text-white" : "bg-white/5 border-white/10 text-white/60 hover:bg-white/10"}`}
+                      aria-label="Grid view"
+                    >
+                      <Grid3X3 className="w-5 h-5" />
+                    </button>
+                  </div>
+
+                  {/* Prev / Next (single view only) */}
+                  {viewMode === "single" && currentAlbum.length > 1 && (
+                    <>
+                      <button
+                        onClick={prevImage}
+                        className="absolute left-6 z-20 p-4 bg-white/5 hover:bg-white/15 rounded-2xl text-white transition focus:outline-none focus:ring-2 focus:ring-white/30 border border-white/10 shadow-2xl"
+                        aria-label="Previous image"
+                      >
+                        <ChevronLeft className="w-7 h-7" />
+                      </button>
+                      <button
+                        onClick={nextImage}
+                        className="absolute right-6 z-20 p-4 bg-white/5 hover:bg-white/15 rounded-2xl text-white transition focus:outline-none focus:ring-2 focus:ring-white/30 border border-white/10 shadow-2xl"
+                        aria-label="Next image"
+                      >
+                        <ChevronRight className="w-7 h-7" />
+                      </button>
+                    </>
+                  )}
+
+                  {/* Close */}
+                  <button
+                    onClick={() => {
+                      if (scrollRef.current) setSavedScrollPosition(scrollRef.current.scrollTop);
+                      setFullscreenIndex(null);
+                    }}
+                    className="absolute top-6 right-6 z-20 p-3 bg-white/5 hover:bg-white/15 rounded-2xl text-white transition focus:outline-none focus:ring-2 focus:ring-white/30 border border-white/10 shadow-2xl"
+                    aria-label="Close"
+                  >
+                    <X className="w-6 h-6" />
+                  </button>
+
+                  {/* Main viewer */}
+                  <div className="flex items-center justify-center w-full h-full p-4">
+                    {viewMode === "single" ? (
+                      currentAlbum[fullscreenIndex] && renderMedia(currentAlbum[fullscreenIndex], fullscreenIndex, true)
+                    ) : (
+                      renderFullscreenGrid()
+                    )}
+                  </div>
+
+                  {/* Bottom controls (single view) */}
+                  {/* {viewMode === "single" && (
+                    <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex gap-4 z-20">
+                      <button
+                        onClick={() => {
+                          if (!isZoomed) setZoomOrigin({ x: 50, y: 50 });
+                          setIsZoomed((v) => !v);
+                          setIsDragging(false);
+                          setDragPos({ x: 0, y: 0 });
+                        }}
+                        className="group p-4 bg-white/5 hover:bg-white/15 rounded-2xl text-white transition focus:outline-none focus:ring-2 focus:ring-white/30 border border-white/10 shadow-2xl"
+                        aria-label={isZoomed ? "Zoom out" : "Zoom in"}
+                      >
+                        {isZoomed ? <ZoomOut className="w-6 h-6" /> : <ZoomIn className="w-6 h-6" />}
+                      </button>
+
+                      <button
+                        onClick={() => {
+                          if (scrollRef.current) setSavedScrollPosition(scrollRef.current.scrollTop);
+                          setFullscreenIndex(null);
+                        }}
+                        className="group p-4 bg-white/5 hover:bg-white/15 rounded-2xl text-white transition focus:outline-none focus:ring-2 focus:ring-white/30 border border-white/10 shadow-2xl"
+                        aria-label="Back to gallery"
+                      >
+                        <Maximize2 className="w-6 h-6" />
+                      </button>
+                    </div>
+                  )} */}
+
+                  {/* Top center counter / photos */}
+                  {viewMode === "single" && currentAlbum.length > 1 && (
+                    <div className="absolute bottom-5 right-10 transform -translate-x-1/2 z-20 bg-white/10 backdrop-blur-xl text-white px-6 py-3 rounded-2xl text-sm font-medium border border-white/20 shadow-2xl">
+                      <span className="text-white/80">{fullscreenIndex + 1}</span>
+                      <span className="text-white/40 mx-2">of</span>
+                      <span className="text-white/80">{currentAlbum.length}</span>
+                    </div>
+                  )}
+
+                  {viewMode === "grid" && (
+                    <div className="absolute top-6 left-1/2 transform -translate-x-1/2 z-20 bg-white/10 backdrop-blur-xl text-white px-6 py-3 rounded-2xl text-sm font-medium border border-white/20 shadow-2xl">
+                      <span className="text-white/80">{currentAlbum.length}</span>
+                      <span className="text-white/40 mx-2">Photos</span>
+                    </div>
+                  )}
+                </motion.div>
+              )}
+              {/* /* Gallery grid view */}
+              <motion.div
+                key="grid"
+                ref={scrollRef}
+                tabIndex={0}
+                className="h-full overflow-y-auto p-8 focus:outline-none scrollbar-thin scrollbar-thumb-white/20 scrollbar-track-transparent"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.32 }}
+              >
+                {renderGrid()}
+
+                {currentAlbum.length === 0 && (
+                  <div className="flex flex-col items-center justify-center h-64 text-white/60">
+                    <div className="w-16 h-16 bg-white/10 rounded-2xl mb-4 flex items-center justify-center border border-white/20">
+                      <Eye className="w-8 h-8 text-white/40" />
+                    </div>
+                    <p className="text-lg font-light">No media found in this album</p>
+                    <p className="text-sm text-white/40 mt-2">Check back later for new content</p>
+                  </div>
+                )}
+              </motion.div>
+              {/* )} */}
+              {/* </AnimatePresence> */}
             </div>
           </div>
-        )}
-      </div>
-    </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 };
 

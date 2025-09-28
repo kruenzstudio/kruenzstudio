@@ -1,70 +1,57 @@
-import React, { useState } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+// src/App.tsx
+import React, { useState } from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
-import Header from './components/Header';
-import Hero from './components/Hero';
-import Services from './components/Services';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
-import LandingModal from './components/LandingModal';
-import AlbumModal from './components/AlbumModal';
-import About from './components/About'; // new route page
+import Header from "./components/Header";
+import Hero from "./components/Hero";
+import Services from "./components/Services";
+import Contact from "./components/Contact";
+import Footer from "./components/Footer";
+import AlbumModal from "./components/AlbumModal";
+import About from "./components/About";
+import ServicesCard from "./components/ServiceCard";
+import Terms from "./components/Terms";
 
-export type ServiceCategory = 'Photo Studio' | '3D Studio';
+export type ServiceCategory = "Photo Studio" | "3D Studio";
 
+// ✅ Home Page
 const Home: React.FC = () => {
-  const [selectedCategory, setSelectedCategory] = useState<ServiceCategory>('Photo Studio');
-  const [showModal, setShowModal] = useState(true);
+  const [activeCategory, setActiveCategory] = useState<ServiceCategory>("Photo Studio");
+
   const [albumModal, setAlbumModal] = useState<{
     isOpen: boolean;
     title: string;
     images: string[];
   }>({
     isOpen: false,
-    title: '',
-    images: []
+    title: "",
+    images: [],
   });
-
-  const handleCategorySelect = (category: ServiceCategory) => {
-    setSelectedCategory(category);
-    setShowModal(false);
-    setTimeout(() => {
-      document.getElementById('our-services')?.scrollIntoView({ behavior: 'smooth' });
-    }, 400);
-  };
-
-  const handleOpenAlbum = (title: string, images: string[]) => {
-    setAlbumModal({
-      isOpen: true,
-      title,
-      images
-    });
-  };
 
   const handleCloseAlbum = () => {
     setAlbumModal({
       isOpen: false,
-      title: '',
-      images: []
+      title: "",
+      images: [],
     });
   };
 
   return (
-    <div className="min-h-screen bg-[#18181b] text-white font-sans">
-      <Header onCategorySelect={handleCategorySelect} />
-      <Hero selectedCategory={selectedCategory} />
-      {/* About section REMOVED here */}
-      <Services selectedCategory={selectedCategory} onOpenAlbum={handleOpenAlbum} />
-      <Contact />
+    <div className="min-h-screen bg-[#18181b] text-white font-sans flex flex-col">
+      {/* Page Content */}
+      <div className="flex-grow">
+        <Header />
+        {/* 🔗 Hero reacts to activeCategory */}
+        <Hero selectedCategory={activeCategory} />
+        {/* 🔗 Services can change activeCategory */}
+        <Services activeCategory={activeCategory} setActiveCategory={setActiveCategory} />
+        <Contact />
+      </div>
+
+      {/* Footer always at bottom */}
       <Footer />
 
-      {showModal && (
-        <LandingModal 
-          onCategorySelect={handleCategorySelect}
-          onClose={() => setShowModal(false)}
-        />
-      )}
-
+      {/* Album Modal */}
       <AlbumModal
         isOpen={albumModal.isOpen}
         onClose={handleCloseAlbum}
@@ -75,11 +62,14 @@ const Home: React.FC = () => {
   );
 };
 
+// ✅ Main App with Routes
 const App: React.FC = () => (
   <Router>
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/about" element={<About />} />
+      <Route path="/servicescard" element={<ServicesCard />} />
+      <Route path="/terms" element={<Terms />} /> {/* ✅ Terms page route */}
     </Routes>
   </Router>
 );
