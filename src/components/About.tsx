@@ -2,7 +2,6 @@
 import React from "react";
 import { motion, Variants } from "framer-motion";
 import { Sparkles } from "lucide-react";
-import { Link } from "react-router-dom";
 import logo from "../assets/logo.png";
 
 // Floating sparkles configuration
@@ -28,8 +27,8 @@ const About: React.FC = () => {
   return (
     <section
       id="about"
-      className="relative w-full min-h-screen flex flex-col items-center justify-between py-5 px-6 xl:px-16 2xl:px-24 3xl:px-32 
-                 bg-gradient-to-br from-black via-[#0c0c0f] to-[#0f0c14] font-gilda overflow-hidden"
+      className="relative w-full min-h-screen flex flex-col items-center justify-between py-5 px-6 xl:px-16 2xl:px-24 3xl:px-20
+                 bg-gradient-to-br from-black via-[#0c0c0f] to-[#0f0c14] font-glida overflow-hidden"
     >
       {/* ================= BACKGROUND ================= */}
       <div className="absolute inset-0 pointer-events-none">
@@ -64,28 +63,28 @@ const About: React.FC = () => {
       </div>
 
       {/* ================= MAIN CONTENT ================= */}
-      <div className="relative max-w-[1900px] mx-auto flex flex-col gap-16 lg:gap-28 z-10 w-full ">
+      <div className="relative max-w-[1900px] mx-auto flex flex-col gap-5 lg:gap-10 z-10 w-full ">
         {/* ---------- SIGNATURE ---------- */}
         <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
           variants={fadeUp}
-          className="pt-2 flex justify-center"
+          className="pt-20 flex justify-center"
         >
           <div className="flex flex-col items-center text-center w-full">
             <motion.img
               src={logo}
               alt="Kruenz Studio Logo"
-              className="h-14 3xl:h-20 mx-auto drop-shadow-[0_0_25px_rgba(212,175,55,0.6)]"
+              className="h-10 3xl:h-20 mx-auto drop-shadow-[0_0_25px_rgba(212,175,55,0.6)]"
               initial={{ scale: 0.9, opacity: 0 }}
               whileInView={{ scale: 1, opacity: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 1.2, ease: "easeOut" }}
             />
-            <div className="h-px w-full max-w-md bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent my-4" />
+            <div className="h-px w-full max-w-md bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent my-2" />
             <p className="bg-gradient-to-r from-[#D4AF37] to-[#f6e27a] bg-clip-text text-transparent 
-                          text-base italic tracking-wide font-light">
+                          text-base italic tracking-wide font-glida">
               “Capturing moments today, crafting memories for tomorrow.”
             </p>
           </div>
@@ -94,13 +93,13 @@ const About: React.FC = () => {
         {/* ---------- SECTIONS ---------- */}
         <div className="space-y-10 lg:space-y-20 ">
           <Section
-            reverse={false}
-            title="Karan Parekh"
-            subtitle="Photographer · 3D Artist"
-            description="Welcome to Kruenz Studio — where artistry meets precision. I specialize in capturing timeless photographs and creating cutting-edge 3D visuals. Every project is crafted to tell a story, blending creativity with technical expertise."
-            img="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=600&h=800&dpr=1"
-            glow="from-[#0a0a0a]/40 to-[#f6e27a]/40"
-          />
+        reverse={false}
+        title="Karan Parekh"
+        subtitle="Photographer · 3D Artist"
+        description="Welcome to Kruenz Studio — where artistry meets precision. I specialize in capturing timeless photographs and creating cutting-edge 3D visuals. Every project is crafted to tell a story, blending creativity with technical expertise."
+        img="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=600&h=800&dpr=1"
+        glow="from-[#0a0a0a]/40 to-[#f6e27a]/40"
+        />
 
           <Section
             reverse={true}
@@ -126,14 +125,9 @@ const About: React.FC = () => {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 1.2, delay: 0.4 }}
-        className="w-full flex justify-center items-center py-2 border-t border-white/10 mt-10 z-10"
+        className="w-full flex justify-center items-center py-2 border-t border-white/10 mt-2 z-10"
       >
-        <Link
-          to="/terms"
-          className="text-xl font-gilda text-[#b8860b] hover:text-[#f6e27a] transition-colors duration-300"
-        >
-          Terms & Conditions
-        </Link>
+       
       </motion.footer>
     </section>
   );
@@ -170,7 +164,7 @@ const Section: React.FC<SectionProps> = ({
       <motion.div
   custom={0}
   variants={fadeUp}
-  className="relative w-full max-w-md lg:max-w-lg xl:max-w-xl flex-shrink-0" // Reduced max widths
+  className="relative w-full max-w-md lg:max-w-lg xl:max-w-xl flex-shrink-0 mb-3" // Reduced max widths
   whileHover={{ scale: 1.03 }}
   transition={{ type: "spring", stiffness: 100, damping: 15 }}
 >
@@ -196,17 +190,18 @@ const Section: React.FC<SectionProps> = ({
         custom={1}
         variants={fadeUp}
       >
+         <h2 className="text-4xl lg:text-4xl font-glida bg-gradient-to-r from-[#D4AF37] to-[#f6e27a] bg-clip-text text-transparent leading-tight">
+          {title}
+        </h2>
         {subtitle && (
-          <div className="inline-flex items-center justify-center lg:justify-start gap-2 text-[#dfce82] mb-2 px-4 py-2 bg-white/5 rounded-full text-sm tracking-wider border border-white/10">
+          <div className="inline-flex items-center justify-center lg:justify-start gap-2 text-[#dfce82] mb-5 px-4  bg-white/5 rounded-full text-sm tracking-wider border border-white/10">
             <Sparkles className="w-4 h-4" />
             {subtitle}
             <Sparkles className="w-4 h-4" />
           </div>
         )}
-        <h2 className="text-4xl lg:text-4xl font-gilda font-normal bg-gradient-to-r from-[#D4AF37] to-[#f6e27a] bg-clip-text text-transparent leading-tight">
-          {title}
-        </h2>
-        <p className="text-gray-300 text-lg lg:text-xl leading-relaxed font-gilda tracking-wide">
+       
+        <p className="text-gray-300 text-lg lg:text-xl leading-relaxed font-glida tracking-wide">
           {description}
         </p>
       </motion.div>

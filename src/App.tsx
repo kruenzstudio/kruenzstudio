@@ -1,4 +1,3 @@
-// src/App.tsx
 import React, { useState } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
@@ -11,6 +10,7 @@ import AlbumModal from "./components/AlbumModal";
 import About from "./components/About";
 import ServicesCard from "./components/ServiceCard";
 import Terms from "./components/Terms";
+import ScrollToTop from "./components/ScrollToTop";
 
 export type ServiceCategory = "Photo Studio" | "3D Studio";
 
@@ -40,16 +40,17 @@ const Home: React.FC = () => {
     <div className="min-h-screen bg-[#18181b] text-white font-sans flex flex-col">
       {/* Page Content */}
       <div className="flex-grow">
-        <Header />
         {/* 🔗 Hero reacts to activeCategory */}
         <Hero selectedCategory={activeCategory} />
         {/* 🔗 Services can change activeCategory */}
-        <Services activeCategory={activeCategory} setActiveCategory={setActiveCategory} />
+        <Services 
+          activeCategory={activeCategory} 
+          setActiveCategory={setActiveCategory} 
+        />
         <Contact />
       </div>
 
       {/* Footer always at bottom */}
-      <Footer />
 
       {/* Album Modal */}
       <AlbumModal
@@ -65,12 +66,15 @@ const Home: React.FC = () => {
 // ✅ Main App with Routes
 const App: React.FC = () => (
   <Router>
+    <ScrollToTop /> {/* ✅ Auto scrolls to top on route change */}
+    <Header /> {/* ✅ Show header on all pages */}
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/about" element={<About />} />
       <Route path="/servicescard" element={<ServicesCard />} />
       <Route path="/terms" element={<Terms />} /> {/* ✅ Terms page route */}
     </Routes>
+    <Footer /> {/* ✅ Show footer on all pages */}
   </Router>
 );
 
