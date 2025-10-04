@@ -43,7 +43,7 @@ const Header: React.FC = () => {
 
   return (
     <nav className="fixed top-0 left-0 w-full z-50 bg-black/60 backdrop-blur-md border-b border-white/10 shadow-lg">
-      <div className="max-w-screen-3xl mx-auto px-4 sm:px-6 2xl:px-8">
+      <div className="mx-auto px-4 sm:px-6 2xl:px-8">
         <div className="flex justify-between items-center h-16 2xl:h-20">
           {/* Logo */}
           <Link to="/" onClick={closeMenus} className="flex items-start space-x-3 hover:opacity-90 transition">

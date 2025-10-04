@@ -58,7 +58,7 @@ const Services: React.FC<ServicesProps> = ({
   return (
     <section className="relative w-full text-white overflow-hidden min-h-screen 2xl:scale-[1.05] 3xl:scale-[1.1] transition-transform duration-500 ease-out">
       {/* Enhanced radial background for large screens */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(8,8,8,1)_0%,rgba(15,15,15,0.95)_40%,rgba(25,25,25,0.8)_75%,rgba(45,45,45,0.6)_100%)] 2xl:scale-[1.2] 3xl:scale-[1.4]" />
+      <div className="inset-0 bg-[radial-gradient(circle_at_center,rgba(8,8,8,1)_0%,rgba(15,15,15,0.95)_40%,rgba(25,25,25,0.8)_75%,rgba(45,45,45,0.6)_100%)] 2xl:scale-[1.2] 3xl:scale-[1.4]" />
 
       <div className="relative max-w-[2200px] mx-auto px-10 pt-16 pb-24 2xl:px-24">
         {/* Header */}
@@ -119,14 +119,14 @@ const Services: React.FC<ServicesProps> = ({
 
         {/* Service Cards Grid */}
         <div className="grid 
-  grid-cols-1 
-  sm:grid-cols-2 
-  md:grid-cols-2 
-  lg:grid-cols-3 
-  xl:grid-cols-3 
-  2xl:grid-cols-4 
-  3xl:grid-cols-4 
-  gap-10 xl:gap-14 2xl:gap-16 font-glida">
+         grid-cols-1 
+         sm:grid-cols-2 
+         md:grid-cols-2 
+         lg:grid-cols-3 
+         xl:grid-cols-4 
+         2xl:grid-cols-4 
+         3xl:grid-cols-4 
+         gap-10 xl:gap-14 2xl:gap-16 font-glida">
           <AnimatePresence mode="wait">
             {currentServices.map((service, index) => (
               <motion.div

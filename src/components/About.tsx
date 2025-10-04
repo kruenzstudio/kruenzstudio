@@ -144,7 +144,7 @@ const Section: React.FC<SectionProps> = ({
 }) => {
   return (
     <motion.div
-      className={`flex flex-col lg:flex-row items-center justify-between gap-10 xl:gap-20 2xl:gap-28 ${
+      className={`flex flex-col lg:flex-row items-center gap-10 xl:gap-20 2xl:gap-28 ${
         reverse ? "lg:flex-row-reverse" : ""
       }`}
       initial="hidden"

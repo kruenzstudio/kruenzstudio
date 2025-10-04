@@ -160,8 +160,7 @@ const ServicesCard: React.FC = () => {
   const phoneNumber = '+919426665595';
 
   return (
-    <div className="min-h-screen pt-28 pb-12 px-8 md:px-20 lg:px-32 xl:px-48 2xl:px-60 3xl:px-72 max-w-[1700px] mx-auto bg-gradient-to-br from-black via-[#0a0a0a] to-[#0f0f14] relative overflow-hidden flex flex-col justify-between font-glida">
-      
+<div className="min-h-screen pt-28 pb-12 px-4 md:px-10 lg:px-16 xl:px-20 2xl:px-24 mx-auto bg-gradient-to-br from-black via-[#0a0a0a] to-[#0f0f14] relative overflow-hidden flex flex-col justify-between font-glida">      
       {/* Background */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(30,30,30,0.8)_0%,rgba(10,10,10,0.9)_40%,rgba(0,0,0,1)_100%)] pointer-events-none" />
 
@@ -235,16 +234,16 @@ const ServicesCard: React.FC = () => {
 
       {/* Service Cards (UNCHANGED) */}
       <motion.div
-        key={activeCategory}
-className="grid gap-12 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-4 3xl:grid-cols-4 relative z-10 mb-10 font-glida"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.5 }}
-      >
+  key={activeCategory}
+  className="grid gap-10 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-4 3xl:grid-cols-5 relative z-10 mb-16 font-glida px-4 sm:px-8 md:px-12 lg:px-16"
+  initial={{ opacity: 0 }}
+  animate={{ opacity: 1 }}
+  transition={{ duration: 0.5 }}
+>
         {services.map((service, index) => (
           <motion.div
             key={service.title}
-            className="relative group overflow-hidden rounded-2xl shadow-xl border border-white/10 hover:border-[#efe494]/40 transition-all duration-500 h-full"
+            className="relative group overflow-hidden rounded-2xl shadow-xl border border-white/10 hover:border-[#efe494]/40 transition-all duration-500 min-h-[420px] sm:min-h-[440px] md:min-h-[460px] lg:min-h-[480px] xl:min-h-[500px] flex flex-col justify-between"
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: index * 0.1 }}
