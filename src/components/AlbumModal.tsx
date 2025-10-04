@@ -38,6 +38,31 @@ const getSrc = (item: Media | AlbumItem): string => {
   return "";
 };
 
+// 🔽 Add this here
+const getThumbnail = (item: Media | AlbumItem): string => {
+  const src = getSrc(item);
+
+  // Handle YouTube video links
+  if (src.includes("youtube.com") || src.includes("youtu.be")) {
+    const getVideoId = (url: string) => {
+      try {
+        if (url.includes("youtube.com")) {
+          return new URL(url).searchParams.get("v");
+        }
+        return url.split("/").pop()?.split("?")[0] || null;
+      } catch {
+        return null;
+      }
+    };
+
+    const id = getVideoId(src);
+    if (id) {
+      return `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
+    }
+  }
+
+  return src; // fallback for normal images/videos
+};
 // ---------- Props ----------
 export interface AlbumModalProps {
   isOpen: boolean;
@@ -449,6 +474,7 @@ if (typeof src === "string") {
   }, [albumTitle, isZoomed, isDragging, dragPos, zoomOrigin, onToggleZoom, onMouseDown, onMouseMove, onMouseUp, onTouchStart, onTouchMove, onTouchEnd]);
 
   // ---------- Grid rendering ----------
+  
   const renderImageGrid = useCallback((arr: AlbumItem[], name?: string) => {
     return (
       <div key={name || "main"} className={name ? "mb-12" : ""}>
@@ -463,7 +489,7 @@ if (typeof src === "string") {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {arr.map((item, idx) => {
             const ba = isBeforeAfter(item);
-            const thumbnail = getSrc(item as any);
+            const thumbnail = getThumbnail(item);
 
             return (
               <motion.div
@@ -505,7 +531,14 @@ if (typeof src === "string") {
                     aria-label={`Open image ${idx + 1}`}
                   >
                     {thumbnail ? (
-                      <img src={thumbnail} alt={`${albumTitle} ${idx + 1}`} className="w-full h-full object-cover" loading="lazy" />
+                      <img
+                         src={thumbnail}
+                         alt={`${albumTitle} ${idx + 1}`}
+                         loading="lazy"
+                         decoding="async"
+                         className="w-full h-full object-cover rounded-2xl transition-transform duration-500 ease-out group-hover:scale-105"
+                         draggable={false}
+                        />
                     ) : (
                       <div className="w-full h-full bg-white/5 flex items-center justify-center">No preview</div>
                     )}
@@ -589,7 +622,9 @@ if (typeof src === "string") {
           aria-modal="true"
           aria-label={`${albumTitle} gallery`}
         >
-          <div className="relative w-full h-full max-w-7xl mx-auto flex flex-col bg-gradient-to-br from-gray-900/40 via-gray-800/30 to-gray-900/40 backdrop-blur-xl rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
+<div className="relative w-full h-full max-w-[95%] 2xl:max-w-[1800px] 3xl:max-w-[2100px] mx-auto flex flex-col 
+bg-gradient-to-br from-gray-900/40 via-gray-800/30 to-gray-900/40 
+backdrop-blur-2xl rounded-3xl overflow-hidden border border-white/10 shadow-[0_0_60px_rgba(212,175,55,0.15)]">
             {/* Header */}
 {fullscreenIndex === null && (
   <div className="flex flex-col sm:flex-row justify-between items-center px-4 sm:px-6 py-4 sm:py-5 bg-gradient-to-r from-gray/80 via-gray-900/60 to-gray/80 sticky top-0 z-10 border-b border-white/10 gap-2">

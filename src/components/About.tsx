@@ -5,12 +5,12 @@ import { Sparkles } from "lucide-react";
 import logo from "../assets/logo.png";
 
 // Floating sparkles configuration
-const floatingSparkles = Array.from({ length: 18 }, (_, i) => ({
+const floatingSparkles = Array.from({ length: 24 }, (_, i) => ({
   id: i,
   left: `${Math.random() * 100}%`,
   delay: Math.random() * 6,
-  size: Math.random() * 5 + 4,
-  duration: Math.random() * 14 + 10,
+  size: Math.random() * 6 + 5,
+  duration: Math.random() * 16 + 10,
 }));
 
 // Motion Variants
@@ -27,7 +27,8 @@ const About: React.FC = () => {
   return (
     <section
       id="about"
-      className="relative w-full min-h-screen flex flex-col items-center justify-between py-5 px-6 xl:px-16 2xl:px-24 3xl:px-20
+      className="relative w-full min-h-screen flex flex-col items-center justify-between py-5 px-8
+                 xl:px-20 2xl:px-32 3xl:px-48 4xl:px-60
                  bg-gradient-to-br from-black via-[#0c0c0f] to-[#0f0c14] font-glida overflow-hidden"
     >
       {/* ================= BACKGROUND ================= */}
@@ -41,16 +42,16 @@ const About: React.FC = () => {
           <motion.div
             key={sparkle.id}
             className="absolute bg-[#f6e27a] rounded-full shadow-lg shadow-yellow-500/40"
-            style={{ 
-              width: sparkle.size, 
-              height: sparkle.size, 
+            style={{
+              width: sparkle.size,
+              height: sparkle.size,
               left: sparkle.left,
-              top: '-10vh' // Start above the viewport
+              top: "-10vh",
             }}
             initial={{ y: 0, opacity: 0 }}
-            animate={{ 
-              y: "120vh", // Move down past the viewport
-              opacity: [0, 1, 0] 
+            animate={{
+              y: "120vh",
+              opacity: [0, 1, 0],
             }}
             transition={{
               duration: sparkle.duration,
@@ -63,49 +64,49 @@ const About: React.FC = () => {
       </div>
 
       {/* ================= MAIN CONTENT ================= */}
-      <div className="relative max-w-[1900px] mx-auto flex flex-col gap-5 lg:gap-10 z-10 w-full ">
+      <div className="relative max-w-[2400px] mx-auto flex flex-col gap-10 xl:gap-10 2xl:gap-20 z-10 w-full">
         {/* ---------- SIGNATURE ---------- */}
         <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
           variants={fadeUp}
-          className="pt-20 flex justify-center"
+          className="pt-24 flex justify-center"
         >
           <div className="flex flex-col items-center text-center w-full">
             <motion.img
               src={logo}
               alt="Kruenz Studio Logo"
-              className="h-10 3xl:h-20 mx-auto drop-shadow-[0_0_25px_rgba(212,175,55,0.6)]"
+              className="h-12 xl:h-15 3xl:h-24 mx-auto drop-shadow-[0_0_25px_rgba(212,175,55,0.6)]"
               initial={{ scale: 0.9, opacity: 0 }}
               whileInView={{ scale: 1, opacity: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 1.2, ease: "easeOut" }}
             />
-            <div className="h-px w-full max-w-md bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent my-2" />
+            <div className="h-px w-full max-w-xl bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent my-2" />
             <p className="bg-gradient-to-r from-[#D4AF37] to-[#f6e27a] bg-clip-text text-transparent 
-                          text-base italic tracking-wide font-glida">
+                          text-lg xl:text-xl italic tracking-wide font-glida">
               “Capturing moments today, crafting memories for tomorrow.”
             </p>
           </div>
         </motion.div>
 
         {/* ---------- SECTIONS ---------- */}
-        <div className="space-y-10 lg:space-y-20 ">
+        <div className="space-y-16 xl:space-y-24 2xl:space-y-32">
           <Section
-        reverse={false}
-        title="Karan Parekh"
-        subtitle="Photographer · 3D Artist"
-        description="Welcome to Kruenz Studio — where artistry meets precision. I specialize in capturing timeless photographs and creating cutting-edge 3D visuals. Every project is crafted to tell a story, blending creativity with technical expertise."
-        img="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=600&h=800&dpr=1"
-        glow="from-[#0a0a0a]/40 to-[#f6e27a]/40"
-        />
+            reverse={false}
+            title="Karan Parekh"
+            subtitle="Photographer · 3D Artist"
+            description="Welcome to Kruenz Studio — where artistry meets precision. I specialize in capturing timeless photographs and creating cutting-edge 3D visuals. Every project is crafted to tell a story, blending creativity with technical expertise."
+            img="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=800"
+            glow="from-[#0a0a0a]/40 to-[#f6e27a]/40"
+          />
 
           <Section
             reverse={true}
             title="Kruenz Photo Studio"
             description="Our photography studio is dedicated to capturing life's most meaningful moments with elegance and creativity. From portraits to events and commercial shoots, we combine artistic vision with technical expertise to deliver timeless images."
-            img="https://images.pexels.com/photos/2749481/pexels-photo-2749481.jpeg?auto=compress&cs=tinysrgb&w=600"
+            img="https://images.pexels.com/photos/2749481/pexels-photo-2749481.jpeg?auto=compress&cs=tinysrgb&w=800"
             glow="from-[#0a0a0a]/30 to-[#f6e27a]/30"
           />
 
@@ -119,16 +120,6 @@ const About: React.FC = () => {
         </div>
       </div>
 
-      {/* ================= FOOTER ================= */}
-      <motion.footer
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 1.2, delay: 0.4 }}
-        className="w-full flex justify-center items-center py-2 border-t border-white/10 mt-2 z-10"
-      >
-       
-      </motion.footer>
     </section>
   );
 };
@@ -153,7 +144,7 @@ const Section: React.FC<SectionProps> = ({
 }) => {
   return (
     <motion.div
-      className={`flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-16 xl:gap-28 ${
+      className={`flex flex-col lg:flex-row items-center justify-between gap-10 xl:gap-20 2xl:gap-28 ${
         reverse ? "lg:flex-row-reverse" : ""
       }`}
       initial="hidden"
@@ -162,46 +153,47 @@ const Section: React.FC<SectionProps> = ({
     >
       {/* Image */}
       <motion.div
-  custom={0}
-  variants={fadeUp}
-  className="relative w-full max-w-md lg:max-w-lg xl:max-w-xl flex-shrink-0 mb-3" // Reduced max widths
-  whileHover={{ scale: 1.03 }}
-  transition={{ type: "spring", stiffness: 100, damping: 15 }}
->
-  <div
-    className={`absolute -inset-3 bg-gradient-to-r ${glow} rounded-2xl blur-xl opacity-50 -z-10`} // Reduced inset
-  />
-  <div className="relative overflow-hidden rounded-xl shadow-lg border border-white/10 backdrop-blur-sm">
-    <motion.img
-      src={img}
-      alt={title}
-      className="w-full h-auto rounded-xl object-cover max-h-[400px] lg:max-h-[350px]" // Added max-height
-      initial={{ opacity: 0, scale: 1.1 }}
-      whileInView={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 1.2, ease: "easeOut" }}
-      viewport={{ once: true }}
-      loading="lazy"
-    />
-  </div>
-</motion.div>
+        custom={0}
+        variants={fadeUp}
+        className="relative w-full max-w-xl xl:max-w-2xl 3xl:max-w-3xl flex-shrink-0 mb-3"
+        whileHover={{ scale: 1.04 }}
+        transition={{ type: "spring", stiffness: 100, damping: 15 }}
+      >
+        <div
+          className={`absolute -inset-4 bg-gradient-to-r ${glow} rounded-2xl blur-2xl opacity-50 -z-10`}
+        />
+        <div className="relative overflow-hidden rounded-2xl shadow-2xl border border-white/10 backdrop-blur-sm">
+          <motion.img
+            src={img}
+            alt={title}
+            className="w-full h-auto rounded-2xl object-cover max-h-[600px] xl:max-h-[650px] 3xl:max-h-[700px]"
+            initial={{ opacity: 0, scale: 1.1 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.2, ease: "easeOut" }}
+            viewport={{ once: true }}
+            loading="lazy"
+          />
+        </div>
+      </motion.div>
+
       {/* Text Content */}
       <motion.div
-        className="max-w-3xl text-justify lg:text-left space-y-6 flex-1"
+        className="max-w-3xl 2xl:max-w-4xl text-justify lg:text-left space-y-6 flex-1"
         custom={1}
         variants={fadeUp}
       >
-         <h2 className="text-4xl lg:text-4xl font-glida bg-gradient-to-r from-[#D4AF37] to-[#f6e27a] bg-clip-text text-transparent leading-tight">
+        <h2 className="text-5xl xl:text-6xl 2xl:text-7xl font-glida bg-gradient-to-r from-[#D4AF37] to-[#f6e27a] bg-clip-text text-transparent leading-tight">
           {title}
         </h2>
         {subtitle && (
-          <div className="inline-flex items-center justify-center lg:justify-start gap-2 text-[#dfce82] mb-5 px-4  bg-white/5 rounded-full text-sm tracking-wider border border-white/10">
-            <Sparkles className="w-4 h-4" />
+          <div className="inline-flex items-center justify-center lg:justify-start gap-3 text-[#dfce82] mb-5 px-6 py-1 bg-white/5 rounded-full text-base xl:text-lg tracking-wider border border-white/10">
+            <Sparkles className="w-5 h-5" />
             {subtitle}
-            <Sparkles className="w-4 h-4" />
+            <Sparkles className="w-5 h-5" />
           </div>
         )}
-       
-        <p className="text-gray-300 text-lg lg:text-xl leading-relaxed font-glida tracking-wide">
+
+        <p className="text-gray-300 text-xl xl:text-2xl leading-relaxed font-glida tracking-wide">
           {description}
         </p>
       </motion.div>

@@ -46,7 +46,7 @@ const Header: React.FC = () => {
       <div className="max-w-screen-3xl mx-auto px-4 sm:px-6 2xl:px-8">
         <div className="flex justify-between items-center h-16 2xl:h-20">
           {/* Logo */}
-          <Link to="/" onClick={closeMenus} className="flex items-center space-x-3 hover:opacity-90 transition">
+          <Link to="/" onClick={closeMenus} className="flex items-start space-x-3 hover:opacity-90 transition">
             <img src={logo} alt="Kruenz Studio" className="h-8 2xl:h-10" />
           </Link>
 
@@ -64,7 +64,7 @@ const Header: React.FC = () => {
           </div>
 
           {/* Social Icons */}
-          <div className="hidden md:flex space-x-4 text-white">
+          <div className="hidden md:flex space-x-4 text-white items-end">
             <a href="https://www.instagram.com/kruenz_studio" target="_blank" rel="noopener noreferrer" className="social-icon hover:text-pink-500">
               <Instagram className="h-5 w-5" />
             </a>

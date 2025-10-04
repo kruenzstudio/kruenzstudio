@@ -1,4 +1,3 @@
-// src/pages/ServicesCard.tsx
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
@@ -15,7 +14,7 @@ import {
   Box,
   ChevronRight,
   Cat,
-  Heart
+  Heart,
 } from 'lucide-react';
 import logo from '../assets/logo.png';
 
@@ -161,34 +160,35 @@ const ServicesCard: React.FC = () => {
   const phoneNumber = '+919426665595';
 
   return (
-    <div className="min-h-screen pt-20 pb-6 px-6 md:px-12 max-w-7xl mx-auto bg-gradient-to-br from-black-900 via-gray-900 to-black relative overflow-hidden flex flex-col justify-between">
-      {/* Background decorative elements */}
-      <div className="inset-0 bg-[radial-gradient(circle_at_top_left,rgba(30,30,30,0.8)_0%,rgba(10,10,10,0.9)_40%,rgba(0,0,0,1)_100%)] pointer-events-none" />
-     
+    <div className="min-h-screen pt-28 pb-12 px-8 md:px-20 lg:px-32 xl:px-48 2xl:px-60 3xl:px-72 max-w-[1700px] mx-auto bg-gradient-to-br from-black via-[#0a0a0a] to-[#0f0f14] relative overflow-hidden flex flex-col justify-between font-glida">
+      
+      {/* Background */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(30,30,30,0.8)_0%,rgba(10,10,10,0.9)_40%,rgba(0,0,0,1)_100%)] pointer-events-none" />
+
       {/* Logo */}
       <div className="flex flex-col items-center text-center w-full mb-5 relative z-15">
-        <img src={logo} alt="Kruenz Studio Logo" className="h-10 3xl:h-14 mx-auto" />
-        <div className="h-px w-full max-w-md bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent my-2"></div>
-      </div>   
+        <img src={logo} alt="Kruenz Studio Logo" className="h-12 3xl:h-16 mx-auto drop-shadow-[0_0_25px_rgba(212,175,55,0.4)]" />
+        <div className="h-px w-full max-w-lg bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent my-4"></div>
+      </div>
 
       {/* Header */}
-      <div className="text-center mb-5 relative z-5">
+      <div className="text-center mb-10 relative z-5">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="inline-flex items-center justify-center text-[#dfce82] mb-6 px-4  bg-[#efe494]/10 rounded-full"
+          transition={{ duration: 0.6 }}
+          className="inline-flex items-center justify-center text-[#dfce82] mb-4 px-6 py-2 bg-[#efe494]/10 rounded-full border border-[#D4AF37]/30 backdrop-blur-md"
         >
           <Sparkles className="w-4 h-4" />
-          <span className="text-sm font-glida tracking-wider">OUR PREMIUM SERVICES</span>
+          <span className="mx-2 text-sm md:text-base tracking-widest font-glida">OUR PREMIUM SERVICES</span>
           <Sparkles className="w-4 h-4" />
         </motion.div>
 
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="text-4xl font-glida text-center mb-5 text-white"
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="text-4xl md:text-4xl xl:text-5xl font-glida bg-gradient-to-r from-[#D4AF37] via-[#f6e27a] to-[#D4AF37] bg-clip-text text-transparent mb-5"
         >
           Creative Excellence
         </motion.h1>
@@ -196,8 +196,8 @@ const ServicesCard: React.FC = () => {
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="text-gray-300 mx-auto text-lg md:text-xl font-glida whitespace-nowrap"
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="text-gray-300 max-w-3xl mx-auto text-lg md:text-xl xl:text-2xl leading-relaxed"
         >
           Where imagination meets precision — delivering exceptional visual experiences
         </motion.p>
@@ -205,7 +205,7 @@ const ServicesCard: React.FC = () => {
 
       {/* Category Switch */}
       <motion.div
-        className="flex flex-wrap justify-center gap-5 mb-8 relative z-10"
+        className="flex flex-wrap justify-center gap-6 mb-14 relative z-10"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.3 }}
@@ -217,28 +217,26 @@ const ServicesCard: React.FC = () => {
           <button
             key={cat.key}
             onClick={() => setActiveCategory(cat.key as 'photo' | '3d')}
-            className={`relative px-8 py-3 rounded-full font-glida flex items-center gap-2 transition-all duration-300 backdrop-blur-md border border-white/10
+            className={`relative px-10 py-4 rounded-full font-glida flex items-center gap-2 transition-all duration-300 backdrop-blur-md border border-white/10
               ${
                 activeCategory === cat.key
-                  ? 'bg-gradient-to-r from-white/20 to-black-500 text-[#dfce82] shadow-lg shadow-black/30'
-                  : 'bg-white/10 text-gray-300 hover:text-[#dfce82] hover:bg-white/20'
+                  ? 'bg-gradient-to-r from-[#D4AF37]/30 to-[#f6e27a]/10 text-[#f6e27a] shadow-[0_0_30px_rgba(212,175,55,0.25)]'
+                  : 'bg-white/5 text-gray-300 hover:text-[#f6e27a] hover:bg-white/10'
               }`}
           >
-            <span className="flex items-center gap-2">
-              {cat.icon}
-              {cat.label}
-            </span>
+            {cat.icon}
+            {cat.label}
             {activeCategory === cat.key && (
-              <span className="absolute inset-0 rounded-full ring-2 ring-[#aa8344] animate-pulse" />
+              <span className="absolute inset-0 rounded-full ring-2 ring-[#D4AF37]/60 animate-pulse" />
             )}
           </button>
         ))}
       </motion.div>
 
-      {/* Service Cards */}
+      {/* Service Cards (UNCHANGED) */}
       <motion.div
         key={activeCategory}
-        className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 relative z-10 mb-6 font-glida"
+        className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 3xl:grid-cols-4 relative z-10 mb-6 font-glida"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.5 }}
