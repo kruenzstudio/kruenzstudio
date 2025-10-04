@@ -236,7 +236,7 @@ const ServicesCard: React.FC = () => {
       {/* Service Cards (UNCHANGED) */}
       <motion.div
         key={activeCategory}
-        className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 3xl:grid-cols-4 relative z-10 mb-6 font-glida"
+className="grid gap-12 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-4 3xl:grid-cols-4 relative z-10 mb-10 font-glida"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.5 }}

@@ -1,9 +1,9 @@
-import React, { useState } from 'react';
-import { services, ServiceCategory, ServiceItem } from '../data/serviceData';
-import { albumData } from '../data/albumData';
-import { motion, AnimatePresence } from 'framer-motion';
-import AlbumModal from './AlbumModal';
-import { Aperture, Box } from 'lucide-react';
+import React, { useState } from "react";
+import { services, ServiceCategory, ServiceItem } from "../data/serviceData";
+import { albumData } from "../data/albumData";
+import { motion, AnimatePresence } from "framer-motion";
+import AlbumModal from "./AlbumModal";
+import { Aperture, Box } from "lucide-react";
 
 type AlbumData = {
   [category in ServiceCategory]: {
@@ -14,10 +14,10 @@ type AlbumData = {
 const normalizeTitle = (str: string) =>
   str
     .toLowerCase()
-    .replace(/[\s-]+/g, '')
-    .replace(/[^a-z0-9]/g, '')
-    .replace(/photography|shoot|photo|render|animation|model|design/g, '')
-    .replace(/^3d/i, '3d')
+    .replace(/[\s-]+/g, "")
+    .replace(/[^a-z0-9]/g, "")
+    .replace(/photography|shoot|photo|render|animation|model|design/g, "")
+    .replace(/^3d/i, "3d")
     .trim();
 
 interface ServicesProps {
@@ -25,9 +25,12 @@ interface ServicesProps {
   setActiveCategory: React.Dispatch<React.SetStateAction<ServiceCategory>>;
 }
 
-const Services: React.FC<ServicesProps> = ({ activeCategory, setActiveCategory }) => {
+const Services: React.FC<ServicesProps> = ({
+  activeCategory,
+  setActiveCategory,
+}) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [modalAlbumTitle, setModalAlbumTitle] = useState('');
+  const [modalAlbumTitle, setModalAlbumTitle] = useState("");
   const [modalImages, setModalImages] = useState<string[]>([]);
 
   const handleCardClick = (title: string) => {
@@ -35,9 +38,11 @@ const Services: React.FC<ServicesProps> = ({ activeCategory, setActiveCategory }
     const normalizedTitle = normalizeTitle(title);
 
     let albumKey =
-      Object.keys(categoryAlbums).find(key => normalizeTitle(key) === normalizedTitle) ||
       Object.keys(categoryAlbums).find(
-        key =>
+        (key) => normalizeTitle(key) === normalizedTitle
+      ) ||
+      Object.keys(categoryAlbums).find(
+        (key) =>
           normalizeTitle(key).includes(normalizedTitle) ||
           normalizedTitle.includes(normalizeTitle(key))
       ) ||
@@ -51,46 +56,60 @@ const Services: React.FC<ServicesProps> = ({ activeCategory, setActiveCategory }
   const currentServices: ServiceItem[] = services[activeCategory] || [];
 
   return (
-    <section className="relative w-full text-white overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(10,10,10,1)_0%,rgba(15,15,15,0.95)_30%,rgba(30,30,30,0.7)_70%,rgba(60,60,60,0.5)_100%)]" />
+    <section className="relative w-full text-white overflow-hidden min-h-screen 2xl:scale-[1.05] 3xl:scale-[1.1] transition-transform duration-500 ease-out">
+      {/* Enhanced radial background for large screens */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(8,8,8,1)_0%,rgba(15,15,15,0.95)_40%,rgba(25,25,25,0.8)_75%,rgba(45,45,45,0.6)_100%)] 2xl:scale-[1.2] 3xl:scale-[1.4]" />
 
-      <div className="relative max-w-[1800px] mx-auto px-6 pt-12 pb-20 lg:pt-16 lg:pb-24 lg:px-16">        
+      <div className="relative max-w-[2200px] mx-auto px-10 pt-16 pb-24 2xl:px-24">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: 'easeOut' }}
-          className="text-center mb-12 font-playfair"
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="text-center mb-14 font-playfair"
         >
-          <h2 className="text-4xl md:text-4xl mb-6 text-[clamp(2rem,4vw,3rem)] tracking-tight bg-gradient-to-r from-white via-white to-white bg-clip-text font-glida">
+          <h2 className="text-4xl md:text-5xl mb-6 text-[clamp(2rem,4vw,3.5rem)] tracking-tight bg-gradient-to-r from-white via-white to-white bg-clip-text font-glida">
             Our Portfolio
           </h2>
-          <p className="text-lg text-gray-200 max-w-3xl mx-auto leading-relaxed font-glida">
-            A curated collection of my photography and 3D work, illustrating my ability to combine creativity with technical expertise.
+          <p className="text-lg text-gray-200 max-w-4xl 2xl:max-w-6xl mx-auto leading-relaxed font-glida text-center px-6">
+            A curated collection of my photography and 3D work, illustrating my
+            ability to combine creativity with technical expertise.
           </p>
         </motion.div>
 
         {/* Category Switch */}
         <motion.div
-          className="flex flex-wrap justify-center gap-6 mb-16 relative z-10"
+          className="flex flex-wrap justify-center gap-8 mb-16 relative z-10"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.3 }}
         >
           {[
-            { key: 'Photo Studio', label: 'Photo Studio', icon: <Aperture className="w-5 h-5" /> },
-            { key: '3D Studio', label: '3D Studio', icon: <Box className="w-5 h-5" /> },
-          ].map(cat => (
+            {
+              key: "Photo Studio",
+              label: "Photo Studio",
+              icon: <Aperture className="w-5 h-5" />,
+            },
+            {
+              key: "3D Studio",
+              label: "3D Studio",
+              icon: <Box className="w-5 h-5" />,
+            },
+          ].map((cat) => (
             <button
               key={cat.key}
               onClick={() => setActiveCategory(cat.key as ServiceCategory)}
-              className={`relative px-8 py-3 rounded-full font-glida flex items-center gap-2 transition-all duration-300 backdrop-blur-md border/10
-                ${activeCategory === cat.key
-                  ? 'bg-gradient-to-r from-white/20 to-black-500 text-[#dfce82] shadow-lg shadow-black/30'
-                  : 'bg-white/10 text-gray-300 hover:text-[#dfce82] hover:bg-white/20 border border-white/20'
+              className={`relative px-10 py-3.5 rounded-full font-glida flex items-center gap-2 transition-all duration-300 backdrop-blur-md border/10
+                ${
+                  activeCategory === cat.key
+                    ? "bg-gradient-to-r from-white/20 to-black-500 text-[#dfce82] shadow-lg shadow-black/30"
+                    : "bg-white/10 text-gray-300 hover:text-[#dfce82] hover:bg-white/20 border border-white/20"
                 }`}
             >
-              <span className="flex items-center gap-2">{cat.icon}{cat.label}</span>
+              <span className="flex items-center gap-2">
+                {cat.icon}
+                {cat.label}
+              </span>
               {activeCategory === cat.key && (
                 <span className="absolute inset-0 rounded-full ring-2 ring-[#aa8344] animate-pulse" />
               )}
@@ -98,8 +117,16 @@ const Services: React.FC<ServicesProps> = ({ activeCategory, setActiveCategory }
           ))}
         </motion.div>
 
-        {/* Service Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 3xl:grid-cols-6 gap-10 xl:gap-12 2xl:gap-14 font-glida">
+        {/* Service Cards Grid */}
+        <div className="grid 
+  grid-cols-1 
+  sm:grid-cols-2 
+  md:grid-cols-2 
+  lg:grid-cols-3 
+  xl:grid-cols-3 
+  2xl:grid-cols-4 
+  3xl:grid-cols-4 
+  gap-10 xl:gap-14 2xl:gap-16 font-glida">
           <AnimatePresence mode="wait">
             {currentServices.map((service, index) => (
               <motion.div
@@ -109,7 +136,11 @@ const Services: React.FC<ServicesProps> = ({ activeCategory, setActiveCategory }
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
-                transition={{ delay: index * 0.05, duration: 0.4, ease: 'easeOut' }}
+                transition={{
+                  delay: index * 0.05,
+                  duration: 0.4,
+                  ease: "easeOut",
+                }}
                 whileHover={{ scale: 1.03, y: -4 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => handleCardClick(service.title)}
@@ -122,7 +153,7 @@ const Services: React.FC<ServicesProps> = ({ activeCategory, setActiveCategory }
                   <img
                     src={service.img}
                     alt={service.title}
-                    className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-400 ease-out"
+                    className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-400 ease-out will-change-transform"
                     loading="lazy"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-gray70 via-gray/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -139,6 +170,7 @@ const Services: React.FC<ServicesProps> = ({ activeCategory, setActiveCategory }
         </div>
       </div>
 
+      {/* Album Modal */}
       <AlbumModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
