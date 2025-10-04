@@ -18,7 +18,6 @@ import {
   Heart
 } from 'lucide-react';
 import logo from '../assets/logo.png';
-import { Link } from "react-router-dom";
 
 const photoStudioServices = [
   {
@@ -117,10 +116,10 @@ const studio3DServices = [
     title: '3D Design for Animation',
     description: `Bring characters and worlds to life with dynamic 3D animation-ready assets.
 
-• ardsurface modeling
-• non organic modeling
+• Hardsurface modeling
+• Non organic modeling
 • Character modeling
-• vehicles modeling
+• Vehicles modeling
 • Environment modeling
 • Animation Video`,
     icon: <Package />,
@@ -130,13 +129,12 @@ const studio3DServices = [
     title: '3D Product Design',
     description: `Transform ideas into stunning 3D product visuals for marketing & prototyping.
 
-• Product Design & animation
+• Product Design  
 • Product animation
 • Clothe Design
 • Jewellery Modeling 
 • 3D Modeling/Sculpting for 3D Print
-• High-quality renders for ads
-• Prototyping & concept design`,
+• High-quality renders for ads`,
     icon: <Monitor />,
     gradient: 'from-gray-400',
   },
@@ -146,9 +144,9 @@ const studio3DServices = [
 
 • Environment Modeling
 • Game Character modeling
-• 3D rendering for Game trailer
-• Textured assets for real-time engines
-• Weapons, props, & environments`,
+• 3D Animation for Game trailer
+• 3D Assets for real-time engines
+• Props & environment design`,
     icon: <Package />,
     gradient: 'from-gray-400',
   },
@@ -163,13 +161,13 @@ const ServicesCard: React.FC = () => {
   const phoneNumber = '+919426665595';
 
   return (
-    <div className="min-h-screen pt-10 pb-6 px-6 md:px-12 max-w-7xl mx-auto bg-gradient-to-br from-black-900 via-gray-900 to-black relative overflow-hidden flex flex-col justify-between">
+    <div className="min-h-screen pt-20 pb-6 px-6 md:px-12 max-w-7xl mx-auto bg-gradient-to-br from-black-900 via-gray-900 to-black relative overflow-hidden flex flex-col justify-between">
       {/* Background decorative elements */}
       <div className="inset-0 bg-[radial-gradient(circle_at_top_left,rgba(30,30,30,0.8)_0%,rgba(10,10,10,0.9)_40%,rgba(0,0,0,1)_100%)] pointer-events-none" />
      
       {/* Logo */}
       <div className="flex flex-col items-center text-center w-full mb-5 relative z-15">
-        <img src={logo} alt="Kruenz Studio Logo" className="h-12 3xl:h-14 mx-auto" />
+        <img src={logo} alt="Kruenz Studio Logo" className="h-10 3xl:h-14 mx-auto" />
         <div className="h-px w-full max-w-md bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent my-2"></div>
       </div>   
 
@@ -182,7 +180,7 @@ const ServicesCard: React.FC = () => {
           className="inline-flex items-center justify-center text-[#dfce82] mb-6 px-4  bg-[#efe494]/10 rounded-full"
         >
           <Sparkles className="w-4 h-4" />
-          <span className="text-sm font-gilda tracking-wider">OUR PREMIUM SERVICES</span>
+          <span className="text-sm font-glida tracking-wider">OUR PREMIUM SERVICES</span>
           <Sparkles className="w-4 h-4" />
         </motion.div>
 
@@ -190,7 +188,7 @@ const ServicesCard: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="text-4xl font-gilda text-center mb-5 text-white"
+          className="text-4xl font-glida text-center mb-5 text-white"
         >
           Creative Excellence
         </motion.h1>
@@ -199,7 +197,7 @@ const ServicesCard: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="text-gray-300 mx-auto text-lg md:text-xl font-gilda whitespace-nowrap"
+          className="text-gray-300 mx-auto text-lg md:text-xl font-glida whitespace-nowrap"
         >
           Where imagination meets precision — delivering exceptional visual experiences
         </motion.p>
@@ -219,7 +217,7 @@ const ServicesCard: React.FC = () => {
           <button
             key={cat.key}
             onClick={() => setActiveCategory(cat.key as 'photo' | '3d')}
-            className={`relative px-8 py-3 rounded-full font-gilda flex items-center gap-2 transition-all duration-300 backdrop-blur-md border border-white/10
+            className={`relative px-8 py-3 rounded-full font-glida flex items-center gap-2 transition-all duration-300 backdrop-blur-md border border-white/10
               ${
                 activeCategory === cat.key
                   ? 'bg-gradient-to-r from-white/20 to-black-500 text-[#dfce82] shadow-lg shadow-black/30'
@@ -240,7 +238,7 @@ const ServicesCard: React.FC = () => {
       {/* Service Cards */}
       <motion.div
         key={activeCategory}
-        className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 relative z-10 mb-6 font-gilda"
+        className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 relative z-10 mb-6 font-glida"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.5 }}
@@ -258,7 +256,7 @@ const ServicesCard: React.FC = () => {
               <div>
                 <div className="flex items-center gap-2 mb-4">
                   {React.cloneElement(service.icon, { className: 'w-7 h-7', color: accent })}
-                  <h2 className="text-2xl font-bold text-white">{service.title}</h2>
+                  <h2 className="text-2xl font-glida text-white">{service.title}</h2>
                 </div>
                 <p className="text-gray-300 mb-8 leading-relaxed whitespace-pre-line">
                   {service.description}
@@ -268,7 +266,7 @@ const ServicesCard: React.FC = () => {
                 href={`https://wa.me/${phoneNumber.replace('+', '')}?text=Hi, I am interested in your ${service.title}.`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="self-start bg-gradient-to-r from-[#aa8344] to-[#efe494]/90 text-black font-baskerville px-5 py-2 rounded-full shadow-lg flex items-center gap-2 hover:gap-3 transition-all duration-300 group/btn"
+                className="self-start bg-gradient-to-r from-[#aa8344] to-[#efe494]/90 text-black font-glida px-5 py-2 rounded-full shadow-lg flex items-center gap-2 hover:gap-3 transition-all duration-300 group/btn"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
@@ -280,15 +278,6 @@ const ServicesCard: React.FC = () => {
         ))}
       </motion.div>
 
-      {/* Small Footer */}
-      <footer className="w-full flex justify-center items-center py-4 border-t border-white/10 mt-6">
-        <Link
-          to="/terms"
-          className="align-text-bottom font-gilda text-[#b8860b] hover:text-[#f6e27a] transition-colors"
-        >
-          Terms & Conditions
-        </Link>
-      </footer>
     </div>
   );
 };

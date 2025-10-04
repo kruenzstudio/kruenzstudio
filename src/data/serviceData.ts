@@ -91,18 +91,13 @@ export const services: ServicesData = {
       description: 'High-quality 3D animation services',
     },
     {
-      title: 'Hard surface modeling',
-      img: 'https://images.pexels.com/photos/1181271/pexels-photo-1181271.jpeg',
-      description: 'Precision modeling of mechanical and architectural objects',
-    },
-    {
       title: 'Character Modeling',
       img: 'https://images.pexels.com/photos/1181280/pexels-photo-1181280.jpeg',
       description: 'Custom 3D character design and modeling',
       featured: true,
     },
     {
-      title: 'Product Visualization',
+      title: 'Product Design & Animation',
       img: 'https://images.pexels.com/photos/1181298/pexels-photo-1181298.jpeg',
       description: 'Photorealistic product renders for marketing',
     },

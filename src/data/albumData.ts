@@ -312,6 +312,13 @@ import bb2 from '../BTS/bb2.jpg'
 import aa2 from '../BTS/aa2.jpg';
 import bb3 from '../BTS/bb3.png'
 import aa3 from '../BTS/aa3.png';
+import aa4 from '../BTS/aa4.jpg';
+import bb4 from '../BTS/bb4.jpg';
+import aa5 from '../BTS/aa5.jpg';
+import bb5 from '../BTS/bb5.jpg';
+import aa6 from '../BTS/aa6.jpg';
+import bb6 from '../BTS/bb6.jpg';
+
 
 
 // =========================
@@ -394,6 +401,9 @@ p51, p52, p53, p54, p55, p56, p57, p58, p59, p60
       { before: bb1, after: aa1 },
       { before: bb2, after: aa2 },
       { before: bb3, after: aa3 },
+      { before: bb4, after: aa4 },
+      { before: bb5, after: aa5 },
+      { before: bb6, after: aa6 },  
 
     ],
   },

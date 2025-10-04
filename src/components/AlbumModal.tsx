@@ -8,10 +8,7 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
-  Maximize2,
   Eye,
-  ZoomIn,
-  ZoomOut,
   Grid3X3,
   Square,
 } from "lucide-react";
@@ -153,7 +150,7 @@ const AlbumModal: React.FC<AlbumModalProps> = ({
     const now = Date.now();
     if (now - lastScrollTimeRef.current < 40) return; // throttle ~25fps
     lastScrollTimeRef.current = now;
-    const scrollAmount = 150;
+    const scrollAmount = 50;
     if (!scrollRef.current) return;
     const nextTop = direction === "down"
       ? scrollRef.current.scrollTop + scrollAmount
@@ -308,8 +305,8 @@ const AlbumModal: React.FC<AlbumModalProps> = ({
         aria-label={alt}
       >
         <ReactCompareSlider
-          itemOne={<ReactCompareSliderImage src={before} alt={`${alt} before`} />}
-          itemTwo={<ReactCompareSliderImage src={after} alt={`${alt} after`} />}
+          itemOne={<ReactCompareSliderImage src={before} alt={`${alt} before`} style={{objectFit:'contain'}}/>}
+          itemTwo={<ReactCompareSliderImage src={after} alt={`${alt} after`} style={{objectFit:'contain'}}/>}
           className={`rounded-2xl overflow-hidden ${fullscreen ? "w-full h-[80vh] max-w-[90vw]" : "w-full h-full"}`}
           position={50}
           handle={
@@ -318,10 +315,10 @@ const AlbumModal: React.FC<AlbumModalProps> = ({
             </div>
           }
         />
-        <span className="absolute top-3 left-3 bg-black/60 text-white text-xs sm:text-sm font-gilda px-3 py-1 rounded-md">
+        <span className="absolute top-3 left-3 bg-black/60 text-white text-xs sm:text-sm font-glida px-3 py-1 rounded-md">
           Before
         </span>
-        <span className="absolute top-3 right-3 bg-black/60 text-white text-xs sm:text-sm font-gilda px-3 py-1 rounded-md">
+        <span className="absolute top-3 right-3 bg-black/60 text-white text-xs sm:text-sm font-glida px-3 py-1 rounded-md">
           After
         </span>
       </div>
@@ -346,57 +343,74 @@ const AlbumModal: React.FC<AlbumModalProps> = ({
     const src = getSrc(item as any);
     if (!src) return null;
 
-    // youtube
-    const isYouTube = src.includes("youtube.com") || src.includes("youtu.be");
-    if (isYouTube) {
-      const getVideoId = (url: string) => {
-        try {
-          if (url.includes("youtube.com")) {
-            return new URL(url).searchParams.get("v");
-          } else {
-            return url.split("/").pop()?.split("?")[0];
-          }
-        } catch {
-          return null;
+    // Check if src is a string
+if (typeof src === "string") {
+  // ---- YOUTUBE ----
+  const isYouTube = src.includes("youtube.com") || src.includes("youtu.be");
+  if (isYouTube) {
+    const getVideoId = (url: string) => {
+      try {
+        if (url.includes("youtube.com")) {
+          return new URL(url).searchParams.get("v");
         }
-      };
-      const id = getVideoId(src);
-      if (!id) return null;
-      return (
-        <div
-          key={`yt-${idx}`}
-          className={`${fullscreen ? "w-[90vw] h-[80vh]" : "w-full h-full aspect-[4/5]"} rounded-2xl overflow-hidden shadow-lg bg-black`}
-        >
-          <iframe
-            src={`https://www.youtube.com/embed/${id}`}
-            title={`YouTube video ${idx + 1}`}
-            frameBorder={0}
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-            className="w-full h-full"
-          />
-        </div>
-      );
-    }
+        // Handle youtu.be short links
+        return url.split("/").pop()?.split("?")[0] || null;
+      } catch {
+        return null;
+      }
+    };
 
-    // video files
-    const lower = src.toLowerCase();
-    if (lower.endsWith(".mp4") || lower.endsWith(".webm") || lower.endsWith(".mov")) {
-      return (
+    const id = getVideoId(src);
+    if (!id) return null;
+
+    return (
+      <div
+        key={`yt-${idx}`}
+        className={`${
+          fullscreen ? "w-[90vw] h-[80vh]" : "w-full h-full aspect-[4/5]"
+        } rounded-2xl overflow-hidden shadow-lg bg-black`}
+      >
+        <iframe
+          src={`https://www.youtube.com/embed/${id}`}
+          title={`YouTube video ${idx + 1}`}
+          frameBorder={0}
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowFullScreen
+          className="w-full h-full"
+        />
+      </div>
+    );
+  }
+
+  // ---- VIDEO FILES (.mp4, .webm, .mov) ----
+  const lower = src.toLowerCase();
+  if (lower.endsWith(".mp4") || lower.endsWith(".webm") || lower.endsWith(".mov")) {
+    return (
+      <div
+        key={`vid-${idx}`}
+        className={`${
+          fullscreen
+            ? "max-h-[90vh] max-w-[95vw] flex items-center justify-center"
+            : "w-full h-full aspect-[4/5]"
+        } rounded-2xl overflow-hidden shadow-lg bg-black`}
+      >
         <video
-          key={`vid-${idx}`}
           controls
           autoPlay={fullscreen}
           loop
           muted
           playsInline
-          className={`${fullscreen ? "max-h-[90vh] max-w-[95vw] object-contain" : "w-full h-full object-cover aspect-[4/5]"} rounded-2xl shadow-lg bg-black`}
+          className={`${
+            fullscreen ? "max-h-[90vh] max-w-[95vw] object-contain" : "w-full h-full object-cover"
+          }`}
         >
           <source src={src} />
           Your browser does not support the video tag.
         </video>
-      );
-    }
+      </div>
+    );
+  }
+}
 
     // image
     // compute className and inline style for transform when zoomed
@@ -440,7 +454,7 @@ const AlbumModal: React.FC<AlbumModalProps> = ({
       <div key={name || "main"} className={name ? "mb-12" : ""}>
         {name && (
           <div className="mb-6">
-            <h3 className="text-white text-2xl font-gilda  tracking-wide mb-2">
+            <h3 className="text-white text-2xl font-glida tracking-wide mb-2">
               {name}
             </h3>
             <div className="h-px bg-gradient-to-r from-transparent via-white/30 to-transparent" />
@@ -576,42 +590,32 @@ const AlbumModal: React.FC<AlbumModalProps> = ({
           aria-label={`${albumTitle} gallery`}
         >
           <div className="relative w-full h-full max-w-7xl mx-auto flex flex-col bg-gradient-to-br from-gray-900/40 via-gray-800/30 to-gray-900/40 backdrop-blur-xl rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
-            {/* Header (only show when not fullscreen view) */}
-            {fullscreenIndex === null && (
-              <div className="flex justify-between items-center px-6 py-5 bg-gradient-to-r from-black/80 via-gray-900/60 to-black/80 sticky top-0 z-10 border-b border-white/10">
-                <div className="flex items-center space-x-3">
-                  <img src={logo} alt="Logo" className="h-10" />
-                  <div className="h-8 w-px bg-gradient-to-b from-transparent via-white/30 to-transparent" />
-                  <div className="text-white/80 text-sm font-glida">PHOTOGRAPHY STUDIO</div>
-                </div>
+            {/* Header */}
+{fullscreenIndex === null && (
+  <div className="flex flex-col sm:flex-row justify-between items-center px-4 sm:px-6 py-4 sm:py-5 bg-gradient-to-r from-gray/80 via-gray-900/60 to-gray/80 sticky top-0 z-10 border-b border-white/10 gap-2">
+    <div className="flex items-center space-x-2 sm:space-x-3">
+      <img src={logo} alt="Logo" className="h-8 sm:h-10" />
+      <div className="hidden sm:block h-8 w-px bg-gradient-to-b from-transparent via-white/30 to-transparent" />
+      <div className="text-white/80 text-lg sm:text-2xl font-glida">{albumTitle}</div>
+    </div>
 
-                <div className="flex-1 text-justify-center text-center">
-                  <h2 className="text-white text-2xl font-gilda font-light tracking-wide">
-                    {albumTitle}
-                    {currentAlbumKey && <span className="text-white/60 text-lg ml-2">• {currentAlbumKey}</span>}
-                  </h2>
-                  <div className="text-white/50 text-sm mt-1 font-glida">
-                    {currentAlbum.length} {currentAlbum.length === 1 ? "Image" : "Images"}
-                  </div>
-                </div>
 
-                <button
-                  onClick={onClose}
-                  className="group p-3 bg-white/5 hover:bg-white/15 rounded-2xl transition focus:outline-none focus:ring-2 focus:ring-white/30 border border-white/10"
-                  aria-label="Close gallery"
-                >
-                  <X className="w-6 h-6 text-white" />
-                </button>
-              </div>
-            )}
-
+    <button
+      onClick={onClose}
+      className="group p-2 sm:p-3 bg-white/5 hover:bg-white/15 rounded-xl sm:rounded-2xl transition focus:outline-none focus:ring-2 focus:ring-white/30 border border-white/10"
+      aria-label="Close gallery"
+    >
+      <X className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+    </button>
+  </div>
+)}
             {/* Content */}
             <div className="flex-1 overflow-hidden">
               {/* <AnimatePresence mode="wait"> */}
               {fullscreenIndex !== null && (
                 <motion.div
                   key="viewer"
-                  className="relative w-full h-full flex items-center justify-center bg-gradient-to-br from-gray-900 via-black to-gray-900"
+                  className="relative w-full h-full flex items-center justify-center bg-gradient-to-br from-gray-700 via-black to-gray-700"
                   initial={{ opacity: 0, scale: 0.98 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.98 }}
@@ -661,7 +665,7 @@ const AlbumModal: React.FC<AlbumModalProps> = ({
                       if (scrollRef.current) setSavedScrollPosition(scrollRef.current.scrollTop);
                       setFullscreenIndex(null);
                     }}
-                    className="absolute top-6 right-6 z-20 p-3 bg-white/5 hover:bg-white/15 rounded-2xl text-white transition focus:outline-none focus:ring-2 focus:ring-white/30 border border-white/10 shadow-2xl"
+                    className="absolute top-6 right-6 z-20 p-3 bg-gray/5 hover:bg-white/15 rounded-2xl text-white transition focus:outline-none focus:ring-2 focus:ring-white/30 border border-white/10 shadow-2xl"
                     aria-label="Close"
                   >
                     <X className="w-6 h-6" />
@@ -676,46 +680,12 @@ const AlbumModal: React.FC<AlbumModalProps> = ({
                     )}
                   </div>
 
-                  {/* Bottom controls (single view) */}
-                  {/* {viewMode === "single" && (
-                    <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex gap-4 z-20">
-                      <button
-                        onClick={() => {
-                          if (!isZoomed) setZoomOrigin({ x: 50, y: 50 });
-                          setIsZoomed((v) => !v);
-                          setIsDragging(false);
-                          setDragPos({ x: 0, y: 0 });
-                        }}
-                        className="group p-4 bg-white/5 hover:bg-white/15 rounded-2xl text-white transition focus:outline-none focus:ring-2 focus:ring-white/30 border border-white/10 shadow-2xl"
-                        aria-label={isZoomed ? "Zoom out" : "Zoom in"}
-                      >
-                        {isZoomed ? <ZoomOut className="w-6 h-6" /> : <ZoomIn className="w-6 h-6" />}
-                      </button>
-
-                      <button
-                        onClick={() => {
-                          if (scrollRef.current) setSavedScrollPosition(scrollRef.current.scrollTop);
-                          setFullscreenIndex(null);
-                        }}
-                        className="group p-4 bg-white/5 hover:bg-white/15 rounded-2xl text-white transition focus:outline-none focus:ring-2 focus:ring-white/30 border border-white/10 shadow-2xl"
-                        aria-label="Back to gallery"
-                      >
-                        <Maximize2 className="w-6 h-6" />
-                      </button>
-                    </div>
-                  )} */}
 
                   {/* Top center counter / photos */}
-                  {viewMode === "single" && currentAlbum.length > 1 && (
-                    <div className="absolute bottom-5 right-10 transform -translate-x-1/2 z-20 bg-white/10 backdrop-blur-xl text-white px-6 py-3 rounded-2xl text-sm font-medium border border-white/20 shadow-2xl">
-                      <span className="text-white/80">{fullscreenIndex + 1}</span>
-                      <span className="text-white/40 mx-2">of</span>
-                      <span className="text-white/80">{currentAlbum.length}</span>
-                    </div>
-                  )}
+                  
 
                   {viewMode === "grid" && (
-                    <div className="absolute top-6 left-1/2 transform -translate-x-1/2 z-20 bg-white/10 backdrop-blur-xl text-white px-6 py-3 rounded-2xl text-sm font-medium border border-white/20 shadow-2xl">
+                    <div className="absolute top-6 left-1/2 transform -translate-x-1/2 z-20 bg-white/10 backdrop-blur-xl text-white px-6 py-3 rounded-2xl text-sm font-glida border border-white/20 shadow-2xl">
                       <span className="text-white/80">{currentAlbum.length}</span>
                       <span className="text-white/40 mx-2">Photos</span>
                     </div>
@@ -740,13 +710,11 @@ const AlbumModal: React.FC<AlbumModalProps> = ({
                     <div className="w-16 h-16 bg-white/10 rounded-2xl mb-4 flex items-center justify-center border border-white/20">
                       <Eye className="w-8 h-8 text-white/40" />
                     </div>
-                    <p className="text-lg font-light">No media found in this album</p>
+                    <p className="text-lg font-glida">No media found in this album</p>
                     <p className="text-sm text-white/40 mt-2">Check back later for new content</p>
                   </div>
                 )}
               </motion.div>
-              {/* )} */}
-              {/* </AnimatePresence> */}
             </div>
           </div>
         </motion.div>

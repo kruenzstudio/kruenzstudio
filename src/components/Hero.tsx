@@ -43,7 +43,6 @@ const carousels: Record<ServiceCategory, { img: string; caption: string }[]> = {
     { img: img13, caption: 'img13' },
     { img: img14, caption: 'img14' },
     { img: img15, caption: 'img15' }
-
   ],
 };
 
@@ -83,22 +82,22 @@ const Hero: React.FC<HeroProps> = ({ selectedCategory }) => {
      className="m-0 p-0 w-screen h-full pt-[65px] bg-black relative overflow-hidden"
      onMouseEnter={() => setIsHovered(true)}
      onMouseLeave={() => setIsHovered(false)}
->
-  {featuredPhotos.length > 0 ? (
-    <div className="inset-0 w-full h-full flex items-center justify-center bg-black">
-      <img
-        src={current.img}
-        alt={`Slide ${currentIndex + 1}`}
-        loading="lazy"
-        className="w-full h-full object-fill"
-        style={{ objectPosition: 'center' }}
-      />
-    </div>
-  ) : (
-    <div className="inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent flex pointer-events-none">
-      No images available
-    </div>
-  )}
+    >
+      {featuredPhotos.length > 0 ? (
+        <div className="inset-0 w-full h-full flex items-center justify-center bg-black">
+          <img
+            src={current.img}
+            alt={`Slide ${currentIndex + 1}`}
+            loading="lazy"
+            className="w-full h-full object-fill"
+            style={{ objectPosition: 'center' }}
+          />
+        </div>
+      ) : (
+        <div className="inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent flex pointer-events-none">
+          No images available
+        </div>
+      )}
 
       <div className="inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent pointer-events-none" />
 
@@ -120,7 +119,6 @@ const Hero: React.FC<HeroProps> = ({ selectedCategory }) => {
           </button>
         </>
       )}
-
     </section>
   );
 };

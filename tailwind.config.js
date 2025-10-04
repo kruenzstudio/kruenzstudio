@@ -3,9 +3,9 @@ export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
-      fontFamily: {
-        baskerville: ['"Libre Baskerville"', 'serif'],
-      },
+     fontFamily: {
+     glida: ['"Glida Display"', 'serif'], // or just "Glida"
+     },
       colors: {
         primary: {
           DEFAULT: '#0f0f11',

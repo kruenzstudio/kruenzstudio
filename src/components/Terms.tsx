@@ -16,7 +16,6 @@ import {
   Sparkles,
   Calendar,
   Download,
-  Globe,
 } from "lucide-react";
 import logo from "../assets/logo.png";
 
@@ -54,7 +53,7 @@ const floatingParticles = Array.from({ length: 25 }, (_, i) => ({
 // ================== MAIN COMPONENT ==================
 const Terms: React.FC = () => {
   return (
-    <div className="relative min-h-screen bg-gradient-to-br from-black via-[#0a0a0a] to-[#0f0c14] text-gray-300 px-6 md:px-16 py-10 font-gilda overflow-hidden">
+    <div className="relative min-h-screen bg-gradient-to-br from-black via-[#0a0a0a] to-[#0f0c14] text-gray-300 px-6 md:px-16 py-15 font-glida overflow-hidden">
       
       {/* ================= ENHANCED BACKGROUND ================= */}
       <div className="absolute inset-0 pointer-events-none">
@@ -85,7 +84,7 @@ const Terms: React.FC = () => {
         ))}
         
         {/* Dark vignette */}
-        <div className="absolute inset-0 bg-radial-gradient(at_center_center,transparent_0%,black_70%)" />
+        <div className=" inset-0 bg-radial-gradient(at_center_center,transparent_0%,black_70%)" />
       </div>
 
       <div className="relative z-10 max-w-6xl mx-auto">
@@ -104,7 +103,7 @@ const Terms: React.FC = () => {
             <img 
               src={logo} 
               alt="Kruenz Studio" 
-              className="h-12 mb-5 drop-shadow-[0_0_20px_rgba(212,175,55,0.4)]" 
+              className="h-10 mb-5 drop-shadow-[0_0_20px_rgba(212,175,55,0.4)]" 
             />
             <div className="h-px w-64 bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent mb-5" />
           </motion.div>
@@ -140,15 +139,14 @@ const Terms: React.FC = () => {
             <div className="text-center mb-12">
               <div className="inline-flex items-center gap-4 px-6 py-3 bg-gradient-to-r from-[#D4AF37]/10 to-[#f6e27a]/5 rounded-full border border-[#D4AF37]/30 mb-6">
                 <Aperture className="w-6 h-6 text-[#f6e27a]" />
-                <span className="text-2xl font-bold text-[#f6e27a]">Photo Studio</span>
+                <span className="text-2xl font-glida text-[#f6e27a]">Photo Studio</span>
                 <Sparkles className="w-6 h-6 text-[#f6e27a]" />
               </div>
-              <p className="text-gray-400 text-lg">Professional photography services and guidelines</p>
             </div>
 
             {/* Content Card */}
             <div className="relative backdrop-blur-xl bg-gradient-to-br from-white/5 to-white/3 border border-white/10 rounded-3xl p-8 md:p-12 shadow-2xl">
-              <div className="absolute -inset-4 bg-gradient-to-r from-[#D4AF37]/10 to-transparent rounded-3xl blur-2xl opacity-50 group-hover:opacity-70 transition-opacity duration-500" />
+              <div className="-inset-4 bg-gradient-to-r from-[#D4AF37]/10 to-transparent rounded-3xl blur-2xl opacity-50 group-hover:opacity-70 transition-opacity duration-500" />
               <div className="relative z-10">
                 <div className="grid md:grid-cols-2 gap-8">
                   <div className="space-y-8">
@@ -212,15 +210,14 @@ const Terms: React.FC = () => {
             <div className="text-center mb-12">
               <div className="inline-flex items-center gap-4 px-6 py-3 bg-gradient-to-r from-[#f6e27a]/10 to-[#D4AF37]/5 rounded-full border border-[#f6e27a]/30 mb-6">
                 <Box className="w-6 h-6 text-[#f6e27a]" />
-                <span className="text-2xl font-bold text-[#e8db99]">3D Studio</span>
-                <Globe className="w-6 h-6 text-[#0f0e0d]" />
+                <span className="text-2xl font-glida text-[#e8db99]">3D Studio</span>
+                <Sparkles className="w-6 h-6 text-[#f6e27a]" />
               </div>
-              <p className="text-gray-400 text-lg">3D modeling, animation, and visualization services</p>
             </div>
 
             {/* Content Card */}
             <div className="relative backdrop-blur-xl bg-gradient-to-br from-white/5 to-white/3 border border-white/10 rounded-3xl p-8 md:p-12 shadow-2xl">
-              <div className="absolute -inset-4 bg-gradient-to-l from-[#f6e27a]/10 to-transparent rounded-3xl blur-2xl opacity-50 group-hover:opacity-70 transition-opacity duration-500" />
+              <div className="-inset-4 bg-gradient-to-l from-[#f6e27a]/10 to-transparent rounded-3xl blur-2xl opacity-50 group-hover:opacity-70 transition-opacity duration-500" />
               <div className="relative z-10">
                 <div className="grid md:grid-cols-2 gap-8">
                   <div className="space-y-8">
@@ -269,21 +266,7 @@ const Terms: React.FC = () => {
           </motion.div>
         </motion.section>
 
-        {/* ================= FOOTER ================= */}
-        <motion.footer
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-center mt-20 pt-8 border-t border-white/10"
-        >
-          <p className="text-gray-400 text-lg">
-            Last updated: {new Date().getFullYear()} • Kruenz Studio
-          </p>
-          <p className="text-gray-500 text-sm mt-2">
-            For questions, contact us at{" "}
-            <span className="text-[#f6e27a]">info@kruenzstudio.com</span>
-          </p>
-        </motion.footer>
+      
       </div>
     </div>
   );
@@ -313,7 +296,7 @@ const Clause = ({
         </div>
       </div>
       <div className="flex-1">
-        <h3 className="text-xl font-bold text-[#f6e27a] mb-2 group-hover:text-[#D4AF37] transition-colors">
+        <h3 className="text-xl font-glida text-[#f6e27a] mb-2 group-hover:text-[#D4AF37] transition-colors">
           {title}
         </h3>
         <p className="text-gray-300 leading-relaxed mb-3">{text}</p>

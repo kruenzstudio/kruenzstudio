@@ -37,10 +37,10 @@ const Contact: React.FC = () => {
           viewport={{ once: true }}
           className="text-center mb-24"
         >
-          <h2 className="text-4xl md:text-4xl mb-6 text-[clamp(2rem,4vw,3rem)] tracking-tight font-gilda bg-clip-text">
+          <h2 className="text-4xl md:text-4xl mb-6 text-[clamp(2rem,4vw,3rem)] tracking-tight font-glida bg-clip-text">
             Let&apos;s Connect
           </h2>
-          <p className="text-lg text-gray-200 max-w-2xl mx-auto leading-relaxed font-gilda">
+          <p className="text-lg text-gray-200 max-w-2xl mx-auto leading-relaxed font-glida">
             I would be delighted to connect with you. Whether you&apos;re
             looking for services from our photo studio or 3D studio, feel free
             to reach out.
@@ -48,7 +48,7 @@ const Contact: React.FC = () => {
         </motion.div>
 
         {/* Contact Cards */}
-        <div className="grid grid-cols-1 font-gilda md:grid-cols-3 gap-8 mb-24">
+        <div className="grid grid-cols-1 font-glida md:grid-cols-3 gap-8 mb-24">
           {[
             {
               icon: <Phone className="text-[#dfce82] h-10 w-10 mb-4" />,
@@ -86,10 +86,10 @@ const Contact: React.FC = () => {
               <div className="transform group-hover:scale-110 transition-transform duration-300 mb-2">
                 {icon}
               </div>
-              <h4 className="text-xl font-gilda mt-2 text-white mb-2">
+              <h4 className="text-xl font-glida mt-2 text-white mb-2">
                 {title}
               </h4>
-              <p className="text-gray-300 text-base font-light">{info}</p>
+              <p className="text-gray-300 text-base font-glida">{info}</p>
             </motion.a>
           ))}
         </div>
@@ -113,7 +113,7 @@ const Contact: React.FC = () => {
             <div
               key={idx}
               className="bg-gradient-to-b from-white/5 to-transparent border border-[#dfce82]/20
-                backdrop-blur-xl p-8 rounded-xl text-center shadow-lg font-gilda"
+                backdrop-blur-xl p-8 rounded-xl text-center shadow-lg font-glida"
             >
               <div>
                 <img
@@ -122,7 +122,7 @@ const Contact: React.FC = () => {
                   className="w-44 h-44 mx-auto mb-6 rounded-lg shadow-lg"
                 />
               </div>
-              <p className="text-gray-200 text-lg font-gilda flex items-center justify-center">
+              <p className="text-gray-200 text-lg font-glida flex items-center justify-center">
                 {icon} {label}
               </p>
             </div>

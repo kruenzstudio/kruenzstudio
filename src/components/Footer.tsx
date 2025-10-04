@@ -112,14 +112,14 @@ const Footer: React.FC = () => {
           />
 
           {/* Copyright */}
-          <p className="text-sm text-gray-400 font-gilda">
-            © {new Date().getFullYear()} <span className="font-gilda">Kruenz Studio</span> · All Rights Reserved
+          <p className="text-sm text-gray-400 font-glida">
+            © {new Date().getFullYear()} <span className="font-glida">Kruenz Studio</span> · All Rights Reserved
           </p>
 
           {/* Terms link */}
           <Link
             to="/terms"
-            className="text-2xs font-gilda text-[#D4AF37] hover:text-white transition-colors duration-300 mt-1"
+            className="text-2xs font-glida text-[#D4AF37] hover:text-white transition-colors duration-300 mt-1"
           >
             Terms & Conditions
           </Link>

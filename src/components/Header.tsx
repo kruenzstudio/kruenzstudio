@@ -15,24 +15,6 @@ const Header: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const handleHeroClick = () => {
-    if (location.pathname === '/') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else {
-      navigate('/');
-    }
-    closeMenus();
-  };
-
-  const handleServicesClick = () => {
-    if (location.pathname === '/servicescard') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else {
-      navigate('/servicescard');
-    }
-    closeMenus();
-  };
-
   const handleContactClick = () => {
     const scrollToContact = () => {
       const contactSection = document.getElementById('contact');
@@ -50,11 +32,7 @@ const Header: React.FC = () => {
   };
 
   const handleNavClick = (link: typeof navLinks[number]) => {
-    if (link.href === '/') return handleHeroClick();
-    if (link.href === '/servicescard') return handleServicesClick();
     if (link.href === '#contact') return handleContactClick();
-
-    // ✅ Direct navigation for About and other pages
     navigate(link.href);
     closeMenus();
   };
@@ -73,7 +51,7 @@ const Header: React.FC = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 space-x-10 2xl:space-x-14 text-lg text-gray-200 max-w-2xl mx-auto leading-relaxed font-gilda">
+          <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 space-x-10 2xl:space-x-14 text-lg text-gray-200 max-w-2xl mx-auto leading-relaxed font-glida">
             {navLinks.map((link) => (
               <button
                 key={link.label}
