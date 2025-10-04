@@ -79,7 +79,7 @@ const Hero: React.FC<HeroProps> = ({ selectedCategory }) => {
     <section
      id="hero"
      {...swipeHandlers}
-     className="m-0 p-0 w-screen h-full pt-[65px] 2xl:pt-[81px] bg-black relative overflow-hidden"
+     className="m-0 p-0 h-full pt-[65px] 2xl:pt-[81px] bg-black relative overflow-hidden"
      onMouseEnter={() => setIsHovered(true)}
      onMouseLeave={() => setIsHovered(false)}
     >
