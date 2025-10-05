@@ -34,8 +34,10 @@ const About: React.FC = () => {
       {/* ================= BACKGROUND ================= */}
       <div className="absolute inset-0 pointer-events-none">
         {/* Dark vignette */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] 
-                        from-transparent via-black/80 to-black" />
+        <div
+          className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] 
+                        from-transparent via-black/80 to-black"
+        />
 
         {/* Floating sparkles */}
         {floatingSparkles.map((sparkle) => (
@@ -84,8 +86,10 @@ const About: React.FC = () => {
               transition={{ duration: 1.2, ease: "easeOut" }}
             />
             <div className="h-px w-full max-w-xl bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent my-2" />
-            <p className="bg-gradient-to-r from-[#D4AF37] to-[#f6e27a] bg-clip-text text-transparent 
-                          text-lg xl:text-xl italic tracking-wide font-glida">
+            <p
+              className="bg-gradient-to-r from-[#D4AF37] to-[#f6e27a] bg-clip-text text-transparent 
+                          text-lg xl:text-xl italic tracking-wide font-glida"
+            >
               “Capturing moments today, crafting memories for tomorrow.”
             </p>
           </div>
@@ -119,7 +123,6 @@ const About: React.FC = () => {
           />
         </div>
       </div>
-
     </section>
   );
 };
@@ -182,7 +185,7 @@ const Section: React.FC<SectionProps> = ({
         custom={1}
         variants={fadeUp}
       >
-        <h2 className="text-5xl xl:text-6xl 2xl:text-7xl font-glida bg-gradient-to-r from-[#D4AF37] to-[#f6e27a] bg-clip-text text-transparent leading-tight">
+        <h2 className="text-2xl sm:text-5xl xl:text-6xl 2xl:text-7xl font-glida bg-gradient-to-r from-[#D4AF37] to-[#f6e27a] bg-clip-text text-transparent leading-tight tracking-tight">
           {title}
         </h2>
         {subtitle && (
@@ -193,7 +196,7 @@ const Section: React.FC<SectionProps> = ({
           </div>
         )}
 
-        <p className="text-gray-300 text-xl xl:text-2xl leading-relaxed font-glida tracking-wide">
+        <p className="text-gray-300 text-md sm:text-xl xl:text-2xl leading-relaxed font-glida tracking-tight">
           {description}
         </p>
       </motion.div>
