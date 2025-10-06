@@ -145,13 +145,14 @@ import y13 from "../Event/Yagan/y13.jpg";
 import y14 from "../Event/Yagan/y14.jpg";
 
 // Birthday imports
-import Br1 from "../Event/Birthday/Br1.jpg";
-import Br2 from "../Event/Birthday/Br2.jpg";
-import Br3 from "../Event/Birthday/Br3.jpg";
-import Br4 from "../Event/Birthday/Br4.jpg";
-import Br5 from "../Event/Birthday/Br5.jpg";
-import Br6 from "../Event/Birthday/Br6.jpg";
-import Br7 from "../Event/Birthday/Br7.jpg";
+import br1 from "../Event/Birthday/br1.jpg";
+import br2 from "../Event/Birthday/br2.jpg";  
+import br3 from "../Event/Birthday/br3.jpg";
+import br4 from "../Event/Birthday/br4.jpg";
+import br5 from "../Event/Birthday/br5.jpg";
+import br6 from "../Event/Birthday/br6.jpg";
+import br7 from "../Event/Birthday/br7.jpg";    
+
 
 // Festival imports
 // Ganesha imports
@@ -404,7 +405,6 @@ import pt12 from "../Pets/pt12.jpg";
 import pt13 from "../Pets/pt13.jpg";
 import pt14 from "../Pets/pt14.jpg";
 import pt15 from "../Pets/pt15.jpg";
-import { i } from "framer-motion/client";
 
 
 // =========================
@@ -581,7 +581,7 @@ export const albumData: AlbumData = {
         f24,
       ],
       Yagna: [y1, y2, y3, y4, y5, y6, y7, y8, y9, y10, y11, y12, y13, y14],
-      Birthday: [Br1, Br2, Br3, Br4, Br5, Br6, Br7,]
+      Birthday: [br1, br2, br3, br4, br5, br6, br7,]
     },
     "Festival shoot": {
       "Ganesh Festival": [
