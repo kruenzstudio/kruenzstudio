@@ -1,6 +1,6 @@
 // src/data/servicesData.ts
 
-// Local imports
+// Photo imports
 import sr1 from '../assets/sr1.jpg';
 import sr2 from '../assets/sr2.jpg';
 import sr3 from '../assets/sr3.jpg';
@@ -8,9 +8,17 @@ import sr4 from '../assets/sr4.jpg';
 import sr5 from '../assets/sr5.jpg';
 import sr6 from '../assets/sr6.jpg';
 import sr7 from '../assets/sr7.jpg';
+import sr8 from '../assets/sr8.jpg';
 import sr9 from '../assets/sr9.jpg';
 import sr10 from '../assets/sr10.jpg';
 import sr11 from '../assets/sr11.jpg';
+
+// 3d imports
+import dr1 from '../assets/dr1.jpg';  
+import dr2 from '../assets/dr2.jpg';
+import dr3 from '../assets/dr3.jpg';
+import dr4 from '../assets/dr4.jpg';
+import dr5 from '../assets/dr5.jpg';
 
 // ---- Type Definitions ---- //
 export type ServiceCategory = 'Photo Studio' | '3D Studio';
@@ -66,7 +74,7 @@ export const services: ServicesData = {
     },
     {
       title: 'Outdoor Shoot',
-      img: sr10,
+      img: sr8,
       description: 'Natural light outdoor photography sessions',
     },
     {
@@ -76,7 +84,7 @@ export const services: ServicesData = {
     },
     {
       title: 'Reel Shoot',
-      img: 'https://images.pexels.com/photos/1112598/pexels-photo-1112598.jpeg',
+      img: sr10,
       description: 'Capture your furry friends in their best moments',
     },
     {
@@ -89,28 +97,28 @@ export const services: ServicesData = {
   '3D Studio': [
     {
       title: '3D Design for Animation',
-      img: 'https://images.pexels.com/photos/1181248/pexels-photo-1181248.jpeg',
+      img: dr1,
       description: 'High-quality 3D animation services',
     },
     {
       title: 'Character Modeling',
-      img: 'https://images.pexels.com/photos/1181280/pexels-photo-1181280.jpeg',
+      img: dr2,
       description: 'Custom 3D character design and modeling',
       featured: true,
     },
     {
       title: 'Product Design & Animation',
-      img: 'https://images.pexels.com/photos/1181298/pexels-photo-1181298.jpeg',
+      img: dr3,
       description: 'Photorealistic product renders for marketing',
     },
     {
       title: 'Game Art',
-      img: 'https://images.pexels.com/photos/1181263/pexels-photo-1181263.jpeg',
+      img: dr4,
       description: '3D models and assets for game development',
     },
     {
       title: '3D Modelling for 3D Printing',
-      img: 'https://images.pexels.com/photos/1112598/pexels-photo-1112598.jpeg',
+      img: dr5,
       description: 'Optimized models ready for 3D printing',
     },
     {
