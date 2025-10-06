@@ -4,8 +4,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Eye,
-  Grid3X3,
-  Square,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -378,61 +376,71 @@ const AlbumModal: React.FC<AlbumModalProps> = ({
   // ---------- Render helpers ----------
   // Before/After Slider component (memo-friendly)
   const BeforeAfterSlider: React.FC<{
-    before: string;
-    after: string;
-    fullscreen?: boolean;
-    alt?: string;
-    onClick?: (e?: any) => void;
-  }> = ({
-    before,
-    after,
-    fullscreen = false,
-    alt = "Before/After",
-    onClick,
-  }) => {
-    return (
-      <div
-        onClick={onClick}
-        className={`relative flex items-center justify-center ${
-          fullscreen ? "w-[90vw] max-h-[80vh]" : "w-full h-full aspect-[4/5]"
-        }`}
-        aria-label={alt}
-      >
-        <ReactCompareSlider
-          itemOne={
-            <ReactCompareSliderImage
-              src={before}
-              alt={`${alt} before`}
-              style={{ objectFit: "contain" }}
-            />
-          }
-          itemTwo={
-            <ReactCompareSliderImage
-              src={after}
-              alt={`${alt} after`}
-              style={{ objectFit: "contain" }}
-            />
-          }
-          className={`rounded-2xl overflow-hidden ${
-            fullscreen ? "w-full h-[80vh] max-w-[90vw]" : "w-full h-full"
-          }`}
-          position={50}
-          handle={
-            <div className="w-10 h-10 bg-white/80 border border-black/20 rounded-full shadow-lg flex items-center justify-center">
-              <span className="w-2 h-6 bg-gray-700 rounded-full" />
-            </div>
-          }
-        />
-        <span className="absolute top-3 left-3 bg-black/60 text-white text-xs sm:text-sm font-glida px-3 py-1 rounded-md">
-          Before
-        </span>
-        <span className="absolute top-3 right-3 bg-black/60 text-white text-xs sm:text-sm font-glida px-3 py-1 rounded-md">
-          After
-        </span>
-      </div>
-    );
+  before: string;
+  after: string;
+  fullscreen?: boolean;
+  alt?: string;
+  onClick?: (e?: any) => void;
+}> = ({
+  before,
+  after,
+  fullscreen = false,
+  alt = "Before/After",
+  onClick,
+}) => {
+  const [position, setPosition] = useState(50);
+
+  // Clamp position to stay between 0 and 100
+  const handlePositionChange = (value: number) => {
+    const clamped = Math.max(0, Math.min(100, value)); // stops overshoot
+    setPosition(clamped);
   };
 
+  return (
+    <div
+      onClick={onClick}
+      className={`relative flex items-center justify-center ${
+        fullscreen ? "w-[90vw] max-h-[80vh]" : "w-full h-full aspect-[4/5]"
+      }`}
+      aria-label={alt}
+    >
+      <ReactCompareSlider
+        position={position}
+        onPositionChange={handlePositionChange}
+        boundsPadding={0} // ensures slider respects edges
+        itemOne={
+          <ReactCompareSliderImage
+            src={before}
+            alt={`${alt} before`}
+            style={{ objectFit: "contain" }}
+          />
+        }
+        itemTwo={
+          <ReactCompareSliderImage
+            src={after}
+            alt={`${alt} after`}
+            style={{ objectFit: "contain" }}
+          />
+        }
+        className={`rounded-2xl overflow-hidden ${
+          fullscreen ? "w-full h-[80vh] max-w-[90vw]" : "w-full h-full"
+        }`}
+        handle={
+          <div className="w-10 h-10 bg-white/80 border border-black/20 rounded-full shadow-lg flex items-center justify-center">
+            <span className="w-2 h-6 bg-gray-700 rounded-full" />
+          </div>
+        }
+      />
+      {/* Labels */}
+      <span className="absolute top-3 left-3 bg-black/60 text-white text-xs sm:text-sm font-glida px-3 py-1 rounded-md">
+        Before
+      </span>
+      <span className="absolute top-3 right-3 bg-black/60 text-white text-xs sm:text-sm font-glida px-3 py-1 rounded-md">
+        After
+      </span>
+    </div>
+  );
+};
   // render media (image/video/youtube/before-after)
   const renderMedia = useCallback(
     (item: AlbumItem | Media, idx: number, fullscreen = false) => {

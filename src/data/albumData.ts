@@ -27,6 +27,8 @@ import p21 from "../Portrait/p21.jpg";
 import p22 from "../Portrait/p22.jpg";
 import p23 from "../Portrait/p23.jpg";
 import p24 from "../Portrait/p24.jpg";
+import p024 from "../Portrait/p024.jpg";
+import p0024 from "../Portrait/p0024.jpg";
 import p25 from "../Portrait/p25.jpg";
 import p26 from "../Portrait/p26.jpg";
 import p27 from "../Portrait/p27.jpg";
@@ -63,6 +65,11 @@ import p57 from "../Portrait/p57.jpg";
 import p58 from "../Portrait/p58.jpg";
 import p59 from "../Portrait/p59.jpg";
 import p60 from "../Portrait/p60.jpg";
+import p61 from "../Portrait/p61.jpg";
+import p62 from "../Portrait/p62.jpg";
+import p63 from "../Portrait/p63.jpg";
+import p64 from "../Portrait/p64.jpg";
+import p65 from "../Portrait/p65.jpg";
 
 // Event Shoot imports
 // Flag imports
@@ -119,6 +126,7 @@ import w23 from "../Event/Wedding/w23.jpg";
 import w24 from "../Event/Wedding/w24.jpg";
 import w25 from "../Event/Wedding/w25.jpg";
 import w26 from "../Event/Wedding/w26.jpg";
+import w27 from "../Event/Wedding/w27.jpg";
 
 // Yagan imports
 import y1 from "../Event/Yagan/y1.jpg";
@@ -135,6 +143,15 @@ import y11 from "../Event/Yagan/y11.jpg";
 import y12 from "../Event/Yagan/y12.jpg";
 import y13 from "../Event/Yagan/y13.jpg";
 import y14 from "../Event/Yagan/y14.jpg";
+
+// Birthday imports
+import Br1 from "../Event/Birthday/Br1.jpg";
+import Br2 from "../Event/Birthday/Br2.jpg";
+import Br3 from "../Event/Birthday/Br3.jpg";
+import Br4 from "../Event/Birthday/Br4.jpg";
+import Br5 from "../Event/Birthday/Br5.jpg";
+import Br6 from "../Event/Birthday/Br6.jpg";
+import Br7 from "../Event/Birthday/Br7.jpg";
 
 // Festival imports
 // Ganesha imports
@@ -190,6 +207,12 @@ import h8 from "../Festival/Holi/h8.jpg";
 import h9 from "../Festival/Holi/h9.jpg";
 
 // Krishna imports
+import js1 from "../Festival/Krishna/js1.jpg";
+import js2 from "../Festival/Krishna/js2.jpg";
+import js3 from "../Festival/Krishna/js3.jpg";
+import js4 from "../Festival/Krishna/js4.jpg";
+import js5 from "../Festival/Krishna/js5.jpg";
+import js6 from "../Festival/Krishna/js6.jpg";
 import ks1 from "../Festival/Krishna/ks1.jpg";
 import ks2 from "../Festival/Krishna/ks2.jpg";
 import ks3 from "../Festival/Krishna/ks3.jpg";
@@ -207,25 +230,41 @@ import k4 from "../Kids/k4.jpg";
 import k5 from "../Kids/k5.jpg";
 import k6 from "../Kids/k6.jpg";
 import k7 from "../Kids/k7.jpg";
-import k8 from "../Kids/k8.jpg";
 import k9 from "../Kids/k9.jpg";
 import k10 from "../Kids/k10.jpg";
 import k11 from "../Kids/k11.jpg";
+import k011 from "../Kids/k011.jpg";
+import k0011 from "../Kids/k0011.jpg";
+import k00011 from "../Kids/k00011.jpg";
 import k12 from "../Kids/k12.jpg";
 import k13 from "../Kids/k13.jpg";
 import k14 from "../Kids/k14.jpg";
 import k15 from "../Kids/k15.jpg";
+import k015 from "../Kids/k015.jpg";
+import k0015 from "../Kids/k0015.jpg";
+import k00015 from "../Kids/k00015.jpg";      
 import k16 from "../Kids/k16.jpg";
 import k17 from "../Kids/k17.jpg";
 import k18 from "../Kids/k18.jpg";
+import k018 from "../Kids/k018.jpg";
+import k0018 from "../Kids/k0018.jpg";
 import k19 from "../Kids/k19.jpg";
 import k20 from "../Kids/k20.jpg";
 import k21 from "../Kids/k21.jpg";
+import k021 from "../Kids/k021.jpg";
 import k22 from "../Kids/k22.jpg";
 import k23 from "../Kids/k23.jpg";
 import k24 from "../Kids/k24.jpg";
 import k25 from "../Kids/k25.jpg";
-
+import k26 from "../Kids/k26.jpg";
+import k026 from "../Kids/k026.jpg";
+import k0026 from "../Kids/k0026.jpg";
+import k27 from "../Kids/k27.jpg";
+import k28 from "../Kids/k28.jpg";
+import k29 from "../Kids/k29.jpg";
+import k30 from "../Kids/k30.jpg";
+import k31 from "../Kids/k31.jpg";
+import k32 from "../Kids/k32.jpg";  
 // Creative & Fantasy imports
 import cf1 from "../CreativeFantasy/cf1.jpg";
 import cf2 from "../CreativeFantasy/cf2.jpg";
@@ -247,6 +286,7 @@ import cf17 from "../CreativeFantasy/cf17.jpg";
 import cf18 from "../CreativeFantasy/cf18.jpg";
 import cf19 from "../CreativeFantasy/cf19.jpg";
 import cf20 from "../CreativeFantasy/cf20.jpg";
+import cf020 from "../CreativeFantasy/cf020.jpg";
 import cf21 from "../CreativeFantasy/cf21.jpg";
 import cf22 from "../CreativeFantasy/cf22.jpg";
 import cf23 from "../CreativeFantasy/cf23.jpg";
@@ -257,18 +297,18 @@ import cf27 from "../CreativeFantasy/cf27.jpg";
 import cf28 from "../CreativeFantasy/cf28.jpg";
 import cf29 from "../CreativeFantasy/cf29.jpg";
 import cf30 from "../CreativeFantasy/cf30.jpg";
+import cf030 from "../CreativeFantasy/cf030.jpg";
 import cf31 from "../CreativeFantasy/cf31.jpg";
 import cf32 from "../CreativeFantasy/cf32.jpg";
 import cf33 from "../CreativeFantasy/cf33.jpg";
 import cf34 from "../CreativeFantasy/cf34.jpg";
 import cf35 from "../CreativeFantasy/cf35.jpg";
+import cf36 from "../CreativeFantasy/cf36.jpg";
+import cf37 from "../CreativeFantasy/cf37.jpg";
 
 // Prewedding & maternity imports
-import pm1 from "../PreweddingMaternity/pm1.jpg";
-import pm2 from "../PreweddingMaternity/pm2.jpg";
-import pm3 from "../PreweddingMaternity/pm3.jpg";
+import pm from "../PreweddingMaternity/pm.jpg";
 import pm4 from "../PreweddingMaternity/pm4.jpg";
-import pm5 from "../PreweddingMaternity/pm5.jpg";
 import pm6 from "../PreweddingMaternity/pm6.jpg";
 import pm7 from "../PreweddingMaternity/pm7.jpg";
 import pm8 from "../PreweddingMaternity/pm8.jpg";
@@ -288,22 +328,84 @@ import pa2 from "../ProductAdvertising/pa2.jpg";
 import pa3 from "../ProductAdvertising/pa3.jpg";
 import pa4 from "../ProductAdvertising/pa4.jpg";
 import pa5 from "../ProductAdvertising/pa5.jpg";
+import pa6 from "../ProductAdvertising/pa6.jpg";
+import pa7 from "../ProductAdvertising/pa7.jpg";
+import pa8 from "../ProductAdvertising/pa8.jpg";
+import pa9 from "../ProductAdvertising/pa9.jpg";
+import pa10 from "../ProductAdvertising/pa10.jpg";
+import pa11 from "../ProductAdvertising/pa11.jpg";
+import pa12 from "../ProductAdvertising/pa12.jpg";
+import pa13 from "../ProductAdvertising/pa13.jpg";
+import pa14 from "../ProductAdvertising/pa14.jpg";
+import pa15 from "../ProductAdvertising/pa15.jpg";
 
 // Outdoor imports
+import o1 from "../Outdoor/o1.jpg";
+import o2 from "../Outdoor/o2.jpg";
+import o3 from "../Outdoor/o3.jpg";
+import o4 from "../Outdoor/o4.jpg";
+import o5 from "../Outdoor/o5.jpg";
+import o6 from "../Outdoor/o6.jpg";
+import o7 from "../Outdoor/o7.jpg";
+import o8 from "../Outdoor/o8.jpg";
+import o9 from "../Outdoor/o9.jpg";
+import o10 from "../Outdoor/o10.jpg";
+import o11 from "../Outdoor/o11.jpg";
+import o12 from "../Outdoor/o12.jpg";
+import o13 from "../Outdoor/o13.jpg";
+import o14 from "../Outdoor/o14.jpg";
+import o15 from "../Outdoor/o15.jpg";
+import o16 from "../Outdoor/o16.jpg";
+import o17 from "../Outdoor/o17.jpg";
+import o18 from "../Outdoor/o18.jpg";
+import o19 from "../Outdoor/o19.jpg";
+import o20 from "../Outdoor/o20.jpg";
 
 // BTS & Breakdown imports
 import bb1 from "../BTS/bb1.jpg";
 import aa1 from "../BTS/aa1.jpg";
 import bb2 from "../BTS/bb2.jpg";
 import aa2 from "../BTS/aa2.jpg";
-import bb3 from "../BTS/bb3.png";
-import aa3 from "../BTS/aa3.png";
-import aa4 from "../BTS/aa4.jpg";
+import bb3 from "../BTS/bb3.jpg";
+import aa3 from "../BTS/aa3.jpg";
 import bb4 from "../BTS/bb4.jpg";
-import aa5 from "../BTS/aa5.jpg";
+import aa4 from "../BTS/aa4.jpg";
 import bb5 from "../BTS/bb5.jpg";
-import aa6 from "../BTS/aa6.jpg";
+import aa5 from "../BTS/aa5.jpg";
 import bb6 from "../BTS/bb6.jpg";
+import aa6 from "../BTS/aa6.jpg";
+import bb7 from "../BTS/bb7.jpg";
+import aa7 from "../BTS/aa7.jpg";
+import bb8 from "../BTS/bb8.jpg";
+import aa8 from "../BTS/aa8.jpg";
+import bb9 from "../BTS/bb9.jpg";
+import aa9 from "../BTS/aa9.jpg";
+import bb10 from "../BTS/bb10.jpg";
+import aa10 from "../BTS/aa10.jpg";
+import bb11 from "../BTS/bb11.jpg";
+import aa11 from "../BTS/aa11.jpg";
+import bb12 from "../BTS/bb12.jpg";
+import aa12 from "../BTS/aa12.jpg";
+
+
+//pets imports
+import pt1 from "../Pets/pt1.jpg";
+import pt2 from "../Pets/pt2.jpg";
+import pt3 from "../Pets/pt3.jpg";
+import pt4 from "../Pets/pt4.jpg";
+import pt5 from "../Pets/pt5.jpg";
+import pt6 from "../Pets/pt6.jpg";
+import pt7 from "../Pets/pt7.jpg";      
+import pt8 from "../Pets/pt8.jpg";  
+import pt9 from "../Pets/pt9.jpg";
+import pt10 from "../Pets/pt10.jpg";
+import pt11 from "../Pets/pt11.jpg";
+import pt12 from "../Pets/pt12.jpg";
+import pt13 from "../Pets/pt13.jpg";
+import pt14 from "../Pets/pt14.jpg";
+import pt15 from "../Pets/pt15.jpg";
+import { i } from "framer-motion/client";
+
 
 // =========================
 // 🎯 Types
@@ -376,6 +478,8 @@ export const albumData: AlbumData = {
       p22,
       p23,
       p24,
+      p024,
+      p0024,
       p25,
       p26,
       p27,
@@ -412,6 +516,12 @@ export const albumData: AlbumData = {
       p58,
       p59,
       p60,
+      p61,
+      p62,
+      p63,
+      p64,
+      p65,
+
     ],
     "Event shoot": {
       Wedding: [
@@ -442,6 +552,7 @@ export const albumData: AlbumData = {
         w24,
         w25,
         w26,
+        w27,
       ],
       Flag: [
         f1,
@@ -470,6 +581,7 @@ export const albumData: AlbumData = {
         f24,
       ],
       Yagna: [y1, y2, y3, y4, y5, y6, y7, y8, y9, y10, y11, y12, y13, y14],
+      Birthday: [Br1, Br2, Br3, Br4, Br5, Br6, Br7,]
     },
     "Festival shoot": {
       "Ganesh Festival": [
@@ -513,34 +625,53 @@ export const albumData: AlbumData = {
         g38,
       ],
       Holi: [h0, h1, h2, h3, h4, h5, h6, h7, h8, h9],
-      Janmashtami: [ks1, ks2, ks3, ks4, ks5, ks6, ks7, ks8],
+      Janmashtami: [js1, js2, js3, js4, js5, js6,ks1, ks2, ks3, ks4, ks5, ks6, ks7, ks8],
     },
     "Kids photography": [
-      k1,
+     k1,
       k2,
       k3,
       k4,
       k5,
       k6,
       k7,
-      k8,
       k9,
       k10,
       k11,
+      k011,
+      k0011,
+      k00011,
       k12,
       k13,
       k14,
       k15,
+      k015,
+      k0015,
+      k00015,
       k16,
       k17,
       k18,
+      k018,
+      k0018,
       k19,
       k20,
       k21,
+      k021,
       k22,
       k23,
       k24,
       k25,
+      k26,
+      k026,
+      k0026,
+      k27,
+      k28,
+      k29,
+      k30,
+      k31,
+      k32,
+
+
     ],
     "Creative & Fantasy Photography": [
       cf1,
@@ -563,6 +694,7 @@ export const albumData: AlbumData = {
       cf18,
       cf19,
       cf20,
+      cf020,
       cf21,
       cf22,
       cf23,
@@ -573,18 +705,18 @@ export const albumData: AlbumData = {
       cf28,
       cf29,
       cf30,
+      cf030,
       cf31,
       cf32,
       cf33,
       cf34,
       cf35,
+      cf36,
+      cf37,
     ],
     "Prewedding & maternity Shoot": [
-      pm1,
-      pm2,
-      pm3,
+      pm,
       pm4,
-      pm5,
       pm6,
       pm7,
       pm8,
@@ -598,9 +730,62 @@ export const albumData: AlbumData = {
       pm17,
       pm18,
     ],
-    "Product & Advertising Shoot": [pa1, pa2, pa3, pa4, pa5],
-    "Outdoor shoot": [],
-    "Pets photography": [],
+    "Product & Advertising Shoot": [
+      pa1, 
+      pa2, 
+      pa3, 
+      pa4, 
+      pa5,
+      pa6,
+      pa7,
+      pa8,
+      pa9,
+      pa10,
+      pa11,
+      pa12,
+      pa13,
+      pa14,
+      pa15,
+    ],
+    "Outdoor shoot": [
+      o1,
+      o2,
+      o3,
+      o4,
+      o5,
+      o6,
+      o7,     
+      o8, 
+      o9,
+      o10,
+      o11,
+      o12,
+      o13,
+      o14,  
+      o15,
+      o16,
+      o17,
+      o18,
+      o19,
+      o20,
+    ],
+    "Pets photography": [
+      pt1,
+      pt2,
+      pt3,
+      pt4,
+      pt5,
+      pt6,
+      pt7,
+      pt8,
+      pt9,
+      pt10,
+      pt11,
+      pt12,
+      pt13,
+      pt14,
+      pt15,
+    ],
     "Reel Shoot": [
       "https://youtu.be/5sPNB1B0-IM",
       "https://youtu.be/Kgtfr_FIjOk",
@@ -614,6 +799,14 @@ export const albumData: AlbumData = {
       { before: bb4, after: aa4 },
       { before: bb5, after: aa5 },
       { before: bb6, after: aa6 },
+      { before: bb7, after: aa7 },
+      { before: bb8, after: aa8 },
+      { before: bb9, after: aa9 },
+      { before: bb10, after: aa10 },
+      { before: bb11, after: aa11 },
+      { before: bb12, after: aa12 },
+
+      
     ],
   },
   "3D Studio": {

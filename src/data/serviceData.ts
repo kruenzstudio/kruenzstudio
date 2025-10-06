@@ -8,7 +8,9 @@ import sr4 from '../assets/sr4.jpg';
 import sr5 from '../assets/sr5.jpg';
 import sr6 from '../assets/sr6.jpg';
 import sr7 from '../assets/sr7.jpg';
-import sr8 from '../assets/sr8.jpg';
+import sr9 from '../assets/sr9.jpg';
+import sr10 from '../assets/sr10.jpg';
+import sr11 from '../assets/sr11.jpg';
 
 // ---- Type Definitions ---- //
 export type ServiceCategory = 'Photo Studio' | '3D Studio';
@@ -64,12 +66,12 @@ export const services: ServicesData = {
     },
     {
       title: 'Outdoor Shoot',
-      img: sr8,
+      img: sr10,
       description: 'Natural light outdoor photography sessions',
     },
     {
       title: 'Pets Photography',
-      img: 'https://images.pexels.com/photos/1112598/pexels-photo-1112598.jpeg',
+      img: sr9,
       description: 'Capture your furry friends in their best moments',
     },
     {
@@ -79,7 +81,7 @@ export const services: ServicesData = {
     },
     {
       title: 'BTS & Breakdown',
-      img: 'https://images.pexels.com/photos/1112598/pexels-photo-1112598.jpeg',
+      img: sr11,
       description: 'High-quality images for your e-commerce needs',
     }
     

@@ -112,7 +112,7 @@ const Header: React.FC = () => {
             <a href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener noreferrer" className="social-icon hover:text-sky-500">
               <Linkedin className="h-6 w-6" />
             </a>
-            <a href="https://www.youtube.com/channel/your-channel" target="_blank" rel="noopener noreferrer" className="social-icon hover:text-red-500">
+            <a href="https://youtube.com/@kruenz_studio?si=tTLPUFQ-sKd3q2hB" target="_blank" rel="noopener noreferrer" className="social-icon hover:text-red-500">
               <Youtube className="h-6 w-6" />
             </a>
           </li>
