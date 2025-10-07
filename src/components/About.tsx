@@ -3,7 +3,9 @@ import React from "react";
 import { motion, Variants } from "framer-motion";
 import { Sparkles } from "lucide-react";
 import logo from "../assets/logo.png";
-
+import ab1 from "../assets/ab1.jpg";
+import ab2 from "../assets/ab2.jpg";
+import ab3 from "../assets/ab3.jpg";
 // Floating sparkles configuration
 const floatingSparkles = Array.from({ length: 24 }, (_, i) => ({
   id: i,
@@ -96,13 +98,13 @@ const About: React.FC = () => {
         </motion.div>
 
         {/* ---------- SECTIONS ---------- */}
-        <div className="space-y-16 xl:space-y-24 2xl:space-y-32">
+        <div className="space-y-16 xl:space-y-24 2xl:space-y-32 text-2xl text">
           <Section
             reverse={false}
             title="Karan Parekh"
             subtitle="Photographer · 3D Artist"
             description="Welcome to Kruenz Studio — where artistry meets precision. I specialize in capturing timeless photographs and creating cutting-edge 3D visuals. Every project is crafted to tell a story, blending creativity with technical expertise."
-            img="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=800"
+            img= {ab1}
             glow="from-[#0a0a0a]/40 to-[#f6e27a]/40"
           />
 
@@ -110,15 +112,15 @@ const About: React.FC = () => {
             reverse={true}
             title="Kruenz Photo Studio"
             description="Our photography studio is dedicated to capturing life's most meaningful moments with elegance and creativity. From portraits to events and commercial shoots, we combine artistic vision with technical expertise to deliver timeless images."
-            img="https://images.pexels.com/photos/2749481/pexels-photo-2749481.jpeg?auto=compress&cs=tinysrgb&w=800"
-            glow="from-[#0a0a0a]/30 to-[#f6e27a]/30"
+            img={ab2}
+            glow="from-[#0a0a0a]/40 to-[#f6e27a]/40"
           />
 
           <Section
             reverse={false}
             title="Kruenz 3D Studio"
             description="Our 3D studio specializes in transforming ideas into stunning visual realities. From product modeling to architectural visualization and animation, we bring precision, creativity, and innovation to every project."
-            img="https://cdn.pixabay.com/photo/2022/01/27/17/35/podium-6972685_1280.jpg"
+            img={ab3}
             glow="from-[#f6e27a]/30 to-[#0a0a0a]/30"
           />
         </div>
@@ -185,7 +187,7 @@ const Section: React.FC<SectionProps> = ({
         custom={1}
         variants={fadeUp}
       >
-        <h2 className="text-2xl sm:text-5xl xl:text-6xl 2xl:text-7xl font-glida bg-gradient-to-r from-[#D4AF37] to-[#f6e27a] bg-clip-text text-transparent leading-tight tracking-tight">
+        <h2 className="text-2xl sm:text-4xl xl:text-4xl 2xl:text-4xl font-glida bg-gradient-to-r from-[#D4AF37] to-[#f6e27a] bg-clip-text text-transparent leading-tight tracking-tight">
           {title}
         </h2>
         {subtitle && (

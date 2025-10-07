@@ -2,19 +2,14 @@ import React from "react";
 import { motion, Variants } from "framer-motion";
 import {
   CreditCard,
+  CalendarX,
+  User,
+  Timer,
+  MapPin,
+  Edit3,
   Copyright,
-  Shield,
-  FileCheck,
-  Layers,
-  FileOutput,
-  Lock,
-  DollarSign,
-  AlertTriangle,
-  Aperture,
-  Box,
-  Sparkles,
-  Calendar,
-  Download,
+  Database,
+  PackageCheck,
 } from "lucide-react";
 import logo from "../assets/logo.png";
 
@@ -34,14 +29,12 @@ const fadeUp: Variants = {
 
 const staggerContainer: Variants = {
   visible: {
-    transition: {
-      staggerChildren: 0.2,
-    },
+    transition: { staggerChildren: 0.2 },
   },
 };
 
 // Floating particles background
-const floatingParticles = Array.from({ length: 25 }, (_, i) => ({
+const floatingParticles = Array.from({ length: 20 }, (_, i) => ({
   id: i,
   left: `${Math.random() * 100}%`,
   delay: Math.random() * 8,
@@ -52,295 +45,191 @@ const floatingParticles = Array.from({ length: 25 }, (_, i) => ({
 // ================== MAIN COMPONENT ==================
 const Terms: React.FC = () => {
   return (
-    <div className="relative min-h-screen bg-gradient-to-br from-black via-[#0a0a0a] to-[#0f0c14] text-gray-300 px-6 md:px-20 lg:px-32 xl:px-48 2xl:px-72 py-20 font-glida overflow-hidden">
+    <div className="relative min-h-screen bg-gradient-to-br from-black via-[#0a0a0a] to-[#0f0c14] text-gray-300 px-4 sm:px-6 md:px-16 lg:px-24 xl:px-40 py-16 font-glida overflow-hidden">
 
-      {/* ================= ENHANCED BACKGROUND ================= */}
+      {/* ================= BACKGROUND ================= */}
       <div className="absolute inset-0 pointer-events-none">
-        
-        {/* Grid pattern */}
         <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:60px_60px]" />
-        
-        {/* Floating particles */}
-        {floatingParticles.map((particle) => (
+        {floatingParticles.map((p) => (
           <motion.div
-            key={particle.id}
+            key={p.id}
             className="absolute bg-[#f6e27a] rounded-full"
             style={{
-              width: particle.size,
-              height: particle.size,
-              left: particle.left,
+              width: p.size,
+              height: p.size,
+              left: p.left,
               top: `${Math.random() * 100}%`,
             }}
             initial={{ y: "100vh", opacity: 0 }}
             animate={{ y: "-100vh", opacity: [0, 0.6, 0] }}
             transition={{
-              duration: particle.duration,
+              duration: p.duration,
               repeat: Infinity,
-              delay: particle.delay,
+              delay: p.delay,
               ease: "linear",
             }}
           />
         ))}
-
-        {/* Dark vignette overlay */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,#000_80%)]" />
       </div>
 
-      <div className="relative z-10 max-w-[1600px] mx-auto">
-        {/* ================= ENHANCED HEADER ================= */}
+      {/* ================= HEADER ================= */}
+      <div className="relative z-10 text-center mb-12">
         <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
           variants={staggerContainer}
-          className="text-center mb-20"
         >
-          <motion.div variants={fadeUp} className="flex flex-col items-center mt-10">
-            <img 
-              src={logo} 
-              alt="Kruenz Studio" 
-              className="h-12 mb-2 drop-shadow-[0_0_25px_rgba(212,175,55,0.4)]" 
+          <motion.div variants={fadeUp} className="flex flex-col items-center">
+            <img
+              src={logo}
+              alt="Kruenz Studio"
+              className="h-10 sm:h-12 mb-3 drop-shadow-[0_0_25px_rgba(212,175,55,0.4)]"
             />
-            <div className="h-px w-64 bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent mb-5" />
+            <div className="h-px w-40 sm:w-64 bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent mb-4 sm:mb-6" />
           </motion.div>
 
           <motion.h1
             variants={fadeUp}
-            className="text-5xl md:text-4xl xl:text-5xl font-glida bg-gradient-to-r from-[#D4AF37] via-[#f6e27a] to-[#D4AF37] bg-clip-text text-transparent mb-2 leading-tight tracking-wide"
+            className="text-3xl sm:text-4xl md:text-5xl font-glida bg-gradient-to-r from-[#D4AF37] via-[#f6e27a] to-[#D4AF37] bg-clip-text text-transparent mb-3 leading-tight tracking-wide"
           >
             Terms & Conditions
           </motion.h1>
-          
+
           <motion.p
             variants={fadeUp}
-            className="text-lg md:text-xl xl:text-2xl text-gray-400 max-w-3xl mx-auto leading-relaxed mb-3"
+            className="text-base sm:text-lg md:text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed px-3"
           >
-            Professional guidelines that ensure exceptional service delivery and protect both our studio and valued clients.
+            Professional guidelines that ensure transparency and a smooth experience for every client.
           </motion.p>
         </motion.div>
-
-        {/* ================= PHOTO STUDIO SECTION ================= */}
-<motion.section
-  initial="hidden"
-  whileInView="visible"
-  viewport={{ once: true, margin: "-50px" }}
-  variants={staggerContainer}
-  className="mb-20"
->
-  <motion.div variants={fadeUp} className="relative group">
-
-    {/* Section Header */}
-    <div className="text-center mb-10">
-      <div className="inline-flex items-center gap-4 px-6 py-3 bg-gradient-to-r from-[#D4AF37]/10 to-[#f6e27a]/5 rounded-full border border-[#D4AF37]/30">
-        <Aperture className="w-6 h-6 text-[#f6e27a]" />
-        <span className="text-3xl font-glida text-[#f6e27a]">
-          Photo Studio
-        </span>
-        <Sparkles className="w-6 h-6 text-[#f6e27a]" />
       </div>
-    </div>
 
-    {/* Content Card (No Glow) */}
-    <div
-      className="relative -mx-20 xl:-mx-32 2xl:-mx-40 
-      backdrop-blur-2xl bg-gradient-to-br from-white/5 to-white/10 
-      border border-white/10 rounded-3xl p-20 shadow-md transition-all duration-500"
-    >
-      {/* Light gradient accent (no glow animation) */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#f6e27a]/5 via-transparent to-transparent rounded-3xl opacity-60" />
-
-      {/* Card Content */}
-      <div className="relative z-10 grid md:grid-cols-2 gap-14 mb-10">
-        <div className="space-y-10">
-          <Clause
-            icon={<CreditCard className="w-7 h-7" />}
-            title="Booking & Payments"
-            text="A non-refundable booking fee secures your shoot date. Balance due on shoot day. Confirmation upon fee receipt."
-            features={[
-              "50% booking fee required",
-              "Balance due on shoot day",
-              "Instant confirmation",
-            ]}
-          />
-          <Clause
-            icon={<Calendar className="w-7 h-7" />}
-            title="Cancellations & Rescheduling"
-            text="7-day notice for rescheduling. Emergencies handled case-by-case. We prioritize client convenience."
-            features={[
-              "7-day reschedule policy",
-              "Emergency considerations",
-              "Flexible arrangements",
-            ]}
-          />
-          <Clause
-            icon={<Download className="w-7 h-7" />}
-            title="Deliverables & Turnaround"
-            text="Digital delivery within agreed timeline. Professional editing included. RAW files available on request."
-            features={[
-              "Digital delivery",
-              "2-3 week turnaround",
-              "Professional editing",
-            ]}
-          />
+      {/* ================= SINGLE CARD ================= */}
+      <motion.div
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        variants={fadeUp}
+        className="relative z-10 max-w-5xl mx-auto backdrop-blur-2xl bg-gradient-to-br from-white/5 to-white/10 border border-white/10 rounded-3xl p-6 sm:p-10 md:p-14 shadow-lg"
+      >
+        <div className="absolute inset-0 bg-gradient-to-t from-[#f6e27a]/5 via-transparent to-transparent rounded-3xl opacity-60" />
+        <div className="relative z-10 space-y-10 text-sm sm:text-base md:text-lg leading-relaxed">
+          {termsData.map((section, index) => (
+            <Section key={index} title={section.title} icon={section.icon}>
+              <ul className="list-disc pl-5 space-y-2">
+                {section.points.map((p, i) => (
+                  <li key={i}>{p}</li>
+                ))}
+              </ul>
+            </Section>
+          ))}
         </div>
-
-        <div className="space-y-10">
-          <Clause
-            icon={<Copyright className="w-7 h-7" />}
-            title="Copyright & Usage Rights"
-            text="We retain intellectual property. Clients receive personal usage rights. Portfolio usage unless specified."
-            features={[
-              "We retain copyright",
-              "Personal usage rights",
-              "Portfolio inclusion",
-            ]}
-          />
-          <Clause
-            icon={<Shield className="w-7 h-7" />}
-            title="Liability & Assurance"
-            text="Covered for unforeseen circumstances. Professional equipment backup. Client satisfaction guaranteed."
-            features={[
-              "Weather contingencies",
-              "Equipment backup",
-              "Satisfaction guarantee",
-            ]}
-          />
-          <Clause
-            icon={<FileCheck className="w-7 h-7" />}
-            title="Agreement Acceptance"
-            text="Booking confirms acceptance of all terms. Transparent communication. Professional service guaranteed."
-            features={[
-              "Automatic acceptance",
-              "Transparent terms",
-              "Professional service",
-            ]}
-          />
-        </div>
-      </div>
-    </div>
-  </motion.div>
-</motion.section>
-
-        {/* ================= 3D STUDIO SECTION ================= */}
-        <motion.section
-  initial="hidden"
-  whileInView="visible"
-  viewport={{ once: true, margin: "-50px" }}
-  variants={staggerContainer}
-  className="mb-20"
->
-  <motion.div variants={fadeUp} className="relative group">
-            {/* Section Header */}
-            <div className="text-center mb-10">
-              <div className="inline-flex items-center gap-4 px-6 py-3 bg-gradient-to-r from-[#f6e27a]/10 to-[#D4AF37]/5 rounded-full border border-[#f6e27a]/30 mb-6">
-                <Box className="w-6 h-6 text-[#f6e27a]" />
-                <span className="text-3xl font-glida text-[#e8db99]">3D Studio</span>
-                <Sparkles className="w-6 h-6 text-[#f6e27a]" />
-              </div>
-            </div>
-
-            <div
-      className="relative -mx-20 xl:-mx-32 2xl:-mx-40 
-      backdrop-blur-2xl bg-gradient-to-br from-white/5 to-white/10 
-      border border-white/10 rounded-3xl p-20 shadow-md transition-all duration-500"
-    >
-      {/* Light gradient accent (no glow animation) */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#f6e27a]/5 via-transparent to-transparent rounded-3xl opacity-60" />
-
-      {/* Card Content */}
-      <div className="relative z-10 grid md:grid-cols-2 gap-14 mb-10">
-        <div className="space-y-10">
-                  <Clause
-                    icon={<Layers className="w-7 h-7" />}
-                    title="Project Scope & Revisions"
-                    text="Clear project scope agreement. Limited revisions included. Major changes may incur additional charges."
-                    features={["Scope agreement", "Limited revisions", "Change management"]}
-                  />
-                  <Clause
-                    icon={<FileOutput className="w-7 h-7" />}
-                    title="File Formats & Delivery"
-                    text="Industry-standard formats. Source files available separately. Professional quality assurance."
-                    features={["Standard formats", "Source files option", "Quality checked"]}
-                  />
-                  <Clause
-                    icon={<Lock className="w-7 h-7" />}
-                    title="Intellectual Property"
-                    text="We retain 3D asset rights. Client usage rights granted. Portfolio display unless specified."
-                    features={["We retain IP", "Client usage rights", "Portfolio display"]}
-                  />
-                </div>
-                <div className="space-y-8">
-                  <Clause
-                    icon={<DollarSign className="w-7 h-7" />}
-                    title="Payments & Refunds"
-                    text="50% advance to start work. Balance on delivery. Refunds for unstarted work only."
-                    features={["50% advance", "Balance on delivery", "Refund policy"]}
-                  />
-                  <Clause
-                    icon={<AlertTriangle className="w-7 h-7" />}
-                    title="Liability & Support"
-                    text="Technical issue support. Client feedback management. Professional project delivery."
-                    features={["Technical support", "Feedback management", "Professional delivery"]}
-                  />
-                  <Clause
-                    icon={<FileCheck className="w-7 h-7" />}
-                    title="Agreement Acceptance"
-                    text="Project commencement confirms terms. Clear communication. Quality results guaranteed."
-                    features={["Project confirmation", "Clear communication", "Quality guarantee"]}
-                  />
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        </motion.section>
-      </div>
+      </motion.div>
     </div>
   );
 };
 
-// ================== ENHANCED CLAUSE COMPONENT ==================
-const Clause = ({
-  icon,
+// ================== SECTION COMPONENT ==================
+const Section = ({
   title,
-  text,
-  features = [],
+  icon,
+  children,
 }: {
-  icon: React.ReactNode;
   title: string;
-  text: string;
-  features?: string[];
+  icon: React.ReactNode;
+  children: React.ReactNode;
 }) => (
-  <motion.div 
-    className="group cursor-pointer"
-    whileHover={{ y: -2 }}
-    transition={{ type: "spring", stiffness: 300 }}
-  >
-    <div className="flex gap-4 items-start p-4 rounded-2xl hover:bg-white/5 transition-all duration-300">
-      <div className="flex-shrink-0 p-2 bg-gradient-to-br from-[#D4AF37]/20 to-[#f6e27a]/10 rounded-lg group-hover:scale-110 transition-transform duration-300">
-        <div className="text-[#f6e27a]">
-          {icon}
-        </div>
-      </div>
-      <div className="flex-1">
-        <h3 className="text-xl xl:text-2xl font-glida text-[#f6e27a] mb-2 group-hover:text-[#D4AF37] transition-colors">
-          {title}
-        </h3>
-        <p className="text-gray-300 leading-relaxed mb-3 text-base xl:text-lg">{text}</p>
-        {features.length > 0 && (
-          <div className="flex flex-wrap gap-2">
-            {features.map((feature, index) => (
-              <span 
-                key={index}
-                className="px-3 py-1 bg-[#D4AF37]/10 text-[#f6e27a] text-xs xl:text-sm rounded-full border border-[#D4AF37]/20"
-              >
-                {feature}
-              </span>
-            ))}
-          </div>
-        )}
-      </div>
-    </div>
-  </motion.div>
+  <div>
+    <h3 className="text-xl sm:text-2xl font-glida text-[#f6e27a] mb-3 flex items-center gap-2">
+      <span className="text-[#f6e27a]">{icon}</span>
+      {title}
+    </h3>
+    <div className="text-gray-300">{children}</div>
+  </div>
 );
+
+// ================== TERMS DATA ==================
+const termsData = [
+  {
+    title: "Booking and Payment",
+    icon: <CreditCard className="w-5 h-5" />,
+    points: [
+      "When you confirm, you accept our terms and conditions, which helps everything run smoothly.",
+      "We require a 10–20% booking fee to confirm your photoshoot.",
+      "Upon approval of the final image or reel, you will make the full payment to receive your delivery.",
+    ],
+  },
+  {
+    title: "Cancellation Policy",
+    icon: <CalendarX className="w-5 h-5" />,
+    points: [
+      "Booking fees will not be refunded if the photoshoot is canceled.",
+      "If a photographer cancels an event due to an emergency or equipment failure, they must provide a full refund.",
+    ],
+  },
+  {
+    title: "Client’s Responsibility",
+    icon: <User className="w-5 h-5" />,
+    points: [
+      "If a client wants a reference-style shoot, they need to prepare accordingly.",
+      "To ensure the best results, the client must arrive on time and cooperate during the shoot.",
+      "The photographer is not responsible for reduced coverage due to client delays, uncooperative behavior, or restrictions at locations.",
+    ],
+  },
+  {
+    title: "Overtime & Extra Service Charge",
+    icon: <Timer className="w-5 h-5" />,
+    points: [
+      "If the time given is exceeded, there will be an extra fee.",
+      "Extra images and reels will be charged at an additional cost.",
+    ],
+  },
+  {
+    title: "Travel and Expenses",
+    icon: <MapPin className="w-5 h-5" />,
+    points: [
+      "The client is responsible for extra costs like travel, lodging, or permits.",
+    ],
+  },
+  {
+    title: "Editing Photos and Reels",
+    icon: <Edit3 className="w-5 h-5" />,
+    points: [
+      "Please specify any particular editing requests during the shoot.",
+      "It’s a good idea to let the client choose the song for their reels.",
+      "A re-edit fee will apply if you change your song after editing has started.",
+    ],
+  },
+  {
+    title: "Copyright and Usage Rights",
+    icon: <Copyright className="w-5 h-5" />,
+    points: [
+      "A non-commercial license for the images is granted to the client.",
+      "A photographer can use photos and reels for their portfolio, depending on the agreement made with the client.",
+      "We respect your privacy; personal photos will not be shared if you request it.",
+    ],
+  },
+  {
+    title: "Image Storage and Backup",
+    icon: <Database className="w-5 h-5" />,
+    points: [
+      "Final images will be securely stored for 3 months after delivery.",
+      "After this period, the responsibility for backup passes to the client.",
+    ],
+  },
+  {
+    title: "Final Delivery",
+    icon: <PackageCheck className="w-5 h-5" />,
+    points: [
+      "After the shoot, you will receive the delivery within the discussed time.",
+      "Additional changes could delay the delivery.",
+      "Raw files are incomplete and not provided by default, but can be provided upon client request.",
+      "Your final delivery will be available on Google Drive if your order is less than ₹6000.",
+      "Clients with orders over ₹6000 may request a pen drive or hard disk depending on data size.",
+    ],
+  },
+];
 
 export default Terms;

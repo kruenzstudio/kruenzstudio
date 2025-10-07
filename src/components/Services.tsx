@@ -71,10 +71,14 @@ const Services: React.FC<ServicesProps> = ({
           <h2 className="text-4xl md:text-5xl mb-6 text-[clamp(2rem,4vw,3.5rem)] tracking-tight bg-gradient-to-r from-white via-white to-white bg-clip-text font-glida">
             Our Portfolio
           </h2>
-          <p className="text-lg text-gray-200 max-w-4xl 2xl:max-w-6xl mx-auto leading-relaxed font-glida text-center px-6">
-            A curated collection of my photography and 3D work, illustrating my
-            ability to combine creativity with technical expertise.
-          </p>
+          <p
+          className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-200 
+             max-w-md sm:max-w-2xl md:max-w-4xl lg:max-w-5xl 3xl:max-w-6xl 
+             mx-auto leading-relaxed font-glida text-center px-4 sm:px-6"
+          >
+          A curated collection of my photography and 3D work, illustrating my
+          ability to combine creativity with technical expertise.
+        </p>
         </motion.div>
 
         {/* Category Switch */}

@@ -363,6 +363,8 @@ import o19 from "../Outdoor/o19.jpg";
 import o20 from "../Outdoor/o20.jpg";
 
 // BTS & Breakdown imports
+import b1 from "../BTS/b1.jpg";
+import a1 from "../BTS/a1.jpg";
 import bb1 from "../BTS/bb1.jpg";
 import aa1 from "../BTS/aa1.jpg";
 import bb2 from "../BTS/bb2.jpg";
@@ -379,8 +381,6 @@ import bb7 from "../BTS/bb7.jpg";
 import aa7 from "../BTS/aa7.jpg";
 import bb8 from "../BTS/bb8.jpg";
 import aa8 from "../BTS/aa8.jpg";
-import bb9 from "../BTS/bb9.jpg";
-import aa9 from "../BTS/aa9.jpg";
 import bb10 from "../BTS/bb10.jpg";
 import aa10 from "../BTS/aa10.jpg";
 import bb11 from "../BTS/bb11.jpg";
@@ -407,6 +407,128 @@ import pt14 from "../Pets/pt14.jpg";
 import pt15 from "../Pets/pt15.jpg";
 
 
+// 3D Studio imports
+
+// 3d Design for Animation imports
+import A_01 from '../3DDesignforAnimation/A_01.jpg';
+import A_02 from '../3DDesignforAnimation/A_02.jpg';
+import A_03 from '../3DDesignforAnimation/A_03.jpg';
+import A_04 from '../3DDesignforAnimation/A_04.jpg';
+import A_05 from '../3DDesignforAnimation/A_05.jpg';
+import A_06 from '../3DDesignforAnimation/A_06.jpg';
+import A_07 from '../3DDesignforAnimation/A_07.jpg';
+import A_08 from '../3DDesignforAnimation/A_08.jpg';
+import A_09 from '../3DDesignforAnimation/A_09.jpg';
+import A_10 from '../3DDesignforAnimation/A_10.jpg';
+import A_11 from '../3DDesignforAnimation/A_11.jpg';
+import A_12 from '../3DDesignforAnimation/A_12.jpg';
+import A_13 from '../3DDesignforAnimation/A_13.jpg';
+import A_14 from '../3DDesignforAnimation/A_14.jpg';
+import A_15 from '../3DDesignforAnimation/A_15.jpg';
+import A_16 from '../3DDesignforAnimation/A_16.jpg';
+import A_17 from '../3DDesignforAnimation/A_17.jpg';
+import A_18 from '../3DDesignforAnimation/A_18.jpg';
+import A_19 from '../3DDesignforAnimation/A_19.jpg';
+import A_20 from '../3DDesignforAnimation/A_20.jpg';
+import A_21 from '../3DDesignforAnimation/A_21.jpg';
+import A_22 from '../3DDesignforAnimation/A_22.jpg';  
+import A_23 from '../3DDesignforAnimation/A_23.jpg';
+import A_24 from '../3DDesignforAnimation/A_24.jpg';
+import A_25 from '../3DDesignforAnimation/A_25.jpg';
+import A_26 from '../3DDesignforAnimation/A_26.jpg';
+import A_27 from '../3DDesignforAnimation/A_27.jpg';
+import A_28 from '../3DDesignforAnimation/A_28.jpg';
+import A_29 from '../3DDesignforAnimation/A_29.jpg';
+import A_30 from '../3DDesignforAnimation/A_30.jpg';
+import A_31 from '../3DDesignforAnimation/A_31.jpg';
+import A_32 from '../3DDesignforAnimation/A_32.jpg';
+import A_33 from '../3DDesignforAnimation/A_33.jpg';
+import A_34 from '../3DDesignforAnimation/A_34.jpg';
+import A_35 from '../3DDesignforAnimation/A_35.jpg';
+import A_36 from '../3DDesignforAnimation/A_36.jpg';
+import A_37 from '../3DDesignforAnimation/A_37.jpg';
+import A_38 from '../3DDesignforAnimation/A_38.jpg';
+import A_39 from '../3DDesignforAnimation/A_39.jpg';
+import A_40 from '../3DDesignforAnimation/A_40.jpg';
+import A_41 from '../3DDesignforAnimation/A_41.jpg';
+import A_42 from '../3DDesignforAnimation/A_42.jpg';
+import A_43 from '../3DDesignforAnimation/A_43.jpg';
+import A_44 from '../3DDesignforAnimation/A_44.jpg';
+import A_45 from '../3DDesignforAnimation/A_45.jpg';
+import A_46 from '../3DDesignforAnimation/A_46.jpg';
+import A_47 from '../3DDesignforAnimation/A_47.jpg';
+import A_48 from '../3DDesignforAnimation/A_48.jpg';
+import A_49 from '../3DDesignforAnimation/A_49.jpg';
+import A_50 from '../3DDesignforAnimation/A_50.jpg';
+import A_51 from '../3DDesignforAnimation/A_51.jpg';
+import A_52 from '../3DDesignforAnimation/A_52.jpg';
+import A_53 from '../3DDesignforAnimation/A_53.jpg';
+import A_54 from '../3DDesignforAnimation/A_54.jpg';
+import A_55 from '../3DDesignforAnimation/A_55.jpg';
+import A_56 from '../3DDesignforAnimation/A_56.jpg';
+import A_57 from '../3DDesignforAnimation/A_57.jpg';
+import A_58 from '../3DDesignforAnimation/A_58.jpg';
+import A_59 from '../3DDesignforAnimation/A_59.jpg';
+import A_60 from '../3DDesignforAnimation/A_60.jpg';
+import A_61 from '../3DDesignforAnimation/A_61.jpg';
+
+// Character Modeling imports
+import CH_01 from '../CharacterModeling/CH_01.jpg';
+import CH_02 from '../CharacterModeling/CH_02.jpg';
+import CH_03 from '../CharacterModeling/CH_03.jpg';
+import CH_04 from '../CharacterModeling/CH_04.jpg';
+import CH_05 from '../CharacterModeling/CH_05.jpg';
+import CH_06 from '../CharacterModeling/CH_06.jpg';
+import CH_07 from '../CharacterModeling/CH_07.jpg';
+import CH_08 from '../CharacterModeling/CH_08.jpg';
+import CH_09 from '../CharacterModeling/CH_09.jpg';
+import CH_10 from '../CharacterModeling/CH_10.jpg';
+import CH_11 from '../CharacterModeling/CH_11.jpg';
+import CH_12 from '../CharacterModeling/CH_12.jpg';
+import CH_13 from '../CharacterModeling/CH_13.jpg';
+import CH_14 from '../CharacterModeling/CH_14.jpg';
+import CH_15 from '../CharacterModeling/CH_15.jpg';
+import CH_16 from '../CharacterModeling/CH_16.jpg';
+
+// Product Design & Animation imports
+import P_01 from '../ProductDesignAnimation/P_01.jpg';
+import P_02 from '../ProductDesignAnimation/P_02.jpg';
+import P_03 from '../ProductDesignAnimation/P_03.jpg';
+import P_04 from '../ProductDesignAnimation/P_04.jpg';
+import P_05 from '../ProductDesignAnimation/P_05.jpg';
+import P_06 from '../ProductDesignAnimation/P_06.jpg';
+import P_07 from '../ProductDesignAnimation/P_07.jpg';
+import P_08 from '../ProductDesignAnimation/P_08.jpg';
+import P_09 from '../ProductDesignAnimation/P_09.jpg';
+import P_10 from '../ProductDesignAnimation/P_10.jpg';
+import P_11 from '../ProductDesignAnimation/P_11.jpg';
+import P_12 from '../ProductDesignAnimation/P_12.jpg';
+import P_13 from '../ProductDesignAnimation/P_13.jpg';
+import P_14 from '../ProductDesignAnimation/P_14.jpg';
+import P_15 from '../ProductDesignAnimation/P_15.jpg';
+import P_16 from '../ProductDesignAnimation/P_16.jpg';
+import P_17 from '../ProductDesignAnimation/P_17.jpg';
+import P_18 from '../ProductDesignAnimation/P_18.jpg';
+import P_19 from '../ProductDesignAnimation/P_19.jpg';
+import P_20 from '../ProductDesignAnimation/P_20.jpg';
+import P_21 from '../ProductDesignAnimation/P_21.jpg';
+import P_22 from '../ProductDesignAnimation/P_22.jpg';
+import P_23 from '../ProductDesignAnimation/P_23.jpg';
+
+// Game Art imports
+import GM_01 from '../GameArt/GM_01.jpg';
+import GM_02 from '../GameArt/GM_02.jpg';
+import GM_03 from '../GameArt/GM_03.jpg';
+import GM_04 from '../GameArt/GM_04.jpg';
+import GM_05 from '../GameArt/GM_05.jpg';
+import GM_06 from '../GameArt/GM_06.jpg';
+import GM_07 from '../GameArt/GM_07.jpg';
+import GM_08 from '../GameArt/GM_08.jpg';
+import GM_09 from '../GameArt/GM_09.jpg';
+import GM_10 from '../GameArt/GM_10.jpg';
+import GM_11 from '../GameArt/GM_11.jpg';
+import GM_12 from '../GameArt/GM_12.jpg';
+
 // =========================
 // 🎯 Types
 // =========================
@@ -418,24 +540,20 @@ export type PhotoStudioAlbums =
   | "Festival shoot"
   | "Kids photography"
   | "Creative & Fantasy Photography"
-  | "Prewedding & maternity Shoot"
+  | "Prewedding Shoot"
   | "Product & Advertising Shoot"
   | "Outdoor shoot"
   | "Pets photography"
   | "Reel Shoot"
-  | "BTS & Breakdown";
+  | "Editing Breakdown";
 
 export type ThreeDStudioAlbums =
   | "3D Design for Animation"
-  | "Hard surface modeling"
-  | "Character modeling"
-  | "Non organic modeling"
-  | "3D product design"
-  | "vehicles modeling"
-  | "Environment modeling"
-  | "Animation Video"
-  | "Game art"
-  | "Architectural Renders";
+  | "Character Modeling"
+  | "Product Design & Animation"
+  | "Game Art"
+  | "3D Render"
+ 
 
 // Album item can be a string (image/video) OR a before/after object
 export type AlbumItem = string | { before: string; after: string };
@@ -714,7 +832,7 @@ export const albumData: AlbumData = {
       cf36,
       cf37,
     ],
-    "Prewedding & maternity Shoot": [
+    "Prewedding Shoot": [
       pm,
       pm4,
       pm6,
@@ -791,8 +909,11 @@ export const albumData: AlbumData = {
       "https://youtu.be/Kgtfr_FIjOk",
       "https://youtu.be/WHFXuWjthPs",
       "https://youtu.be/uLlSj0V8b1Q",
+      "https://youtu.be/nsRr2bqQmlI?si=5zjHitG1qfLzZH77",
+      "https://youtube.com/shorts/a46_YnFhIuI?si=x38F_QQQxLWH8Zex",
     ],
-    "BTS & Breakdown": [
+    "Editing Breakdown": [
+      { before: b1, after: a1 },
       { before: bb1, after: aa1 },
       { before: bb2, after: aa2 },
       { before: bb3, after: aa3 },
@@ -801,7 +922,6 @@ export const albumData: AlbumData = {
       { before: bb6, after: aa6 },
       { before: bb7, after: aa7 },
       { before: bb8, after: aa8 },
-      { before: bb9, after: aa9 },
       { before: bb10, after: aa10 },
       { before: bb11, after: aa11 },
       { before: bb12, after: aa12 },
@@ -810,16 +930,149 @@ export const albumData: AlbumData = {
     ],
   },
   "3D Studio": {
-    "3D Design for Animation": [],
-    "Hard surface modeling": [],
-    "Character modeling": [],
-    "3D product design": [],
-    "vehicles modeling": [],
-    "Environment modeling": [],
-    "Animation Video": [],
-    "Non organic modeling": [],
-    "Game art": [],
-    "Architectural Renders": [],
+    "3D Design for Animation": [
+      A_01,
+      A_02,
+      A_03,
+      A_04,
+      A_05,
+      A_06,
+      A_07,
+      A_08,
+      A_09,
+      A_10,
+      A_11,
+      A_12,
+      A_13,
+      A_14,
+      A_15,
+      A_16,
+      A_17,
+      A_18,
+      A_19,
+      A_20,
+      A_21,
+      A_22,
+      A_23,
+      A_24,
+      A_25,
+      A_26,
+      A_27,
+      A_28,
+      A_29,
+      A_30,
+      A_31,
+      A_32,
+      A_33,
+      A_34,
+      A_35,
+      A_36,
+      A_37,
+      A_38,
+      A_39,
+      A_40,
+      A_41,
+      A_42,
+      A_43,
+      A_44,
+      A_45,
+      A_46,
+      A_47,
+      A_48,
+      A_49,
+      A_50,
+      A_51,
+      A_52,
+      A_53,
+      A_54,
+      A_55,
+      A_56,
+      A_57,
+      A_58,
+      A_59,
+      A_60,
+      A_61,
+    ],
+    "Character Modeling": [
+      CH_01,
+      CH_02,
+      CH_03,
+      CH_04,
+      CH_05,
+      CH_06,
+      CH_07,
+      CH_08,
+      CH_09,
+      CH_10,
+      CH_11,
+      CH_12,
+      CH_13,
+      CH_14,
+      CH_15,
+      CH_16,
+    ],
+    "Product Design & Animation": [
+      P_01,
+      P_02,
+      P_03,
+      P_04,
+      P_05,
+      P_06,
+      P_07,
+      P_08,
+      P_09,
+      P_10,
+      P_11,     
+      P_12,
+      P_13,
+      P_14,
+      P_15,
+      P_16,
+      P_17,
+      P_18,
+      P_19,
+      P_20,
+      P_21,
+      P_22,
+      P_23,
+    ],
+    "Game Art": [
+      GM_01,
+      GM_02,
+      GM_03,
+      GM_04,
+      GM_05,
+      GM_06,
+      GM_07,
+      GM_08,
+      GM_09,
+      GM_10,
+      GM_11,
+      GM_12,
+    ],
+    "3D Render": [
+      "https://youtube.com/shorts/QOuBKqSK-Bk?si=1KKcw9nc75OzHsM0",
+      "https://youtube.com/shorts/_gzcHxCjVKg?si=hcE7ij3yF5CPVK5w",
+      "https://youtube.com/shorts/UM3t3aHYbvM?si=JyCJE0yIiAoedXdV",
+      "https://youtube.com/shorts/llh-D1lFXhA?si=i38fJ6l6ReE6Jv3s",
+      "https://youtube.com/shorts/6D9YMuIcJzg?si=SD957zrToQ6G9d0o",
+      "https://youtube.com/shorts/Qqa0482izXQ?si=qrHLukv9Zqlsj2u3",
+      "https://youtube.com/shorts/73fzvwDaMIw?si=MIcddq0GIqtZHqCa",
+      "https://youtube.com/shorts/hMMx-fOi6-U?si=znTvLKKXVbPs5fdf",
+      "https://youtube.com/shorts/_R5EuRoqhFo?si=PO1s7Zi45smLccvi",
+      "https://youtube.com/shorts/FkUFk9DpRkc?si=DGlRAoG6hX6aXt9K",
+      "https://youtube.com/shorts/Dv7rrT4gtJY?si=i47A9JlpdX2Lcjvg",
+      "https://youtube.com/shorts/CgLIGgJKOLo?si=2wRZTIA_E8qJFeOE",
+      "https://youtube.com/shorts/BEysMJIty_A?si=cAs2jo-Vc8QiKY4C",
+      "https://youtube.com/shorts/6RGMoRIsjOI?si=wvQN-K-x58yVyyHI",
+      "https://youtube.com/shorts/ZIJJ4xz3wSg?si=jM1Jv0vsPaDrdx6P",
+      "https://youtube.com/shorts/bNtF8mUchmA?si=kA2GaRScR1pagL0u",
+      "https://youtube.com/shorts/0l9pMf4wO1Q?si=Sf9Z8HMquKejNNjV",
+      "https://youtube.com/shorts/AU1f4Lp6JgQ?si=OeZ7_SkB5DD0h29C",
+      "https://youtube.com/shorts/i9vo3nhdyHM?si=I3Oet_1_VK4G-qtZ",
+      
+    ]
+    
   },
 };
 

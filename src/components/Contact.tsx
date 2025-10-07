@@ -40,11 +40,14 @@ const Contact: React.FC = () => {
           <h2 className="text-4xl md:text-4xl mb-6 text-[clamp(2rem,4vw,3rem)] tracking-tight font-glida bg-clip-text">
             Let&apos;s Connect
           </h2>
-          <p className="text-lg text-gray-200 max-w-2xl mx-auto leading-relaxed font-glida">
-            I would be delighted to connect with you. Whether you&apos;re
-            looking for services from our photo studio or 3D studio, feel free
-            to reach out.
-          </p>
+          <p
+  className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-200 
+             max-w-sm sm:max-w-md md:max-w-2xl mx-auto 
+             leading-relaxed font-glida text-center px-4 sm:px-6"
+>
+  I would be delighted to connect with you. Whether you&apos;re looking for
+  services from our photo studio or 3D studio, feel free to reach out.
+</p>
         </motion.div>
 
         {/* Contact Cards */}

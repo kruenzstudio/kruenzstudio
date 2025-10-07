@@ -34,30 +34,58 @@ const getSrc = (item: Media | AlbumItem): string => {
   return "";
 };
 
-// 🔽 Add this here
+// 🔽 Updated getThumbnail function
 const getThumbnail = (item: Media | AlbumItem): string => {
   const src = getSrc(item);
 
-  // Handle YouTube video links
+  // ================================
+  // 🎥 Handle YouTube videos & Shorts
+  // ================================
   if (src.includes("youtube.com") || src.includes("youtu.be")) {
-    const getVideoId = (url: string) => {
+    const getYouTubeId = (url: string) => {
       try {
+        // Handle normal YouTube links (e.g., ?v=xxxx)
         if (url.includes("youtube.com")) {
-          return new URL(url).searchParams.get("v");
+          const id = new URL(url).searchParams.get("v");
+          if (id) return id;
         }
+        // Handle Shorts or youtu.be links
+        const match = url.match(/(youtu\.be\/|shorts\/)([A-Za-z0-9_-]+)/);
+        if (match) return match[2];
         return url.split("/").pop()?.split("?")[0] || null;
       } catch {
         return null;
       }
     };
 
-    const id = getVideoId(src);
+    const id = getYouTubeId(src);
     if (id) {
+      // Return YouTube thumbnail image
       return `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
     }
   }
 
-  return src; // fallback for normal images/videos
+  // ================================
+  // 📱 Handle Instagram Reels or Posts
+  // ================================
+  if (src.includes("instagram.com/reel") || src.includes("instagram.com/p")) {
+    try {
+      const parts = src.split("/");
+      const shortcode =
+        parts[parts.indexOf("reel") + 1] || parts[parts.indexOf("p") + 1];
+      if (shortcode) {
+        // ✅ Instagram blocks hotlinking; return embed URL instead for playing support
+        return `https://www.instagram.com/reel/${shortcode}/embed`;
+      }
+    } catch {
+      return src;
+    }
+  }
+
+  // ================================
+  // 🖼️ Default fallback (images/videos)
+  // ================================
+  return src;
 };
 // ---------- Props ----------
 export interface AlbumModalProps {
@@ -441,161 +469,188 @@ const AlbumModal: React.FC<AlbumModalProps> = ({
     </div>
   );
 };
-  // render media (image/video/youtube/before-after)
-  const renderMedia = useCallback(
-    (item: AlbumItem | Media, idx: number, fullscreen = false) => {
-      // before/after
-      if (isBeforeAfter(item)) {
-        return (
-          <BeforeAfterSlider
-            key={`ba-${idx}`}
-            before={item.before}
-            after={item.after}
-            fullscreen={fullscreen}
-            alt={`${albumTitle} - ${idx + 1}`}
-          />
-        );
-      }
-
-      const src = getSrc(item as any);
-      if (!src) return null;
-
-      // Check if src is a string
-      if (typeof src === "string") {
-        // ---- YOUTUBE ----
-        const isYouTube =
-          src.includes("youtube.com") || src.includes("youtu.be");
-        if (isYouTube) {
-          const getVideoId = (url: string) => {
-            try {
-              if (url.includes("youtube.com")) {
-                return new URL(url).searchParams.get("v");
-              }
-              // Handle youtu.be short links
-              return url.split("/").pop()?.split("?")[0] || null;
-            } catch {
-              return null;
-            }
-          };
-
-          const id = getVideoId(src);
-          if (!id) return null;
-
-          return (
-            <div
-              key={`yt-${idx}`}
-              className={`${
-                fullscreen ? "w-[90vw] h-[80vh]" : "w-full h-full aspect-[4/5]"
-              } rounded-2xl overflow-hidden shadow-lg bg-black`}
-            >
-              <iframe
-                src={`https://www.youtube.com/embed/${id}`}
-                title={`YouTube video ${idx + 1}`}
-                frameBorder={0}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-                className="w-full h-full"
-              />
-            </div>
-          );
-        }
-
-        // ---- VIDEO FILES (.mp4, .webm, .mov) ----
-        const lower = src.toLowerCase();
-        if (
-          lower.endsWith(".mp4") ||
-          lower.endsWith(".webm") ||
-          lower.endsWith(".mov")
-        ) {
-          return (
-            <div
-              key={`vid-${idx}`}
-              className={`${
-                fullscreen
-                  ? "max-h-[90vh] max-w-[95vw] flex items-center justify-center"
-                  : "w-full h-full aspect-[4/5]"
-              } rounded-2xl overflow-hidden shadow-lg bg-black`}
-            >
-              <video
-                controls
-                autoPlay={fullscreen}
-                loop
-                muted
-                playsInline
-                className={`${
-                  fullscreen
-                    ? "max-h-[90vh] max-w-[95vw] object-contain"
-                    : "w-full h-full object-cover"
-                }`}
-              >
-                <source src={src} />
-                Your browser does not support the video tag.
-              </video>
-            </div>
-          );
-        }
-      }
-
-      // image
-      // compute className and inline style for transform when zoomed
-      const transformStyle: React.CSSProperties | undefined =
-        fullscreen && isZoomed
-          ? {
-              transform: `scale(2) translate(${dragPos.x}px, ${dragPos.y}px)`,
-              transformOrigin: `${zoomOrigin.x}% ${zoomOrigin.y}%`,
-              transition: isDragging ? "none" : "transform 0.2s ease-out",
-            }
-          : { transform: "scale(1)", transition: "transform 0.3s ease" };
-
-      const cursorClass = fullscreen
-        ? isZoomed
-          ? isDragging
-            ? "cursor-grabbing"
-            : "cursor-grab"
-          : "cursor-zoom-in"
-        : "cursor-pointer";
-
+  // ---------- Render Media (image/video/youtube/reel/before-after) ----------
+const renderMedia = useCallback(
+  (item: AlbumItem | Media, idx: number, fullscreen = false) => {
+    // --- Before/After Slider ---
+    if (isBeforeAfter(item)) {
       return (
-        <motion.img
-          key={`img-${idx}`}
-          ref={fullscreen ? (imgRef as any) : null}
-          src={src}
+        <BeforeAfterSlider
+          key={`ba-${idx}`}
+          before={item.before}
+          after={item.after}
+          fullscreen={fullscreen}
           alt={`${albumTitle} - ${idx + 1}`}
-          loading="lazy"
-          decoding="async"
-          className={`rounded-2xl select-none ${
-            fullscreen
-              ? "max-h-[90vh] max-w-[95vw] object-contain"
-              : "w-full h-full object-cover aspect-[4/5]"
-          } ${cursorClass}`}
-          style={transformStyle}
-          onClick={fullscreen ? onToggleZoom : undefined}
-          onMouseDown={fullscreen ? onMouseDown : undefined}
-          onMouseMove={fullscreen ? onMouseMove : undefined}
-          onMouseUp={fullscreen ? onMouseUp : undefined}
-          onMouseLeave={fullscreen ? onMouseUp : undefined}
-          onTouchStart={fullscreen ? onTouchStart : undefined}
-          onTouchMove={fullscreen ? onTouchMove : undefined}
-          onTouchEnd={fullscreen ? onTouchEnd : undefined}
         />
       );
-    },
-    [
-      albumTitle,
-      isZoomed,
-      isDragging,
-      dragPos,
-      zoomOrigin,
-      onToggleZoom,
-      onMouseDown,
-      onMouseMove,
-      onMouseUp,
-      onTouchStart,
-      onTouchMove,
-      onTouchEnd,
-    ]
-  );
+    }
 
+    const src = getSrc(item as any);
+    if (!src) return null;
+
+    // -------------------------
+    // 🎥 YouTube / Shorts
+    // -------------------------
+    if (typeof src === "string" && (src.includes("youtube.com") || src.includes("youtu.be"))) {
+      const getYouTubeId = (url: string) => {
+        try {
+          // Normal watch link
+          if (url.includes("youtube.com/watch")) {
+            return new URL(url).searchParams.get("v");
+          }
+          // Shorts or youtu.be link
+          const match = url.match(/(youtu\.be\/|shorts\/)([A-Za-z0-9_-]+)/);
+          if (match) return match[2];
+          return url.split("/").pop()?.split("?")[0] || null;
+        } catch {
+          return null;
+        }
+      };
+
+      const id = getYouTubeId(src);
+      if (!id) return null;
+
+      return (
+        <div
+          key={`yt-${idx}`}
+          className={`${
+            fullscreen ? "w-[90vw] h-[80vh]" : "w-full h-full aspect-[4/5]"
+          } rounded-2xl overflow-hidden shadow-lg bg-black`}
+        >
+          <iframe
+            src={`https://www.youtube.com/embed/${id}`}
+            title={`YouTube video ${idx + 1}`}
+            frameBorder={0}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+            className="w-full h-full"
+          />
+        </div>
+      );
+    }
+
+    // -------------------------
+    // 📱 Instagram Reels
+    // -------------------------
+    if (src.includes("instagram.com/reel")) {
+      const shortcode = src.split("/reel/")[1]?.split("/")[0];
+      if (!shortcode) return null;
+
+      return (
+        <div
+          key={`reel-${idx}`}
+          className={`${
+            fullscreen ? "w-[400px] sm:w-[450px] h-[90vh]" : "w-full h-full aspect-[9/16]"
+          } rounded-2xl overflow-hidden shadow-lg bg-black mx-auto flex items-center justify-center`}
+        >
+          <iframe
+            src={`https://www.instagram.com/reel/${shortcode}/embed`}
+            title={`Instagram Reel ${idx + 1}`}
+            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture"
+            allowFullScreen
+            className="w-full h-full rounded-2xl"
+          />
+        </div>
+      );
+    }
+
+    // -------------------------
+    // 🎞️ Video File (.mp4, .webm, .mov)
+    // -------------------------
+    const lower = src.toLowerCase();
+    if (
+      lower.endsWith(".mp4") ||
+      lower.endsWith(".webm") ||
+      lower.endsWith(".mov")
+    ) {
+      return (
+        <div
+          key={`vid-${idx}`}
+          className={`${
+            fullscreen
+              ? "max-h-[90vh] max-w-[95vw] flex items-center justify-center"
+              : "w-full h-full aspect-[4/5]"
+          } rounded-2xl overflow-hidden shadow-lg bg-black`}
+        >
+          <video
+            controls
+            autoPlay={fullscreen}
+            loop
+            muted
+            playsInline
+            className={`${
+              fullscreen
+                ? "max-h-[90vh] max-w-[95vw] object-contain"
+                : "w-full h-full object-cover"
+            }`}
+          >
+            <source src={src} />
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      );
+    }
+
+    // -------------------------
+    // 🖼️ Image
+    // -------------------------
+    const transformStyle: React.CSSProperties | undefined =
+      fullscreen && isZoomed
+        ? {
+            transform: `scale(2) translate(${dragPos.x}px, ${dragPos.y}px)`,
+            transformOrigin: `${zoomOrigin.x}% ${zoomOrigin.y}%`,
+            transition: isDragging ? "none" : "transform 0.2s ease-out",
+          }
+        : { transform: "scale(1)", transition: "transform 0.3s ease" };
+
+    const cursorClass = fullscreen
+      ? isZoomed
+        ? isDragging
+          ? "cursor-grabbing"
+          : "cursor-grab"
+        : "cursor-zoom-in"
+      : "cursor-pointer";
+
+    return (
+      <motion.img
+        key={`img-${idx}`}
+        ref={fullscreen ? (imgRef as any) : null}
+        src={src}
+        alt={`${albumTitle} - ${idx + 1}`}
+        loading="lazy"
+        decoding="async"
+        className={`rounded-2xl select-none ${
+          fullscreen
+            ? "max-h-[90vh] max-w-[95vw] object-contain"
+            : "w-full h-full object-cover aspect-[4/5]"
+        } ${cursorClass}`}
+        style={transformStyle}
+        onClick={fullscreen ? onToggleZoom : undefined}
+        onMouseDown={fullscreen ? onMouseDown : undefined}
+        onMouseMove={fullscreen ? onMouseMove : undefined}
+        onMouseUp={fullscreen ? onMouseUp : undefined}
+        onMouseLeave={fullscreen ? onMouseUp : undefined}
+        onTouchStart={fullscreen ? onTouchStart : undefined}
+        onTouchMove={fullscreen ? onTouchMove : undefined}
+        onTouchEnd={fullscreen ? onTouchEnd : undefined}
+      />
+    );
+  },
+  [
+    albumTitle,
+    isZoomed,
+    isDragging,
+    dragPos,
+    zoomOrigin,
+    onToggleZoom,
+    onMouseDown,
+    onMouseMove,
+    onMouseUp,
+    onTouchStart,
+    onTouchMove,
+    onTouchEnd,
+  ]
+);
   // ---------- Grid rendering ----------
 
   const renderImageGrid = useCallback(
@@ -760,7 +815,7 @@ const AlbumModal: React.FC<AlbumModalProps> = ({
           aria-label={`${albumTitle} gallery`}
         >
           <div
-            className="relative w-full h-full max-w-[95%] 2xl:max-w-[1800px] 3xl:max-w-[2100px] mx-auto flex flex-col 
+            className="relative w-full h-full max-w-[100%] 2xl:max-w-[1800px] 3xl:max-w-[2100px] mx-auto flex flex-col 
 bg-gradient-to-br from-gray-900/40 via-gray-800/30 to-gray-900/40 
 backdrop-blur-2xl rounded-3xl overflow-hidden border border-white/10 shadow-[0_0_60px_rgba(212,175,55,0.15)]"
           >
@@ -768,7 +823,7 @@ backdrop-blur-2xl rounded-3xl overflow-hidden border border-white/10 shadow-[0_0
             {fullscreenIndex === null && (
               <div className="flex justify-between items-center px-4 sm:px-6 py-4 sm:py-5 bg-gradient-to-r from-gray/80 via-gray-900/60 to-gray/80 sticky top-0 z-10 border-b border-white/10 gap-2">
                 <div className="flex flex-col sm:flex-row sm:items-center space-x-2 sm:space-x-3">
-                  <img src={logo} alt="Logo" className="h-8 sm:h-10" />
+                  <img src={logo} alt="Logo" className="h-10 sm:h-10" />
                   <div className="hidden sm:block h-8 w-px bg-gradient-to-b from-transparent via-white/30 to-transparent" />
                   <div className="text-white/80 text-lg sm:text-2xl font-glida">
                     {albumTitle}

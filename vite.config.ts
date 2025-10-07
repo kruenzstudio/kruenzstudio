@@ -5,10 +5,11 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   plugins: [react()],
   optimizeDeps: {
-    exclude: ['lucide-react'],
+    exclude: ['lucide-react'], // prevent lucide-react pre-bundling issue
   },
+  assetsInclude: ['**/*.JPG'], // ✅ Allow uppercase .JPG files as assets
   server: {
-    host: true,       // Accept connections from network
-    port: 5173,       // Or any port you prefer
-  }
+    host: true,    // allow LAN connections
+    port: 5173,    // dev server port
+  },
 });

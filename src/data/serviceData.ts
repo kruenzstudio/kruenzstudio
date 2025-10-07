@@ -18,7 +18,6 @@ import dr1 from '../assets/dr1.jpg';
 import dr2 from '../assets/dr2.jpg';
 import dr3 from '../assets/dr3.jpg';
 import dr4 from '../assets/dr4.jpg';
-import dr5 from '../assets/dr5.jpg';
 
 // ---- Type Definitions ---- //
 export type ServiceCategory = 'Photo Studio' | '3D Studio';
@@ -62,7 +61,7 @@ export const services: ServicesData = {
       description: 'Creative themed photo sessions',
     },
     {
-      title: 'Prewedding & maternity Shoot',
+      title: 'Prewedding Shoot',
       img: sr6,
       description: 'Romantic pre-wedding photography',
       featured: true,
@@ -88,7 +87,7 @@ export const services: ServicesData = {
       description: 'Capture your furry friends in their best moments',
     },
     {
-      title: 'BTS & Breakdown',
+      title: 'Editing Breakdown',
       img: sr11,
       description: 'High-quality images for your e-commerce needs',
     }
@@ -117,16 +116,12 @@ export const services: ServicesData = {
       description: '3D models and assets for game development',
     },
     {
-      title: '3D Modelling for 3D Printing',
-      img: dr5,
-      description: 'Optimized models ready for 3D printing',
-    },
-    {
-      title: 'Architectural Renders',
-      img: 'https://images.pexels.com/photos/1181263/pexels-photo-1181263.jpeg',
-      description: 'Stunning architectural visualizations',
+      title: '3D Render',
+      img: dr4,
+      description: 'Showcase of 3D modeling and animation skills',
       featured: true,
     },
+    
   ],
 };
 
