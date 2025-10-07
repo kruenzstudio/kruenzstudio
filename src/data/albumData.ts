@@ -419,7 +419,6 @@ import A_06 from '../3DDesignforAnimation/A_06.jpg';
 import A_07 from '../3DDesignforAnimation/A_07.jpg';
 import A_08 from '../3DDesignforAnimation/A_08.jpg';
 import A_09 from '../3DDesignforAnimation/A_09.jpg';
-import A_10 from '../3DDesignforAnimation/A_10.jpg';
 import A_11 from '../3DDesignforAnimation/A_11.jpg';
 import A_12 from '../3DDesignforAnimation/A_12.jpg';
 import A_13 from '../3DDesignforAnimation/A_13.jpg';
@@ -940,7 +939,6 @@ export const albumData: AlbumData = {
       A_07,
       A_08,
       A_09,
-      A_10,
       A_11,
       A_12,
       A_13,
