@@ -70,8 +70,16 @@ const Hero: React.FC<HeroProps> = ({ selectedCategory }) => {
     return () => clearInterval(interval);
   }, [featuredPhotos, isHovered]);
 
-  const nextSlide = () => setCurrentIndex((prev) => (prev + 1) % featuredPhotos.length);
-  const prevSlide = () => setCurrentIndex((prev) => (prev - 1 + featuredPhotos.length) % featuredPhotos.length);
+  const nextSlide = () =>
+    setCurrentIndex((prev) =>
+      featuredPhotos.length > 0 ? (prev + 1) % featuredPhotos.length : 0
+    );
+  const prevSlide = () =>
+    setCurrentIndex((prev) =>
+      featuredPhotos.length > 0
+        ? (prev - 1 + featuredPhotos.length) % featuredPhotos.length
+        : 0
+    );
 
   const swipeHandlers = useSwipeable({
     onSwipedLeft: nextSlide,
@@ -80,7 +88,10 @@ const Hero: React.FC<HeroProps> = ({ selectedCategory }) => {
     trackMouse: true,
   });
 
-  const current = featuredPhotos[currentIndex];
+  const safeIndex = featuredPhotos.length > 0
+    ? Math.min(Math.max(currentIndex, 0), featuredPhotos.length - 1)
+    : 0;
+  const current = featuredPhotos.length > 0 ? featuredPhotos[safeIndex] : undefined;
 
   return (
     <section
@@ -90,7 +101,7 @@ const Hero: React.FC<HeroProps> = ({ selectedCategory }) => {
      onMouseEnter={() => setIsHovered(true)}
      onMouseLeave={() => setIsHovered(false)}
     >
-      {featuredPhotos.length > 0 ? (
+      {featuredPhotos.length > 0 && current ? (
         <div className="inset-0 w-full h-full flex items-center justify-center bg-black">
           <img
             src={current.img}

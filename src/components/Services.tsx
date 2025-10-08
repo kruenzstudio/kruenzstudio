@@ -131,7 +131,7 @@ const Services: React.FC<ServicesProps> = ({
          2xl:grid-cols-4 
          3xl:grid-cols-4 
          gap-10 xl:gap-14 2xl:gap-16 font-glida">
-          <AnimatePresence mode="wait">
+          <AnimatePresence>
             {currentServices?.map((service, index) => (
               <motion.div
                 key={service?.title}
