@@ -50,8 +50,6 @@ const Home: React.FC = () => {
         <Contact />
       </div>
 
-      {/* Footer always at bottom */}
-
       {/* Album Modal */}
       <AlbumModal
         isOpen={albumModal.isOpen}
