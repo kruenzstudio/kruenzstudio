@@ -132,9 +132,9 @@ const Services: React.FC<ServicesProps> = ({
          3xl:grid-cols-4 
          gap-10 xl:gap-14 2xl:gap-16 font-glida">
           <AnimatePresence mode="wait">
-            {currentServices.map((service, index) => (
+            {currentServices?.map((service, index) => (
               <motion.div
-                key={service.title}
+                key={service?.title}
                 layout
                 custom={index}
                 initial={{ opacity: 0, y: 30 }}
@@ -147,7 +147,7 @@ const Services: React.FC<ServicesProps> = ({
                 }}
                 whileHover={{ scale: 1.03, y: -4 }}
                 whileTap={{ scale: 0.98 }}
-                onClick={() => handleCardClick(service.title)}
+                onClick={() => handleCardClick(service?.title)}
                 className="relative group rounded-2xl overflow-hidden cursor-pointer 
                            bg-gray/10 backdrop-blur-md border border-white/10 
                            hover:border-[#dfce82]/40 transition-all duration-300 
@@ -155,8 +155,8 @@ const Services: React.FC<ServicesProps> = ({
               >
                 <div className="relative aspect-[3/4] overflow-hidden">
                   <img
-                    src={service.img}
-                    alt={service.title}
+                    src={service?.img}
+                    alt={service?.title}
                     className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-400 ease-out will-change-transform"
                     loading="lazy"
                   />
@@ -164,7 +164,7 @@ const Services: React.FC<ServicesProps> = ({
                 </div>
                 <div className="absolute bottom-0 left-0 right-0 p-3 z-10 backdrop-blur-md bg-gradient-to-b from-gray-900/80 to-black/90">
                   <h3 className="text-lg font-gilda tracking-wide text-white text-center">
-                    {service.title}
+                    {service?.title}
                   </h3>
                   <div className="h-0.5 w-0 mx-auto group-hover:w-20 bg-[#dfce82] transition-all duration-300" />
                 </div>
