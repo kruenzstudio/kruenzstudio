@@ -98,7 +98,9 @@ const About: React.FC = () => {
         </motion.div>
 
         {/* ---------- SECTIONS ---------- */}
-        <div className="space-y-16 xl:space-y-24 2xl:space-y-32 text-2xl text">
+        <section className="w-full bg-black text-white text-justify">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 md:py-20">
+        <div className="space-y-12 sm:space-y-16 md:space-y-20 lg:space-y-24 xl:space-y-28 2xl:space-y-32 text-base sm:text-lg md:text-xl lg:text-2xl ">
           <Section
             reverse={false}
             title="Karan Parekh"
@@ -124,6 +126,8 @@ const About: React.FC = () => {
             glow="from-[#f6e27a]/30 to-[#0a0a0a]/30"
           />
         </div>
+      </div>
+    </section>
       </div>
     </section>
   );

@@ -105,7 +105,7 @@ const Hero: React.FC<HeroProps> = ({ selectedCategory }) => {
         <div className="inset-0 w-full h-full flex items-center justify-center bg-black">
           <img
             src={current.img}
-            alt={`Slide ${currentIndex + 1}`}
+            alt={`${selectedCategory} portfolio showcase - ${current.caption || `Featured work ${currentIndex + 1}`} by Kruenz Studio`}
             loading="lazy"
             className="w-full h-full object-fill"
             style={{ objectPosition: 'center' }}

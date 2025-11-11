@@ -37,16 +37,23 @@ const Contact: React.FC = () => {
           viewport={{ once: true }}
           className="text-center mb-24"
         >
-          <h2 className="text-4xl md:text-4xl mb-6 text-[clamp(2rem,4vw,3rem)] tracking-tight font-glida bg-clip-text">
+          <h2 className="text-4xl md:text-5xl mb-6 text-[clamp(2rem,4vw,3.5rem)] tracking-tight bg-gradient-to-r from-white via-white to-white bg-clip-text font-glida">
             Let&apos;s Connect
           </h2>
           <p
-  className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-200 
-             max-w-sm sm:max-w-md md:max-w-2xl mx-auto 
-             leading-relaxed font-glida text-center px-4 sm:px-6"
+  className="
+    text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl 
+    text-gray-200 
+    max-w-xs sm:max-w-md md:max-w-2xl lg:max-w-4xl 
+    mx-auto 
+    leading-relaxed sm:leading-loose 
+    font-glida 
+    text-center 
+    px-4 sm:px-6 md:px-8 lg:px-12 
+    tracking-wide
+  "
 >
-  I would be delighted to connect with you. Whether you&apos;re looking for
-  services from our photo studio or 3D studio, feel free to reach out.
+  I would be delighted to connect with you. Whether you're looking for services from our photo studio or 3D studio, feel free to reach out.
 </p>
         </motion.div>
 

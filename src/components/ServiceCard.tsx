@@ -193,49 +193,49 @@ const ServicesCard: React.FC = () => {
         </motion.h1>
 
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-gray-300 max-w-3xl mx-auto text-lg md:text-xl xl:text-2xl leading-relaxed"
-        >
-          Where imagination meets precision — delivering exceptional visual experiences
-        </motion.p>
+  initial={{ opacity: 0, y: 20 }}
+  animate={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.6, delay: 0.2 }}
+  className="text-gray-300 max-w-[90%] sm:max-w-2xl md:max-w-4xl xl:max-w-6xl mx-auto text-base sm:text-lg md:text-xl xl:text-2xl leading-relaxed text-center px-4 sm:px-6 whitespace-normal xl:whitespace-nowrap"
+>
+  Where imagination meets precision — delivering exceptional visual experiences
+</motion.p>
       </div>
 
-      {/* Category Switch */}
-      <motion.div
-        className="flex flex-wrap justify-center gap-6 mb-14 relative z-10"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.3 }}
-      >
-        {[
-          { key: 'photo', label: 'Photo Studio', icon: <Aperture className="w-5 h-5" /> },
-          { key: '3d', label: '3D Studio', icon: <Box className="w-5 h-5" /> },
-        ].map((cat) => (
-          <button
-            key={cat.key}
-            onClick={() => setActiveCategory(cat.key as 'photo' | '3d')}
-            className={`relative px-10 py-4 rounded-full font-glida flex items-center gap-2 transition-all duration-300 backdrop-blur-md border border-white/10
-              ${
-                activeCategory === cat.key
-                  ? 'bg-gradient-to-r from-[#D4AF37]/30 to-[#f6e27a]/10 text-[#f6e27a] shadow-[0_0_30px_rgba(212,175,55,0.25)]'
-                  : 'bg-white/5 text-gray-300 hover:text-[#f6e27a] hover:bg-white/10'
-              }`}
-          >
-            {cat.icon}
-            {cat.label}
-            {activeCategory === cat.key && (
-              <span className="absolute inset-0 rounded-full ring-2 ring-[#D4AF37]/60 animate-pulse" />
-            )}
-          </button>
-        ))}
-      </motion.div>
+     {/* Category Switch */}
+<motion.div
+  className="flex flex-wrap justify-center gap-3 sm:gap-4 md:gap-6 mb-14 relative z-10 text-base sm:text-lg md:text-xl"
+  initial={{ opacity: 0, y: 20 }}
+  animate={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.5, delay: 0.3 }}
+>
+  {[
+    { key: 'photo', label: 'Photo Studio', icon: <Aperture className="w-5 h-5" /> },
+    { key: '3d', label: '3D Studio', icon: <Box className="w-5 h-5" /> },
+  ].map((cat) => (
+    <button
+      key={cat.key}
+      onClick={() => setActiveCategory(cat.key as 'photo' | '3d')}
+      className={`relative px-8 py-3 sm:px-10 sm:py-4 rounded-full font-glida flex items-center gap-2 transition-all duration-300 backdrop-blur-md border border-white/10
+        ${
+          activeCategory === cat.key
+            ? 'bg-gradient-to-r from-[#D4AF37]/30 to-[#f6e27a]/10 text-[#f6e27a] shadow-[0_0_30px_rgba(212,175,55,0.25)]'
+            : 'bg-white/5 text-gray-300 hover:text-[#f6e27a] hover:bg-white/10'
+        }`}
+    >
+      {cat.icon}
+      {cat.label}
+      {activeCategory === cat.key && (
+        <span className="absolute inset-0 rounded-full ring-2 ring-[#D4AF37]/60 animate-pulse" />
+      )}
+    </button>
+  ))}
+</motion.div>
 
       {/* Service Cards (UNCHANGED) */}
       <motion.div
   key={activeCategory}
-  className="grid gap-10 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-4 3xl:grid-cols-5 relative z-10 mb-16 font-glida px-4 sm:px-8 md:px-12 lg:px-16"
+  className="grid gap-10 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-4 3xl:grid-cols-5 relative z-10 mb-16 font-glida px-4 sm:px-8 md:px-12 lg:px-16"
   initial={{ opacity: 0 }}
   animate={{ opacity: 1 }}
   transition={{ duration: 0.5 }}
@@ -243,8 +243,7 @@ const ServicesCard: React.FC = () => {
         {services.map((service, index) => (
           <motion.div
             key={service.title}
-            className="relative group overflow-hidden rounded-2xl shadow-xl border border-white/10 hover:border-[#efe494]/40 transition-all duration-500 min-h-[420px] sm:min-h-[440px] md:min-h-[460px] lg:min-h-[480px] xl:min-h-[500px] flex flex-col justify-between"
-            initial={{ opacity: 0, y: 50 }}
+            className="relative group overflow-hidden rounded-2xl shadow-xl border border-white/10 hover:border-[#efe494]/40 transition-all duration-500 min-h-[340px] sm:min-h-[360px] md:min-h-[380px] lg:min-h-[400px] xl:min-h-[420px] flex flex-col justify-between"            initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: index * 0.1 }}
           >
@@ -260,8 +259,12 @@ const ServicesCard: React.FC = () => {
                 </p>
               </div>
               <motion.a
-                href={`https://wa.me/${phoneNumber.replace('+', '')}?text=Hi, I am interested in your ${service.title}.`}
-                target="_blank"
+href={`https://wa.me/${phoneNumber.replace(
+  '+',
+  ''
+)}?text=${encodeURIComponent(
+  `Hi Kruenz Studio! 👋\n\nI'm interested in booking your "${service.title}" service.\nPlease share more details about pricing, availability, and process.`
+)}`}                target="_blank"
                 rel="noopener noreferrer"
                 className="self-start bg-gradient-to-r from-[#aa8344] to-[#efe494]/90 text-black font-glida px-5 py-2 rounded-full shadow-lg flex items-center gap-2 hover:gap-3 transition-all duration-300 group/btn"
                 whileHover={{ scale: 1.05 }}

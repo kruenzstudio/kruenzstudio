@@ -671,7 +671,7 @@ export const albumData: AlbumData = {
         w26,
         w27,
       ],
-      Flag: [
+      "Flag Hosting": [
         f1,
         f2,
         f3,

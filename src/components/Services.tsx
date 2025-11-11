@@ -71,55 +71,65 @@ const Services: React.FC<ServicesProps> = ({
           <h2 className="text-4xl md:text-5xl mb-6 text-[clamp(2rem,4vw,3.5rem)] tracking-tight bg-gradient-to-r from-white via-white to-white bg-clip-text font-glida">
             Our Portfolio
           </h2>
-          <p
-          className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-200 
-             max-w-md sm:max-w-2xl md:max-w-4xl lg:max-w-5xl 3xl:max-w-6xl 
-             mx-auto leading-relaxed font-glida text-center px-4 sm:px-6"
-          >
-          A curated collection of my photography and 3D work, illustrating my
-          ability to combine creativity with technical expertise.
-        </p>
+         <p
+  className="
+    text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl 2xl:text-3xl
+    text-gray-200
+    max-w-[90%] sm:max-w-2xl md:max-w-4xl lg:max-w-5xl xl:max-w-6xl 2xl:max-w-7xl
+    mx-auto
+    leading-relaxed sm:leading-loose
+    font-glida
+    text-center
+    px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16
+    tracking-wide
+    whitespace-normal xl:whitespace-nowrap
+    flex justify-center items-center
+  "
+>
+  A curated collection of my photography and 3D work, illustrating my ability to combine creativity with technical expertise.
+</p>
         </motion.div>
 
         {/* Category Switch */}
-        <motion.div
-          className="flex flex-wrap justify-center gap-8 mb-16 relative z-10"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-        >
-          {[
-            {
-              key: "Photo Studio",
-              label: "Photo Studio",
-              icon: <Aperture className="w-5 h-5" />,
-            },
-            {
-              key: "3D Studio",
-              label: "3D Studio",
-              icon: <Box className="w-5 h-5" />,
-            },
-          ].map((cat) => (
-            <button
-              key={cat.key}
-              onClick={() => setActiveCategory(cat.key as ServiceCategory)}
-              className={`relative px-10 py-3.5 rounded-full font-glida flex items-center gap-2 transition-all duration-300 backdrop-blur-md border/10
-                ${
-                  activeCategory === cat.key
-                    ? "bg-gradient-to-r from-white/20 to-black-500 text-[#dfce82] shadow-lg shadow-black/30"
-                    : "bg-white/10 text-gray-300 hover:text-[#dfce82] hover:bg-white/20 border border-white/20"
-                }`}
-            >
-              <span className="flex items-center gap-2">
-                {cat.icon}
-                {cat.label}
-              </span>
-              {activeCategory === cat.key && (
-                <span className="absolute inset-0 rounded-full ring-2 ring-[#aa8344] animate-pulse" />
-              )}
-            </button>
-          ))}
-        </motion.div>
+<motion.div
+  className="
+    flex flex-row items-center justify-center gap-4 mb-16 relative z-10
+    px-4 sm:px-6
+    overflow-x-auto scrollbar-hide -mx-4 sm:mx-0
+    min-w-0
+  "
+  initial={{ opacity: 0, y: 20 }}
+  animate={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.5, delay: 0.3 }}
+>
+  {[
+    { key: "Photo Studio", label: "Photo Studio", icon: <Aperture className="w-5 h-5" /> },
+    { key: "3D Studio", label: "3D Studio", icon: <Box className="w-5 h-5" /> },
+  ].map((cat) => (
+    <button
+      key={cat.key}
+      onClick={() => setActiveCategory(cat.key as ServiceCategory)}
+      className={`
+        relative flex items-center gap-2 rounded-full font-glida
+        px-4 sm:px-6 md:px-8 py-3
+        transition-all duration-300 backdrop-blur-md border/10
+        whitespace-nowrap min-w-max flex-shrink-0 box-border
+        ${activeCategory === cat.key
+          ? "bg-gradient-to-r from-white/20 to-black-500 text-[#dfce82] shadow-lg shadow-black/30"
+          : "bg-white/10 text-gray-300 hover:text-[#dfce82] hover:bg-white/20 border border-white/20"
+        }`}
+    >
+      <span className="flex items-center gap-2">
+        {cat.icon}
+        {cat.label}
+      </span>
+
+      {activeCategory === cat.key && (
+        <span className="pointer-events-none absolute inset-0 rounded-full ring-2 ring-[#aa8344] animate-pulse" />
+      )}
+    </button>
+  ))}
+</motion.div>
 
         {/* Service Cards Grid */}
         <div className="grid 
