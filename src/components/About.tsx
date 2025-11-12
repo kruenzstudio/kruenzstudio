@@ -6,22 +6,28 @@ import logo from "../assets/logo.png";
 import ab1 from "../assets/ab1.jpg";
 import ab2 from "../assets/ab2.jpg";
 import ab3 from "../assets/ab3.jpg";
-// Floating sparkles configuration
-const floatingSparkles = Array.from({ length: 24 }, (_, i) => ({
-  id: i,
-  left: `${Math.random() * 100}%`,
-  delay: Math.random() * 6,
-  size: Math.random() * 6 + 5,
-  duration: Math.random() * 16 + 10,
-}));
 
-// Motion Variants
+/* ---------- FLOATING SPARKLES CONFIG (4K-OPTIMIZED) ---------- */
+const floatingSparkles = Array.from({ length: 56 }, (_, i) => {
+  const baseSize = Math.random() * 7 + 3;
+  return {
+    id: i,
+    left: `${Math.random() * 100}%`,
+    top: `${-6 - Math.random() * 16}vh`,
+    delay: Math.random() * 6,
+    size: baseSize,
+    duration: Math.random() * 14 + 8,
+    opacityPeak: Math.random() * 0.7 + 0.3,
+  };
+});
+
+/* ---------- MOTION VARIANTS ---------- */
 const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 40 },
+  hidden: { opacity: 0, y: 36 },
   visible: (i = 0) => ({
     opacity: 1,
     y: 0,
-    transition: { delay: i * 0.3, duration: 1.2, ease: "easeOut" },
+    transition: { delay: i * 0.16, duration: 1.0, ease: "easeOut" },
   }),
 };
 
@@ -29,19 +35,18 @@ const About: React.FC = () => {
   return (
     <section
       id="about"
-      className="relative w-full min-h-screen flex flex-col items-center justify-between py-5 px-8
-                 xl:px-20 2xl:px-32 3xl:px-48 4xl:px-60
-                 bg-gradient-to-br from-black via-[#0c0c0f] to-[#0f0c14] font-glida overflow-hidden"
+      className={`relative w-full min-h-screen flex flex-col items-center justify-start py-2 px-6
+                 sm:px-10 md:px-14 lg:px-20 xl:px-28 2xl:px-40
+                 min-[1600px]:px-48 min-[2000px]:px-64 min-[2600px]:px-96
+                 4k:px-160 bg-gradient-to-br from-black via-[#0c0c0f] to-[#0f0c14]
+                 font-sans sm:font-serif lg:font-glida 4k:font-['Playfair_Display'] overflow-hidden`}
     >
       {/* ================= BACKGROUND ================= */}
-      <div className="absolute inset-0 pointer-events-none">
-        {/* Dark vignette */}
+      <div className="inset-0 pointer-events-none">
         <div
-          className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] 
+          className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,var(--tw-gradient-stops))]
                         from-transparent via-black/80 to-black"
         />
-
-        {/* Floating sparkles */}
         {floatingSparkles.map((sparkle) => (
           <motion.div
             key={sparkle.id}
@@ -68,7 +73,8 @@ const About: React.FC = () => {
       </div>
 
       {/* ================= MAIN CONTENT ================= */}
-      <div className="relative max-w-[2400px] mx-auto flex flex-col gap-10 xl:gap-10 2xl:gap-20 z-10 w-full">
+      <div className="relative max-w-[3200px] mx-auto flex flex-col gap-10 xl:gap-10 2xl:gap-20 z-10 w-full
+                      min-[1600px]:max-w-[3000px] min-[2000px]:gap-24 4k:gap-36">
         {/* ---------- SIGNATURE ---------- */}
         <motion.div
           initial="hidden"
@@ -81,7 +87,7 @@ const About: React.FC = () => {
             <motion.img
               src={logo}
               alt="Kruenz Studio Logo"
-              className="h-12 xl:h-15 3xl:h-24 mx-auto drop-shadow-[0_0_25px_rgba(212,175,55,0.6)]"
+              className="h-12 xl:h-15 3xl:h-24 4k:h-32 mx-auto drop-shadow-[0_0_25px_rgba(212,175,55,0.6)]"
               initial={{ scale: 0.9, opacity: 0 }}
               whileInView={{ scale: 1, opacity: 1 }}
               viewport={{ once: true }}
@@ -90,44 +96,48 @@ const About: React.FC = () => {
             <div className="h-px w-full max-w-xl bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent my-2" />
             <p
               className="bg-gradient-to-r from-[#D4AF37] to-[#f6e27a] bg-clip-text text-transparent 
-                          text-lg xl:text-xl italic tracking-wide font-glida"
+                          text-lg xl:text-xl italic tracking-wide font-glida 4k:text-3xl 4k:font-['Playfair_Display']"
             >
-              “Capturing moments today, crafting memories for tomorrow.”
+              “Photography is my observation, 3D is my construction.”
             </p>
           </div>
         </motion.div>
 
         {/* ---------- SECTIONS ---------- */}
-        <section className="w-full bg-black text-white text-justify">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 md:py-20">
-        <div className="space-y-12 sm:space-y-16 md:space-y-20 lg:space-y-24 xl:space-y-28 2xl:space-y-32 text-base sm:text-lg md:text-xl lg:text-2xl ">
-          <Section
-            reverse={false}
-            title="Karan Parekh"
-            subtitle="Photographer · 3D Artist"
-            description="Welcome to Kruenz Studio — where artistry meets precision. I specialize in capturing timeless photographs and creating cutting-edge 3D visuals. Every project is crafted to tell a story, blending creativity with technical expertise."
-            img= {ab1}
-            glow="from-[#0a0a0a]/40 to-[#f6e27a]/40"
-          />
+        <section className="w-full text-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 md:py-20
+                          min-[1600px]:max-w-[1800px] min-[2000px]:max-w-[2200px] min-[2600px]:max-w-[2600px]
+                          4k:max-w-[3200px] min-[1600px]:py-20 min-[2000px]:py-28 4k:py-32">
+            <div className="space-y-12 sm:space-y-14 md:space-y-16 lg:space-y-20 xl:space-y-24 2xl:space-y-28
+                            min-[1600px]:space-y-32 min-[2000px]:space-y-40 4k:space-y-48 text-base sm:text-lg md:text-xl lg:text-2xl">
+              
+              <Section
+                reverse={false}
+                title="Karan Parekh"
+                subtitle="Photographer · 3D Artist"
+                description="Welcome to Kruenz Studio — where artistry meets precision. I specialize in capturing timeless photographs and creating cutting-edge 3D visuals. Every project is crafted to tell a story, blending creativity with technical expertise."
+                img={ab1}
+                glow="from-[#0a0a0a]/40 to-[#f6e27a]/40"
+              />
 
-          <Section
-            reverse={true}
-            title="Kruenz Photo Studio"
-            description="Our photography studio is dedicated to capturing life's most meaningful moments with elegance and creativity. From portraits to events and commercial shoots, we combine artistic vision with technical expertise to deliver timeless images."
-            img={ab2}
-            glow="from-[#0a0a0a]/40 to-[#f6e27a]/40"
-          />
+              <Section
+                reverse={true}
+                title="Kruenz Photo Studio"
+                description="Our photography studio is dedicated to capturing life's most meaningful moments with elegance and creativity. From portraits to events and commercial shoots, we combine artistic vision with technical expertise to deliver timeless images."
+                img={ab2}
+                glow="from-[#0a0a0a]/40 to-[#f6e27a]/40"
+              />
 
-          <Section
-            reverse={false}
-            title="Kruenz 3D Studio"
-            description="Our 3D studio specializes in transforming ideas into stunning visual realities. From product modeling to architectural visualization and animation, we bring precision, creativity, and innovation to every project."
-            img={ab3}
-            glow="from-[#f6e27a]/30 to-[#0a0a0a]/30"
-          />
-        </div>
-      </div>
-    </section>
+              <Section
+                reverse={false}
+                title="Kruenz 3D Studio"
+                description="Our 3D studio specializes in transforming ideas into stunning visual realities. From product modeling to architectural visualization and animation, we bring precision, creativity, and innovation to every project."
+                img={ab3}
+                glow="from-[#f6e27a]/30 to-[#0a0a0a]/30"
+              />
+            </div>
+          </div>
+        </section>
       </div>
     </section>
   );
@@ -153,56 +163,64 @@ const Section: React.FC<SectionProps> = ({
 }) => {
   return (
     <motion.div
-      className={`flex flex-col lg:flex-row items-center gap-10 xl:gap-20 2xl:gap-28 ${
+      className={`flex flex-col lg:flex-row items-center gap-8 md:gap-10 lg:gap-14 xl:gap-20 2xl:gap-24 ${
         reverse ? "lg:flex-row-reverse" : ""
-      }`}
+      } min-[1600px]:gap-28 min-[2000px]:gap-36 4k:gap-44`}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, margin: "-100px" }}
+      viewport={{ once: true, margin: "-120px" }}
+      variants={fadeUp}
     >
       {/* Image */}
       <motion.div
         custom={0}
         variants={fadeUp}
-        className="relative w-full max-w-xl xl:max-w-2xl 3xl:max-w-3xl flex-shrink-0 mb-3"
-        whileHover={{ scale: 1.04 }}
-        transition={{ type: "spring", stiffness: 100, damping: 15 }}
+        className="relative w-full lg:w-1/2 flex-shrink-0"
+        whileHover={{ scale: 1.035 }}
+        transition={{ type: "spring", stiffness: 110, damping: 16 }}
       >
         <div
-          className={`absolute -inset-4 bg-gradient-to-r ${glow} rounded-2xl blur-2xl opacity-50 -z-10`}
+          className={`absolute -inset-4 md:-inset-5 bg-gradient-to-r ${glow} rounded-2xl blur-2xl opacity-50 -z-10`}
         />
         <div className="relative overflow-hidden rounded-2xl shadow-2xl border border-white/10 backdrop-blur-sm">
-          <motion.img
-            src={img}
-            alt={title}
-            className="w-full h-auto rounded-2xl object-cover max-h-[600px] xl:max-h-[650px] 3xl:max-h-[700px]"
-            initial={{ opacity: 0, scale: 1.1 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.2, ease: "easeOut" }}
-            viewport={{ once: true }}
-            loading="lazy"
-          />
+          <div className="w-full aspect-[4/3] sm:aspect-[16/10] md:aspect-[16/9]">
+            <motion.img
+              src={img}
+              alt={title}
+              className="w-full h-full rounded-2xl object-cover
+                         max-h-[700px] md:max-h-[820px] lg:max-h-[900px] xl:max-h-[1000px]
+                         min-[1600px]:max-h-[1100px] min-[2000px]:max-h-[1250px] 4k:max-h-[1500px]"
+              initial={{ opacity: 0, scale: 1.06 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 1.0, ease: "easeOut" }}
+              viewport={{ once: true }}
+              loading="lazy"
+            />
+          </div>
         </div>
       </motion.div>
 
       {/* Text Content */}
       <motion.div
-        className="max-w-3xl 2xl:max-w-4xl text-justify lg:text-left space-y-6 flex-1"
+        className="w-full lg:w-1/2 space-y-4 sm:space-y-6"
         custom={1}
         variants={fadeUp}
       >
-        <h2 className="text-2xl sm:text-4xl xl:text-4xl 2xl:text-4xl font-glida bg-gradient-to-r from-[#D4AF37] to-[#f6e27a] bg-clip-text text-transparent leading-tight tracking-tight">
+        <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-4xl xl:text-5xl font-glida bg-gradient-to-r from-[#D4AF37] to-[#f6e27a] bg-clip-text text-transparent leading-tight tracking-tight
+                       min-[1600px]:text-6xl min-[2000px]:text-7xl 4k:text-8xl 4k:font-['Playfair_Display']">
           {title}
         </h2>
+
         {subtitle && (
-          <div className="inline-flex items-center justify-center lg:justify-start gap-3 text-[#dfce82] mb-5 px-6 py-1 bg-white/5 rounded-full text-base xl:text-lg tracking-wider border border-white/10">
-            <Sparkles className="w-5 h-5" />
-            {subtitle}
-            <Sparkles className="w-5 h-5" />
+          <div className="inline-flex items-center gap-3 text-[#dfce82] px-4 py-1 bg-white/5 rounded-full text-sm sm:text-base md:text-lg tracking-wide border border-white/10">
+            <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 4k:w-7 4k:h-7" />
+            <span className="min-[1600px]:text-xl 4k:text-2xl 4k:font-['Playfair_Display']">{subtitle}</span>
+            <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 4k:w-7 4k:h-7" />
           </div>
         )}
 
-        <p className="text-gray-300 text-md sm:text-xl xl:text-2xl leading-relaxed font-glida tracking-tight">
+        <p className="text-gray-300 text-sm sm:text-base md:text-lg lg:text-xl leading-relaxed
+                      min-[1600px]:text-2xl min-[2000px]:text-[1.45rem] 4k:text-[1.8rem] 4k:font-['Playfair_Display']">
           {description}
         </p>
       </motion.div>

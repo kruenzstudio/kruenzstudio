@@ -127,6 +127,23 @@ import w24 from "../Event/Wedding/w24.jpg";
 import w25 from "../Event/Wedding/w25.jpg";
 import w26 from "../Event/Wedding/w26.jpg";
 import w27 from "../Event/Wedding/w27.jpg";
+import w28 from "../Event/Wedding/w28.jpg";
+import w29 from "../Event/Wedding/w29.jpg";
+import w30 from "../Event/Wedding/w30.jpg";
+import w31 from "../Event/Wedding/w31.jpg";
+import w32 from "../Event/Wedding/w32.jpg";
+import w33 from "../Event/Wedding/w33.jpg";
+import w34 from "../Event/Wedding/w34.jpg";
+import w35 from "../Event/Wedding/w35.jpg";
+import w36 from "../Event/Wedding/w36.jpg";
+import w37 from "../Event/Wedding/w37.jpg";
+import w38 from "../Event/Wedding/w38.jpg";
+import w39 from "../Event/Wedding/w39.jpg";
+import w40 from "../Event/Wedding/w40.jpg";
+import w41 from "../Event/Wedding/w41.jpg";
+import w42 from "../Event/Wedding/w42.jpg";
+import w43 from "../Event/Wedding/w43.jpg";
+
 
 // Yagan imports
 import y1 from "../Event/Yagan/y1.jpg";
@@ -239,6 +256,10 @@ import k0011 from "../Kids/k0011.jpg";
 import k00011 from "../Kids/k00011.jpg";
 import k12 from "../Kids/k12.jpg";
 import k13 from "../Kids/k13.jpg";
+import k013 from "../Kids/k013.jpg";
+import k0013 from "../Kids/k0013.jpg";
+import k00013 from "../Kids/k00013.jpg";
+import k000013 from "../Kids/k000013.jpg";
 import k14 from "../Kids/k14.jpg";
 import k15 from "../Kids/k15.jpg";
 import k015 from "../Kids/k015.jpg";
@@ -323,6 +344,7 @@ import pm16 from "../PreweddingMaternity/pm16.jpg";
 import pm17 from "../PreweddingMaternity/pm17.jpg";
 import pm18 from "../PreweddingMaternity/pm18.jpg";
 
+
 // Product & Advertising imports
 import pa1 from "../ProductAdvertising/pa1.jpg";
 import pa2 from "../ProductAdvertising/pa2.jpg";
@@ -339,6 +361,7 @@ import pa12 from "../ProductAdvertising/pa12.jpg";
 import pa13 from "../ProductAdvertising/pa13.jpg";
 import pa14 from "../ProductAdvertising/pa14.jpg";
 import pa15 from "../ProductAdvertising/pa15.jpg";
+import pa16 from "../ProductAdvertising/pa16.jpg";
 
 // Outdoor imports
 import o1 from "../Outdoor/o1.jpg";
@@ -670,6 +693,23 @@ export const albumData: AlbumData = {
         w25,
         w26,
         w27,
+        w28,
+        w29,
+        w30,
+        w31,
+        w32,
+        w33,
+        w34,
+        w35,
+        w36,
+        w37,
+        w38,
+        w39,
+        w40,
+        w41,
+        w42,
+        w43,
+        
       ],
       "Flag Hosting": [
         f1,
@@ -760,6 +800,10 @@ export const albumData: AlbumData = {
       k00011,
       k12,
       k13,
+      k013,
+      k0013,
+      k00013,
+      k000013,
       k14,
       k15,
       k015,
@@ -863,6 +907,7 @@ export const albumData: AlbumData = {
       pa13,
       pa14,
       pa15,
+      pa16,
     ],
     "Outdoor shoot": [
       o1,

@@ -5,7 +5,9 @@ export default {
     extend: {
       // ================== FONTS ==================
       fontFamily: {
-        glida: ['"Glida Display"', 'serif'], // Elegant serif display font
+        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial'],
+        serif: ['ui-serif', 'Georgia', 'Cambria', 'Times New Roman'],
+        glida: ['"Glida Display"', 'serif'],
       },
 
       // ================== COLORS ==================
@@ -20,9 +22,9 @@ export default {
           light: '#2f3238',
         },
         accent: {
-          DEFAULT: '#D4AF37',   // gold tone
-          light: '#f6e27a',     // soft gold
-          dark: '#b8962e',      // deep gold
+          DEFAULT: '#D4AF37',
+          light: '#f6e27a',
+          dark: '#b8962e',
         },
         glass: 'rgba(255, 255, 255, 0.1)',
       },
@@ -32,7 +34,7 @@ export default {
         'gradient-dark': 'linear-gradient(to bottom, #0f0f11, #18181b)',
         'gradient-gold': 'linear-gradient(to right, #D4AF37, #f6e27a, #D4AF37)',
         'grid-overlay':
-          'linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)',
+          'linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)',
       },
 
       // ================== BLUR / SHADOW DEPTH ==================
@@ -79,16 +81,30 @@ export default {
       },
 
       // ================== SCREEN BREAKPOINTS ==================
+      // Clear and meaningful breakpoints for hi-res displays:
+      //  - 3xl: 2560px (WQHD / larger monitors)
+      //  - 4k: 3840px (true 4K)
+      //  - 5k: 5120px (very large / 5K displays)
       screens: {
-        '3xl': '1920px', // for 32" or 4K monitors
-        '4xl': '2560px', // for ultra-wide / 5K displays
+        '3xl': '2560px',
+        '4k': '3840px',
+        '5k': '5120px',
       },
 
       // ================== WIDTH CONSTRAINTS ==================
       maxWidth: {
-        'screen-3xl': '1920px', // ideal for 32"
-        'screen-4xl': '2560px',
-        content: '1600px', // perfect readable max for text sections
+        'screen-3xl': '2560px',
+        'screen-4k': '3840px',
+        'screen-5k': '5120px',
+        content: '1600px',
+      },
+
+      // ================== OPTIONAL: Typeface sizing helpers ==================
+      // Helpful custom font-size utilities (use like `text-4k-xl` if desired)
+      fontSize: {
+        // small helpers — you can remove if you prefer pure utility classes in markup
+        '4k-lg': ['2.5rem', { lineHeight: '1.05' }], // large titles on 4k
+        '4k-base': ['1.8rem', { lineHeight: '1.4' }], // paragraph on 4k
       },
     },
   },
