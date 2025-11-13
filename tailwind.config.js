@@ -104,7 +104,7 @@ export default {
       fontSize: {
         // small helpers — you can remove if you prefer pure utility classes in markup
         '4k-lg': ['2.5rem', { lineHeight: '1.05' }], // large titles on 4k
-        '4k-base': ['1.8rem', { lineHeight: '1.4' }], // paragraph on 4k
+        '4k-base': ['1.8rem', { lineHeight: '2.5' }], // paragraph on 4k
       },
     },
   },

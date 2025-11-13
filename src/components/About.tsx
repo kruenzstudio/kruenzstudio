@@ -96,7 +96,7 @@ const About: React.FC = () => {
             <div className="h-px w-full max-w-xl bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent my-2" />
             <p
               className="bg-gradient-to-r from-[#D4AF37] to-[#f6e27a] bg-clip-text text-transparent 
-                          text-lg xl:text-xl italic tracking-wide font-glida 4k:text-3xl 4k:font-['Playfair_Display']"
+                          text-lg xl:text-xl italic tracking-wide font-glida 4k:text-5xl 4k:font-['Playfair_Display']"
             >
               “Photography is my observation, 3D is my construction.”
             </p>
@@ -142,6 +142,17 @@ const About: React.FC = () => {
     </section>
   );
 };
+
+<style>
+    {`
+      @media (min-width: 3840px) {
+        .abc {
+          font-size: 1.875rem;
+          line-height: 2.25rem;
+        }
+      }
+    `}
+  </style>
 
 /* ================= REUSABLE SECTION COMPONENT ================= */
 interface SectionProps {
@@ -214,17 +225,18 @@ const Section: React.FC<SectionProps> = ({
         {subtitle && (
           <div className="inline-flex items-center gap-3 text-[#dfce82] px-4 py-1 bg-white/5 rounded-full text-sm sm:text-base md:text-lg tracking-wide border border-white/10">
             <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 4k:w-7 4k:h-7" />
-            <span className="min-[1600px]:text-xl 4k:text-2xl 4k:font-['Playfair_Display']">{subtitle}</span>
+            <span className="min-[1600px]:text-xl 4k:text-5xl 4k:font-['Playfair_Display']">{subtitle}</span>
             <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 4k:w-7 4k:h-7" />
           </div>
         )}
 
-        <p className="text-gray-300 text-sm sm:text-base md:text-lg lg:text-xl leading-relaxed
-                      min-[1600px]:text-2xl min-[2000px]:text-[1.45rem] 4k:text-[1.8rem] 4k:font-['Playfair_Display']">
+        <p className="text-gray-300 text-sm sm:text-base md:text-lg lg:text-xl leading-relaxed 4k:leading-[4.5rem]
+                      min-[1600px]:text-2xl min-[2000px]:text-[1.45rem] 4k:text-[4rem] tracking-widest 4k:font-['Playfair_Display']">
           {description}
         </p>
       </motion.div>
     </motion.div>
+    
   );
 };
 
