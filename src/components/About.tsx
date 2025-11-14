@@ -42,10 +42,9 @@ const About: React.FC = () => {
                  font-sans sm:font-serif lg:font-glida 4k:font-['Playfair_Display'] overflow-hidden`}
     >
       {/* ================= BACKGROUND ================= */}
-      <div className="inset-0 pointer-events-none">
+      <div className="absolute inset-0 pointer-events-none">
         <div
-          className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,var(--tw-gradient-stops))]
-                        from-transparent via-black/80 to-black"
+          className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(8,8,8,1)_0%,rgba(15,15,15,0.95)_40%,rgba(25,25,25,0.8)_75%,rgba(45,45,45,0.6)_100%)]"
         />
         {floatingSparkles.map((sparkle) => (
           <motion.div
@@ -73,7 +72,7 @@ const About: React.FC = () => {
       </div>
 
       {/* ================= MAIN CONTENT ================= */}
-      <div className="relative max-w-[3200px] mx-auto flex flex-col gap-10 xl:gap-10 2xl:gap-20 z-10 w-full
+      <div className="relative max-w-[3200px] mx-auto flex flex-col gap-4 xl:gap-2 2xl:gap-20 z-10 w-full
                       min-[1600px]:max-w-[3000px] min-[2000px]:gap-24 4k:gap-36">
         {/* ---------- SIGNATURE ---------- */}
         <motion.div
@@ -81,19 +80,13 @@ const About: React.FC = () => {
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
           variants={fadeUp}
-          className="pt-24 flex justify-center"
+          className="pt-20 flex justify-center"
         >
           <div className="flex flex-col items-center text-center w-full">
-            <motion.img
-              src={logo}
-              alt="Kruenz Studio Logo"
-              className="h-12 xl:h-15 3xl:h-24 4k:h-32 mx-auto drop-shadow-[0_0_25px_rgba(212,175,55,0.6)]"
-              initial={{ scale: 0.9, opacity: 0 }}
-              whileInView={{ scale: 1, opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1.2, ease: "easeOut" }}
-            />
-            <div className="h-px w-full max-w-xl bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent my-2" />
+            <div className="flex flex-col items-center text-center w-full mb-2 relative z-15">
+        <img src={logo} alt="Kruenz Studio Logo" className="h-12 3xl:h-16 mx-auto drop-shadow-[0_0_25px_rgba(212,175,55,0.4)]" />
+        <div className="h-px w-full max-w-lg bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent my-1"></div>
+      </div>
             <p
               className="bg-gradient-to-r from-[#D4AF37] to-[#f6e27a] bg-clip-text text-transparent 
                           text-lg xl:text-xl italic tracking-wide font-glida 4k:text-5xl 4k:font-['Playfair_Display']"
@@ -103,8 +96,10 @@ const About: React.FC = () => {
           </div>
         </motion.div>
 
+        
+
         {/* ---------- SECTIONS ---------- */}
-        <section className="w-full text-white">
+        <section className="w-full text-white font-glida font-center">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 md:py-20
                           min-[1600px]:max-w-[1800px] min-[2000px]:max-w-[2200px] min-[2600px]:max-w-[2600px]
                           4k:max-w-[3200px] min-[1600px]:py-20 min-[2000px]:py-28 4k:py-32">
@@ -117,7 +112,8 @@ const About: React.FC = () => {
                 subtitle="Photographer · 3D Artist"
                 description="Welcome to Kruenz Studio — where artistry meets precision. I specialize in capturing timeless photographs and creating cutting-edge 3D visuals. Every project is crafted to tell a story, blending creativity with technical expertise."
                 img={ab1}
-                glow="from-[#0a0a0a]/40 to-[#f6e27a]/40"
+                glow="from-[#0a0a0a]/10 to-[#f6e27a]/10"
+                showLine={false}
               />
 
               <Section
@@ -125,7 +121,7 @@ const About: React.FC = () => {
                 title="Kruenz Photo Studio"
                 description="Our photography studio is dedicated to capturing life's most meaningful moments with elegance and creativity. From portraits to events and commercial shoots, we combine artistic vision with technical expertise to deliver timeless images."
                 img={ab2}
-                glow="from-[#0a0a0a]/40 to-[#f6e27a]/40"
+                glow="from-[#0a0a0a]/10 to-[#f6e27a]/10"
               />
 
               <Section
@@ -133,7 +129,7 @@ const About: React.FC = () => {
                 title="Kruenz 3D Studio"
                 description="Our 3D studio specializes in transforming ideas into stunning visual realities. From product modeling to architectural visualization and animation, we bring precision, creativity, and innovation to every project."
                 img={ab3}
-                glow="from-[#f6e27a]/30 to-[#0a0a0a]/30"
+                glow="from-[#f6e27a]/10 to-[#0a0a0a]/10"
               />
             </div>
           </div>
@@ -143,16 +139,6 @@ const About: React.FC = () => {
   );
 };
 
-<style>
-    {`
-      @media (min-width: 3840px) {
-        .abc {
-          font-size: 1.875rem;
-          line-height: 2.25rem;
-        }
-      }
-    `}
-  </style>
 
 /* ================= REUSABLE SECTION COMPONENT ================= */
 interface SectionProps {
@@ -162,6 +148,7 @@ interface SectionProps {
   description: string;
   img: string;
   glow: string;
+  showLine?: boolean;
 }
 
 const Section: React.FC<SectionProps> = ({
@@ -171,6 +158,7 @@ const Section: React.FC<SectionProps> = ({
   description,
   img,
   glow,
+  showLine = true,
 }) => {
   return (
     <motion.div
@@ -194,7 +182,7 @@ const Section: React.FC<SectionProps> = ({
           className={`absolute -inset-4 md:-inset-5 bg-gradient-to-r ${glow} rounded-2xl blur-2xl opacity-50 -z-10`}
         />
         <div className="relative overflow-hidden rounded-2xl shadow-2xl border border-white/10 backdrop-blur-sm">
-          <div className="w-full aspect-[4/3] sm:aspect-[16/10] md:aspect-[16/9]">
+          <div className="w-full aspect-[3/2] sm:aspect-[16/10] md:aspect-[16/9]">
             <motion.img
               src={img}
               alt={title}
@@ -213,25 +201,32 @@ const Section: React.FC<SectionProps> = ({
 
       {/* Text Content */}
       <motion.div
-        className="w-full lg:w-1/2 space-y-4 sm:space-y-6"
+        className="w-full lg:w-1/2 space-y-4 sm:space-y-1"
         custom={1}
         variants={fadeUp}
       >
-        <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-4xl xl:text-5xl font-glida bg-gradient-to-r from-[#D4AF37] to-[#f6e27a] bg-clip-text text-transparent leading-tight tracking-tight
+        <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-4xl xl:text-5xl font-glida bg-gradient-to-r from-[#D4AF37] to-[#f6e27a] bg-clip-text text-transparent leading-tight tracking-tight text-center
                        min-[1600px]:text-6xl min-[2000px]:text-7xl 4k:text-8xl 4k:font-['Playfair_Display']">
           {title}
         </h2>
+        {showLine && (
+          <div className="h-px w-full max-w-lg bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent my-4"></div>
+        )}
+
 
         {subtitle && (
-          <div className="inline-flex items-center gap-3 text-[#dfce82] px-4 py-1 bg-white/5 rounded-full text-sm sm:text-base md:text-lg tracking-wide border border-white/10">
-            <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 4k:w-7 4k:h-7" />
-            <span className="min-[1600px]:text-xl 4k:text-5xl 4k:font-['Playfair_Display']">{subtitle}</span>
-            <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 4k:w-7 4k:h-7" />
+          <div className="flex justify-center">
+            <div className="inline-flex items-center gap-3 text-[#dfce82] px-4 py-1 bg-white/5 rounded-full text-sm sm:text-base md:text-lg tracking-wide border border-white/10">
+              <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 4k:w-7 4k:h-7" />
+              <span className="min-[1600px]:text-xl 4k:text-5xl 4k:font-['Playfair_Display']">{subtitle}</span>
+              <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 4k:w-7 4k:h-7" />
+            </div>
           </div>
         )}
 
-        <p className="text-gray-300 text-sm sm:text-base md:text-lg lg:text-xl leading-relaxed 4k:leading-[4.5rem]
-                      min-[1600px]:text-2xl min-[2000px]:text-[1.45rem] 4k:text-[4rem] tracking-widest 4k:font-['Playfair_Display']">
+        <p className="text-gray-300 sm:text-base md:text-lg lg:text-xl leading-relaxed 4k:leading-[4.5rem]
+                      min-[1600px]:text-xl min-[2000px]:text-[1.45rem] 4k:text-[4rem] tracking-widest 4k:font-['Playfair_Display']
+                      text-center relative px-4">
           {description}
         </p>
       </motion.div>

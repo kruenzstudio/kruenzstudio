@@ -160,9 +160,9 @@ const ServicesCard: React.FC = () => {
   const phoneNumber = '+919426665595';
 
   return (
-<div className="min-h-screen pt-28 pb-12 px-4 md:px-10 lg:px-16 xl:px-20 2xl:px-24 mx-auto bg-gradient-to-br from-black via-[#0a0a0a] to-[#0f0f14] relative overflow-hidden flex flex-col justify-between font-glida">      
-      {/* Background */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(30,30,30,0.8)_0%,rgba(10,10,10,0.9)_40%,rgba(0,0,0,1)_100%)] pointer-events-none" />
+ <div className="relative w-full text-white overflow-hidden min-h-screen transition-transform duration-500 ease-out">
+      {/* Enhanced radial background for large screens */}
+      <div className="inset-0 bg-[radial-gradient(circle_at_center,rgba(8,8,8,1)_0%,rgba(15,15,15,0.95)_40%,rgba(25,25,25,0.8)_75%,rgba(45,45,45,0.6)_100%)]" />
 
       {/* Logo */}
       <div className="flex flex-col items-center text-center w-full mb-5 relative z-15">
@@ -196,7 +196,7 @@ const ServicesCard: React.FC = () => {
   initial={{ opacity: 0, y: 20 }}
   animate={{ opacity: 1, y: 0 }}
   transition={{ duration: 0.6, delay: 0.2 }}
-  className="text-gray-300 max-w-[90%] sm:max-w-2xl md:max-w-4xl xl:max-w-6xl mx-auto text-base sm:text-lg md:text-xl xl:text-2xl leading-relaxed text-center px-4 sm:px-6 whitespace-normal xl:whitespace-nowrap"
+  className="text-gray-300 max-w-[90%] sm:max-w-2xl md:max-w-4xl xl:max-w-6xl mx-auto text-base sm:text-lg md:text-xl xl:text-2xl leading-relaxed text-center px-4 sm:px-6 whitespace-normal xl:whitespace-nowrap font-glida"
 >
   Where imagination meets precision — delivering exceptional visual experiences
 </motion.p>
