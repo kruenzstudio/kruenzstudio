@@ -160,14 +160,14 @@ const ServicesCard: React.FC = () => {
   const phoneNumber = '+919426665595';
 
   return (
- <div className="relative w-full text-white overflow-hidden min-h-screen transition-transform duration-500 ease-out">
-      {/* Enhanced radial background for large screens */}
-      <div className="inset-0 bg-[radial-gradient(circle_at_center,rgba(8,8,8,1)_0%,rgba(15,15,15,0.95)_40%,rgba(25,25,25,0.8)_75%,rgba(45,45,45,0.6)_100%)]" />
+<div className="min-h-screen pt-20 pb-12 px-4 md:px-10 lg:px-16 xl:px-20 2xl:px-24 mx-auto bg-gradient-to-br from-black via-[#0a0a0a] to-[#0f0f14] relative overflow-hidden flex flex-col justify-between font-glida">      
+      {/* Background */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(30,30,30,0.8)_0%,rgba(10,10,10,0.9)_40%,rgba(0,0,0,1)_100%)] pointer-events-none" />
 
       {/* Logo */}
-      <div className="flex flex-col items-center text-center w-full mb-5 relative z-15">
+      <div className="flex flex-col items-center text-center w-full mb-3 relative z-15">
         <img src={logo} alt="Kruenz Studio Logo" className="h-12 3xl:h-16 mx-auto drop-shadow-[0_0_25px_rgba(212,175,55,0.4)]" />
-        <div className="h-px w-full max-w-lg bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent my-4"></div>
+        <div className="h-px w-full max-w-lg bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent my-2"></div>
       </div>
 
       {/* Header */}
@@ -193,49 +193,49 @@ const ServicesCard: React.FC = () => {
         </motion.h1>
 
         <motion.p
-  initial={{ opacity: 0, y: 20 }}
-  animate={{ opacity: 1, y: 0 }}
-  transition={{ duration: 0.6, delay: 0.2 }}
-  className="text-gray-300 max-w-[90%] sm:max-w-2xl md:max-w-4xl xl:max-w-6xl mx-auto text-base sm:text-lg md:text-xl xl:text-2xl leading-relaxed text-center px-4 sm:px-6 whitespace-normal xl:whitespace-nowrap font-glida"
->
-  Where imagination meets precision — delivering exceptional visual experiences
-</motion.p>
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="text-gray-300 max-w-3xl mx-auto text-lg md:text-xl xl:text-2xl leading-relaxed"
+        >
+          Where imagination meets precision — delivering exceptional visual experiences
+        </motion.p>
       </div>
 
-     {/* Category Switch */}
-<motion.div
-  className="flex flex-wrap justify-center gap-3 sm:gap-4 md:gap-6 mb-14 relative z-10 text-base sm:text-lg md:text-xl"
-  initial={{ opacity: 0, y: 20 }}
-  animate={{ opacity: 1, y: 0 }}
-  transition={{ duration: 0.5, delay: 0.3 }}
->
-  {[
-    { key: 'photo', label: 'Photo Studio', icon: <Aperture className="w-5 h-5" /> },
-    { key: '3d', label: '3D Studio', icon: <Box className="w-5 h-5" /> },
-  ].map((cat) => (
-    <button
-      key={cat.key}
-      onClick={() => setActiveCategory(cat.key as 'photo' | '3d')}
-      className={`relative px-8 py-3 sm:px-10 sm:py-4 rounded-full font-glida flex items-center gap-2 transition-all duration-300 backdrop-blur-md border border-white/10
-        ${
-          activeCategory === cat.key
-            ? 'bg-gradient-to-r from-[#D4AF37]/30 to-[#f6e27a]/10 text-[#f6e27a] shadow-[0_0_30px_rgba(212,175,55,0.25)]'
-            : 'bg-white/5 text-gray-300 hover:text-[#f6e27a] hover:bg-white/10'
-        }`}
-    >
-      {cat.icon}
-      {cat.label}
-      {activeCategory === cat.key && (
-        <span className="absolute inset-0 rounded-full ring-2 ring-[#D4AF37]/60 animate-pulse" />
-      )}
-    </button>
-  ))}
-</motion.div>
+      {/* Category Switch */}
+      <motion.div
+        className="flex flex-wrap justify-center gap-6 mb-14 relative z-10"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay: 0.3 }}
+      >
+        {[
+          { key: 'photo', label: 'Photo Studio', icon: <Aperture className="w-5 h-5" /> },
+          { key: '3d', label: '3D Studio', icon: <Box className="w-5 h-5" /> },
+        ].map((cat) => (
+          <button
+            key={cat.key}
+            onClick={() => setActiveCategory(cat.key as 'photo' | '3d')}
+            className={`relative px-10 py-4 rounded-full font-glida flex items-center gap-2 transition-all duration-300 backdrop-blur-md border border-white/10
+              ${
+                activeCategory === cat.key
+                  ? 'bg-gradient-to-r from-[#D4AF37]/30 to-[#f6e27a]/10 text-[#f6e27a] shadow-[0_0_30px_rgba(212,175,55,0.25)]'
+                  : 'bg-white/5 text-gray-300 hover:text-[#f6e27a] hover:bg-white/10'
+              }`}
+          >
+            {cat.icon}
+            {cat.label}
+            {activeCategory === cat.key && (
+              <span className="absolute inset-0 rounded-full ring-2 ring-[#D4AF37]/60 animate-pulse" />
+            )}
+          </button>
+        ))}
+      </motion.div>
 
       {/* Service Cards (UNCHANGED) */}
       <motion.div
   key={activeCategory}
-  className="grid gap-10 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-4 3xl:grid-cols-5 relative z-10 mb-16 font-glida px-4 sm:px-8 md:px-12 lg:px-16"
+  className="grid gap-10 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-4 3xl:grid-cols-5 relative z-10 mb-16 font-glida px-4 sm:px-8 md:px-12 lg:px-16"
   initial={{ opacity: 0 }}
   animate={{ opacity: 1 }}
   transition={{ duration: 0.5 }}
@@ -243,7 +243,8 @@ const ServicesCard: React.FC = () => {
         {services.map((service, index) => (
           <motion.div
             key={service.title}
-            className="relative group overflow-hidden rounded-2xl shadow-xl border border-white/10 hover:border-[#efe494]/40 transition-all duration-500 min-h-[340px] sm:min-h-[360px] md:min-h-[380px] lg:min-h-[400px] xl:min-h-[420px] flex flex-col justify-between"            initial={{ opacity: 0, y: 50 }}
+            className="relative group overflow-hidden rounded-2xl shadow-xl border border-white/10 hover:border-[#efe494]/40 transition-all duration-500 min-h-[420px] sm:min-h-[440px] md:min-h-[460px] lg:min-h-[480px] xl:min-h-[500px] flex flex-col justify-between"
+            initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: index * 0.1 }}
           >
@@ -259,12 +260,8 @@ const ServicesCard: React.FC = () => {
                 </p>
               </div>
               <motion.a
-href={`https://wa.me/${phoneNumber.replace(
-  '+',
-  ''
-)}?text=${encodeURIComponent(
-  `Hi Kruenz Studio! 👋\n\nI'm interested in booking your "${service.title}" service.\nPlease share more details about pricing, availability, and process.`
-)}`}                target="_blank"
+                href={`https://wa.me/${phoneNumber.replace('+', '')}?text=Hi, I am interested in your ${service.title}.`}
+                target="_blank"
                 rel="noopener noreferrer"
                 className="self-start bg-gradient-to-r from-[#aa8344] to-[#efe494]/90 text-black font-glida px-5 py-2 rounded-full shadow-lg flex items-center gap-2 hover:gap-3 transition-all duration-300 group/btn"
                 whileHover={{ scale: 1.05 }}

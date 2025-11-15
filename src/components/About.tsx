@@ -182,7 +182,7 @@ const Section: React.FC<SectionProps> = ({
           className={`absolute -inset-4 md:-inset-5 bg-gradient-to-r ${glow} rounded-2xl blur-2xl opacity-50 -z-10`}
         />
         <div className="relative overflow-hidden rounded-2xl shadow-2xl border border-white/10 backdrop-blur-sm">
-          <div className="w-full aspect-[3/2] sm:aspect-[16/10] md:aspect-[16/9]">
+          <div className="w-full aspect-[4/2] sm:aspect-[16/10] md:aspect-[16/9]">
             <motion.img
               src={img}
               alt={title}
