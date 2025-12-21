@@ -3,6 +3,26 @@
 // =========================
 
 // Portrait imports
+import op0 from "../Portrait/op0.jpg";
+import op1 from "../Portrait/op1.jpg";
+import op2 from "../Portrait/op2.jpg";
+import op3 from "../Portrait/op3.jpg";
+import op4 from "../Portrait/op4.jpg";
+import op5 from "../Portrait/op5.jpg";
+import op6 from "../Portrait/op6.jpg";
+import op7 from "../Portrait/op7.jpg";
+import op8 from "../Portrait/op8.jpg";
+import op9 from "../Portrait/op9.jpg";
+import op10 from "../Portrait/op10.jpg";
+import op11 from "../Portrait/op11.jpg";
+import op12 from "../Portrait/op12.jpg";
+import op13 from "../Portrait/op13.jpg";
+import op14 from "../Portrait/op14.jpg";
+import op15 from "../Portrait/op15.jpg";
+import op16 from "../Portrait/op16.jpg";
+import op17 from "../Portrait/op17.jpg";
+
+
 import p1 from "../Portrait/p1.jpg";
 import p2 from "../Portrait/p2.jpg";
 import p3 from "../Portrait/p3.jpg";
@@ -156,12 +176,20 @@ import br7 from "../Event/Birthday/br7.jpg";
 
 // Festival imports
 // Ganesha imports
+import g0 from "../Festival/Ganesha/g0.jpg";
+import g00 from "../Festival/Ganesha/g00.jpg";
+import g000 from "../Festival/Ganesha/g000.jpg";
 import g1 from "../Festival/Ganesha/g1.jpg";
 import g2 from "../Festival/Ganesha/g2.jpg";
 import g3 from "../Festival/Ganesha/g3.jpg";
 import g4 from "../Festival/Ganesha/g4.jpg";
 import g5 from "../Festival/Ganesha/g5.jpg";
 import g6 from "../Festival/Ganesha/g6.jpg";
+import g06 from "../Festival/Ganesha/g06.jpg";
+import g006 from "../Festival/Ganesha/g006.jpg";
+import g0006 from "../Festival/Ganesha/g0006.jpg";
+import g00006 from "../Festival/Ganesha/g00006.jpg";
+import g000006 from "../Festival/Ganesha/g000006.jpg";
 import g7 from "../Festival/Ganesha/g7.jpg";
 import g8 from "../Festival/Ganesha/g8.jpg";
 import g9 from "../Festival/Ganesha/g9.jpg";
@@ -176,9 +204,6 @@ import g17 from "../Festival/Ganesha/g17.jpg";
 import g18 from "../Festival/Ganesha/g18.jpg";
 import g19 from "../Festival/Ganesha/g19.jpg";
 import g20 from "../Festival/Ganesha/g20.jpg";
-import g21 from "../Festival/Ganesha/g21.jpg";
-import g22 from "../Festival/Ganesha/g22.jpg";
-import g23 from "../Festival/Ganesha/g23.jpg";
 import g24 from "../Festival/Ganesha/g24.jpg";
 import g25 from "../Festival/Ganesha/g25.jpg";
 import g26 from "../Festival/Ganesha/g26.jpg";
@@ -229,6 +254,7 @@ import k2 from "../Kids/k2.jpg";
 import k3 from "../Kids/k3.jpg";
 import k4 from "../Kids/k4.jpg";
 import k5 from "../Kids/k5.jpg";
+import k04 from "../Kids/k04.jpg";
 import k6 from "../Kids/k6.jpg";
 import k7 from "../Kids/k7.jpg";
 import k9 from "../Kids/k9.jpg";
@@ -571,6 +597,25 @@ export type AlbumData = {
 export const albumData: AlbumData = {
   "Photo Studio": {
     "Portrait shoot": [
+      op0,
+      op1,
+      op2,
+      op3,
+      op4,
+      op5,
+      op6,
+      op7,
+      op8,
+      op9,
+      op10,
+      op11,
+      op12,
+      op13,
+      op14,
+      op15,
+      op16,
+      op17,
+
       p1,
       p2,
       p3,
@@ -702,12 +747,20 @@ export const albumData: AlbumData = {
     },
     "Festival shoot": {
       "Ganesh Festival": [
+        g0,
+        g00,
+        g000,
         g1,
         g2,
         g3,
         g4,
         g5,
         g6,
+        g06,
+        g006,
+        g0006,
+        g00006,
+        g000006,
         g7,
         g8,
         g9,
@@ -722,9 +775,6 @@ export const albumData: AlbumData = {
         g18,
         g19,
         g20,
-        g21,
-        g22,
-        g23,
         g24,
         g25,
         g26,
@@ -749,6 +799,7 @@ export const albumData: AlbumData = {
       k2,
       k3,
       k4,
+      k04,
       k5,
       k6,
       k7,

@@ -92,7 +92,7 @@ const About: React.FC = () => {
               className="bg-gradient-to-r from-[#D4AF37] to-[#f6e27a] bg-clip-text text-transparent 
                           text-lg xl:text-xl italic tracking-wide font-glida"
             >
-              “Capturing moments today, crafting memories for tomorrow.”
+              "Photography is my observation, 3D is my construction."
             </p>
           </div>
         </motion.div>
