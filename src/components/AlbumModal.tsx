@@ -106,17 +106,7 @@ const AlbumModal: React.FC<AlbumModalProps> = ({
   const [fullscreenIndex, setFullscreenIndex] = useState<number | null>(null);
   const [currentAlbum, setCurrentAlbum] = useState<AlbumItem[]>([]);
   const [currentAlbumKey, setCurrentAlbumKey] = useState<string>("");
-  const [isZoomed, setIsZoomed] = useState(false);
-  const [isDragging, setIsDragging] = useState(false);
-  const [zoomOrigin, setZoomOrigin] = useState<{ x: number; y: number }>({
-    x: 50,
-    y: 50,
-  });
-  const [dragPos, setDragPos] = useState<{ x: number; y: number }>({
-    x: 0,
-    y: 0,
-  }); // visible state for transforms
-  const dragStartRef = useRef<{ x: number; y: number } | null>(null);
+  
   const [viewMode, setViewMode] = useState<"single" | "grid">("single");
   const [savedScrollPosition, setSavedScrollPosition] = useState<number>(0);
 
@@ -143,10 +133,6 @@ const AlbumModal: React.FC<AlbumModalProps> = ({
 
     // reset viewer state only when modal opens
     setFullscreenIndex(null);
-    setIsZoomed(false);
-    setIsDragging(false);
-    setDragPos({ x: 0, y: 0 });
-    setZoomOrigin({ x: 50, y: 50 });
     setViewMode("single");
     setSavedScrollPosition(0);
   }, [isOpen, images]);
@@ -192,17 +178,13 @@ const AlbumModal: React.FC<AlbumModalProps> = ({
   // ---------- Navigation ----------
   const nextImage = useCallback(() => {
     if (fullscreenIndex === null || currentAlbum.length === 0) return;
-    setIsZoomed(false);
-    setIsDragging(false);
-    setDragPos({ x: 0, y: 0 });
+    
     setFullscreenIndex((prev) => (prev! + 1) % currentAlbum.length);
   }, [fullscreenIndex, currentAlbum.length]);
 
   const prevImage = useCallback(() => {
     if (fullscreenIndex === null || currentAlbum.length === 0) return;
-    setIsZoomed(false);
-    setIsDragging(false);
-    setDragPos({ x: 0, y: 0 });
+
     setFullscreenIndex(
       (prev) => (prev! - 1 + currentAlbum.length) % currentAlbum.length
     );
@@ -238,12 +220,7 @@ const AlbumModal: React.FC<AlbumModalProps> = ({
       const key = e.key;
 
       if (key === "Escape") {
-        if (isZoomed) {
-          // exit zoom
-          setIsZoomed(false);
-          setIsDragging(false);
-          setDragPos({ x: 0, y: 0 });
-        } else if (fullscreenIndex !== null) {
+        if (fullscreenIndex !== null) {
           // go back to gallery, preserve scroll
           if (scrollRef.current)
             setSavedScrollPosition(scrollRef.current.scrollTop);
@@ -278,7 +255,6 @@ const AlbumModal: React.FC<AlbumModalProps> = ({
   }, [
     isOpen,
     fullscreenIndex,
-    isZoomed,
     nextImage,
     prevImage,
     onClose,
@@ -299,94 +275,7 @@ const AlbumModal: React.FC<AlbumModalProps> = ({
     setCurrentAlbumKey(name);
   }, []);
 
-  // ---------- Zoom/pan event handlers ----------
-  const onToggleZoom = useCallback(
-    (e: React.MouseEvent) => {
-      if (fullscreenIndex === null) return;
-      const target = e.currentTarget as HTMLElement;
-      const rect = target.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * 100;
-      const y = ((e.clientY - rect.top) / rect.height) * 100;
-      setZoomOrigin({ x, y });
-
-      if (!isZoomed) {
-        setIsZoomed(true);
-        setIsDragging(false);
-        setDragPos({ x: 0, y: 0 });
-      } else {
-        setIsZoomed(false);
-        setIsDragging(false);
-        setDragPos({ x: 0, y: 0 });
-      }
-    },
-    [fullscreenIndex, isZoomed]
-  );
-
-  const onMouseDown = useCallback(
-    (e: React.MouseEvent) => {
-      if (!isZoomed) return;
-      e.preventDefault();
-      setIsDragging(true);
-      dragStartRef.current = {
-        x: e.clientX - dragPos.x,
-        y: e.clientY - dragPos.y,
-      };
-    },
-    [isZoomed, dragPos]
-  );
-
-  const onMouseMove = useCallback(
-    (e: React.MouseEvent) => {
-      if (!isZoomed || !isDragging || !dragStartRef.current) return;
-      e.preventDefault();
-      const deltaX = e.clientX - dragStartRef.current.x;
-      const deltaY = e.clientY - dragStartRef.current.y;
-
-      // clamp
-      const clamp = (v: number, min = -1000, max = 1000) =>
-        Math.max(min, Math.min(max, v));
-      setDragPos({ x: clamp(deltaX, -600, 600), y: clamp(deltaY, -600, 600) });
-    },
-    [isZoomed, isDragging]
-  );
-
-  const onMouseUp = useCallback(() => {
-    setIsDragging(false);
-    dragStartRef.current = null;
-  }, []);
-
-  // Touch counterparts
-  const onTouchStart = useCallback(
-    (e: React.TouchEvent) => {
-      if (!isZoomed) return;
-      const t = e.touches[0];
-      setIsDragging(true);
-      dragStartRef.current = {
-        x: t.clientX - dragPos.x,
-        y: t.clientY - dragPos.y,
-      };
-    },
-    [isZoomed, dragPos]
-  );
-
-  const onTouchMove = useCallback(
-    (e: React.TouchEvent) => {
-      if (!isZoomed || !isDragging || !dragStartRef.current) return;
-      const t = e.touches[0];
-      const deltaX = t.clientX - dragStartRef.current.x;
-      const deltaY = t.clientY - dragStartRef.current.y;
-      const clamp = (v: number, min = -1000, max = 1000) =>
-        Math.max(min, Math.min(max, v));
-      setDragPos({ x: clamp(deltaX, -600, 600), y: clamp(deltaY, -600, 600) });
-    },
-    [isZoomed, isDragging]
-  );
-
-  const onTouchEnd = useCallback(() => {
-    setIsDragging(false);
-    dragStartRef.current = null;
-  }, []);
-
+  
   // ---------- Image click open (handles sub-albums) ----------
   const handleImageClick = useCallback(
     (arr: AlbumItem[], idx: number, key?: string) => {
@@ -594,22 +483,9 @@ const renderMedia = useCallback(
     // -------------------------
     // 🖼️ Image
     // -------------------------
-    const transformStyle: React.CSSProperties | undefined =
-      fullscreen && isZoomed
-        ? {
-            transform: `scale(2) translate(${dragPos.x}px, ${dragPos.y}px)`,
-            transformOrigin: `${zoomOrigin.x}% ${zoomOrigin.y}%`,
-            transition: isDragging ? "none" : "transform 0.2s ease-out",
-          }
-        : { transform: "scale(1)", transition: "transform 0.3s ease" };
+    const transformStyle: React.CSSProperties = { transform: "scale(1)" };
 
-    const cursorClass = fullscreen
-      ? isZoomed
-        ? isDragging
-          ? "cursor-grabbing"
-          : "cursor-grab"
-        : "cursor-zoom-in"
-      : "cursor-pointer";
+    const cursorClass = "cursor-pointer";
 
     return (
       <motion.img
@@ -625,30 +501,14 @@ const renderMedia = useCallback(
             : "w-full h-full object-cover aspect-[4/5]"
         } ${cursorClass}`}
         style={transformStyle}
-        onClick={fullscreen ? onToggleZoom : undefined}
-        onMouseDown={fullscreen ? onMouseDown : undefined}
-        onMouseMove={fullscreen ? onMouseMove : undefined}
-        onMouseUp={fullscreen ? onMouseUp : undefined}
-        onMouseLeave={fullscreen ? onMouseUp : undefined}
-        onTouchStart={fullscreen ? onTouchStart : undefined}
-        onTouchMove={fullscreen ? onTouchMove : undefined}
-        onTouchEnd={fullscreen ? onTouchEnd : undefined}
+        // No zoom handler implemented
+        
       />
     );
   },
   [
     albumTitle,
-    isZoomed,
-    isDragging,
-    dragPos,
-    zoomOrigin,
-    onToggleZoom,
-    onMouseDown,
-    onMouseMove,
-    onMouseUp,
-    onTouchStart,
-    onTouchMove,
-    onTouchEnd,
+    
   ]
 );
   // ---------- Grid rendering ----------
