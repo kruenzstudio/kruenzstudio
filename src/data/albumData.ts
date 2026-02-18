@@ -395,11 +395,12 @@ import cf35 from "../CreativeFantasy/cf35.jpg";
 import cf36 from "../CreativeFantasy/cf36.jpg";
 import cf37 from "../CreativeFantasy/cf37.jpg";
 import cf38 from "../CreativeFantasy/cf38.jpg";
-import cf39 from "../CreativeFantasy/cf37.jpg";
+import cf39 from "../CreativeFantasy/cf39.jpg";
 import cf40 from "../CreativeFantasy/cf40.jpg";
 import cf41 from "../CreativeFantasy/cf41.jpg";
 import cf42 from "../CreativeFantasy/cf42.jpg";
 import cf43 from "../CreativeFantasy/cf43.jpg";
+import cf44 from "../CreativeFantasy/cf44.jpg";
 
 
 // Prewedding & maternity imports
@@ -510,6 +511,12 @@ import pt12 from "../Pets/pt12.jpg";
 import pt13 from "../Pets/pt13.jpg";
 import pt14 from "../Pets/pt14.jpg";
 import pt15 from "../Pets/pt15.jpg";
+import pt16 from "../Pets/pt16.jpg";
+import pt17 from "../Pets/pt17.jpg";
+import pt18 from "../Pets/pt18.jpg";
+import pt19 from "../Pets/pt19.jpg";
+import pt20 from "../Pets/pt20.jpg";
+import pt21 from "../Pets/pt21.jpg";
 
 
 // 3D Studio imports
@@ -843,7 +850,6 @@ export const albumData: AlbumData = {
         f0a,
         f0b,
         f0c,
-        f0c,
         f0d,
         f1,
         f2,
@@ -1025,7 +1031,8 @@ export const albumData: AlbumData = {
       cf40,
       cf41,
       cf42,
-      cf43
+      cf43,
+      cf44
     ],
     "Prewedding Shoot": [
       pm0,
@@ -1108,6 +1115,12 @@ export const albumData: AlbumData = {
       pt13,
       pt14,
       pt15,
+      pt16,
+      pt17,
+      pt18,
+      pt19,
+      pt20,
+      pt21,
     ],
     "Reel Shoot": [
       "https://youtu.be/5sPNB1B0-IM",
