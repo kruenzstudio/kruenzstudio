@@ -11,6 +11,7 @@ import About from "./components/About";
 import ServicesCard from "./components/ServiceCard";
 import Terms from "./components/Terms";
 import ScrollToTop from "./components/ScrollToTop";
+import { AdminProvider } from "./context/AdminContext";
 
 export type ServiceCategory = "Photo Studio" | "3D Studio";
 
@@ -63,17 +64,19 @@ const Home: React.FC = () => {
 
 // ✅ Main App with Routes
 const App: React.FC = () => (
-  <Router>
-    <ScrollToTop /> {/* ✅ Auto scrolls to top on route change */}
-    <Header /> {/* ✅ Show header on all pages */}
-    <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/about" element={<About />} />
-      <Route path="/servicescard" element={<ServicesCard />} />
-      <Route path="/terms" element={<Terms />} /> {/* ✅ Terms page route */}
-    </Routes>
-    <Footer /> {/* ✅ Show footer on all pages */}
-  </Router>
+  <AdminProvider>
+    <Router>
+      <ScrollToTop /> {/* ✅ Auto scrolls to top on route change */}
+      <Header /> {/* ✅ Show header on all pages */}
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/servicescard" element={<ServicesCard />} />
+        <Route path="/terms" element={<Terms />} /> {/* ✅ Terms page route */}
+      </Routes>
+      <Footer /> {/* ✅ Show footer on all pages */}
+    </Router>
+  </AdminProvider>
 );
 
 export default App;

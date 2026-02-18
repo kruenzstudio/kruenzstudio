@@ -60,30 +60,30 @@ const Services: React.FC<ServicesProps> = ({
       {/* Enhanced radial background for large screens */}
       <div className="inset-0 bg-[radial-gradient(circle_at_center,rgba(8,8,8,1)_0%,rgba(15,15,15,0.95)_40%,rgba(25,25,25,0.8)_75%,rgba(45,45,45,0.6)_100%)]" />
 
-      <div className="relative max-w-[2200px] mx-auto px-10 pt-16 pb-24 2xl:px-24">
+      <div className="relative max-w-[2200px] mx-auto px-5 sm:px-10 pt-16 pb-24 2xl:px-24">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className="text-center mb-14 font-playfair"
+          className="text-center mb-10 sm:mb-14 font-playfair"
         >
           <h2 className="text-4xl md:text-5xl mb-6 text-[clamp(2rem,4vw,3.5rem)] tracking-tight bg-gradient-to-r from-white via-white to-white bg-clip-text font-glida">
             Our Portfolio
           </h2>
           <p
-          className="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-200 
+            className="text-lg md:text-xl lg:text-2xl text-gray-200 
              max-w-md sm:max-w-2xl md:max-w-4xl lg:max-w-5xl 3xl:max-w-6xl 
-             mx-auto leading-relaxed font-glida text-center px-4 sm:px-6"
+             mx-auto leading-relaxed font-glida text-center px-0 sm:px-6"
           >
-          A curated collection of my photography and 3D work, illustrating my
-          ability to combine creativity with technical expertise.
-        </p>
+            A curated collection of my photography and 3D work, illustrating my
+            ability to combine creativity with technical expertise.
+          </p>
         </motion.div>
 
         {/* Category Switch */}
         <motion.div
-          className="flex flex-wrap justify-center gap-8 mb-16 relative z-10"
+          className="flex flex-wrap justify-center gap-4 sm:gap-8 mb-12 sm:mb-16 relative z-10"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.3 }}
@@ -92,18 +92,18 @@ const Services: React.FC<ServicesProps> = ({
             {
               key: "Photo Studio",
               label: "Photo Studio",
-              icon: <Aperture className="w-5 h-5" />,
+              icon: <Aperture className="w-4 h-4 sm:w-5 sm:h-5" />,
             },
             {
               key: "3D Studio",
               label: "3D Studio",
-              icon: <Box className="w-5 h-5" />,
+              icon: <Box className="w-4 h-4 sm:w-5 sm:h-5" />,
             },
           ].map((cat) => (
             <button
               key={cat.key}
               onClick={() => setActiveCategory(cat.key as ServiceCategory)}
-              className={`relative px-10 py-3.5 rounded-full font-glida flex items-center gap-2 transition-all duration-300 backdrop-blur-md border/10
+              className={`relative px-4 sm:px-10 py-2 sm:py-3.5 rounded-full font-glida flex items-center gap-2 transition-all duration-300 backdrop-blur-md border/10
                 ${
                   activeCategory === cat.key
                     ? "bg-gradient-to-r from-white/20 to-black-500 text-[#dfce82] shadow-lg shadow-black/30"
@@ -122,7 +122,8 @@ const Services: React.FC<ServicesProps> = ({
         </motion.div>
 
         {/* Service Cards Grid */}
-        <div className="grid 
+        <div
+          className="grid 
          grid-cols-1 
          sm:grid-cols-2 
          md:grid-cols-2 
@@ -130,7 +131,8 @@ const Services: React.FC<ServicesProps> = ({
          xl:grid-cols-4 
          2xl:grid-cols-4 
          3xl:grid-cols-4 
-         gap-10 xl:gap-14 2xl:gap-16 font-glida">
+         gap-10 xl:gap-14 2xl:gap-16 font-glida"
+        >
           <AnimatePresence>
             {currentServices?.map((service, index) => (
               <motion.div
@@ -157,7 +159,7 @@ const Services: React.FC<ServicesProps> = ({
                   <img
                     src={service?.img}
                     alt={service?.title}
-                    className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-400 ease-out will-change-transform"
+                    className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-400 ease-out will-change-transform z-0"
                     loading="lazy"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-gray70 via-gray/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />

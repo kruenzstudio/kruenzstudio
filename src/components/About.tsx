@@ -81,7 +81,7 @@ const About: React.FC = () => {
             <motion.img
               src={logo}
               alt="Kruenz Studio Logo"
-              className="h-12 xl:h-15 3xl:h-24 mx-auto drop-shadow-[0_0_25px_rgba(212,175,55,0.6)]"
+              className="h-12 xl:h-16 mx-auto drop-shadow-[0_0_25px_rgba(212,175,55,0.6)]"
               initial={{ scale: 0.9, opacity: 0 }}
               whileInView={{ scale: 1, opacity: 1 }}
               viewport={{ once: true }}
@@ -104,7 +104,7 @@ const About: React.FC = () => {
             title="Karan Parekh"
             subtitle="Photographer · 3D Artist"
             description="Welcome to Kruenz Studio — where artistry meets precision. I specialize in capturing timeless photographs and creating cutting-edge 3D visuals. Every project is crafted to tell a story, blending creativity with technical expertise."
-            img= {ab1}
+            img={ab1}
             glow="from-[#0a0a0a]/40 to-[#f6e27a]/40"
           />
 
@@ -183,11 +183,11 @@ const Section: React.FC<SectionProps> = ({
 
       {/* Text Content */}
       <motion.div
-        className="max-w-3xl 2xl:max-w-4xl text-justify lg:text-left space-y-6 flex-1"
+        className="max-w-3xl 2xl:max-w-4xl text-center lg:text-left space-y-6 flex-1"
         custom={1}
         variants={fadeUp}
       >
-        <h2 className="text-2xl sm:text-4xl xl:text-4xl 2xl:text-4xl font-glida bg-gradient-to-r from-[#D4AF37] to-[#f6e27a] bg-clip-text text-transparent leading-tight tracking-tight">
+        <h2 className="text-2xl sm:text-4xl xl:text-4xl 2xl:text-4xl font-glida bg-gradient-to-r from-[#D4AF37] to-[#f6e27a] bg-clip-text text-transparent leading-tight tracking-tight text-center lg:text-start">
           {title}
         </h2>
         {subtitle && (
@@ -198,7 +198,7 @@ const Section: React.FC<SectionProps> = ({
           </div>
         )}
 
-        <p className="text-gray-300 text-md sm:text-xl xl:text-2xl leading-relaxed font-glida tracking-tight">
+        <p className="text-gray-300 text-[18px] sm:text-xl xl:text-2xl leading-relaxed tracking-wider font-[300] text-center lg:text-start">
           {description}
         </p>
       </motion.div>

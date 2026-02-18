@@ -3,12 +3,18 @@
 // =========================
 
 // Portrait imports
+import on0 from "../Portrait/on0.jpg";
+import on1 from "../Portrait/on1.jpg";
+import on2 from "../Portrait/on2.jpg";
+import on3 from "../Portrait/on3.jpg";
+import on4 from "../Portrait/on4.jpg";
+import on5 from "../Portrait/on5.jpg";
+import on6 from "../Portrait/on6.jpg";
 import op0 from "../Portrait/op0.jpg";
 import op1 from "../Portrait/op1.jpg";
 import op2 from "../Portrait/op2.jpg";
 import op3 from "../Portrait/op3.jpg";
-import op4 from "../Portrait/op4.jpg";
-import op5 from "../Portrait/op5.jpg";
+import op00005 from "../Portrait/op00005.jpg";
 import op6 from "../Portrait/op6.jpg";
 import op7 from "../Portrait/op7.jpg";
 import op8 from "../Portrait/op8.jpg";
@@ -21,8 +27,6 @@ import op14 from "../Portrait/op14.jpg";
 import op15 from "../Portrait/op15.jpg";
 import op16 from "../Portrait/op16.jpg";
 import op17 from "../Portrait/op17.jpg";
-
-
 import p1 from "../Portrait/p1.jpg";
 import p2 from "../Portrait/p2.jpg";
 import p3 from "../Portrait/p3.jpg";
@@ -90,9 +94,35 @@ import p62 from "../Portrait/p62.jpg";
 import p63 from "../Portrait/p63.jpg";
 import p64 from "../Portrait/p64.jpg";
 import p65 from "../Portrait/p65.jpg";
+import p66 from "../Portrait/p66.jpg";
+import p67 from "../Portrait/p67.jpg";
+import p68 from "../Portrait/p68.jpg";
+import p69 from "../Portrait/p69.jpg";
+import p70 from "../Portrait/p70.jpg";
+import p71 from "../Portrait/p71.jpg";
+import npt1 from "../Portrait/npt1.jpg";
+import npt2 from "../Portrait/npt2.jpg";
+import npt3 from "../Portrait/npt3.jpg";
+import npt4 from "../Portrait/npt4.jpg";
+import npt5 from "../Portrait/npt5.jpg";
+import npt6 from "../Portrait/npt6.jpg";
+import npt7 from "../Portrait/npt7.jpg";
+import npt8 from "../Portrait/npt8.jpg";
+import npt9 from "../Portrait/npt9.jpg";
+import npt10 from "../Portrait/npt10.jpg";
+import npt11 from "../Portrait/npt11.jpg";
+import npt12 from "../Portrait/npt12.jpg";
+import npt13 from "../Portrait/npt13.jpg";
+import npt14 from "../Portrait/npt14.jpg";
+
 
 // Event Shoot imports
 // Flag imports
+import f0 from "../Event/Flag/f0.jpg";
+import f0a from "../Event/Flag/f0a.jpg";
+import f0b from "../Event/Flag/f0b.jpg";
+import f0c from "../Event/Flag/f0c.jpg";
+import f0d from "../Event/Flag/f0d.jpg";
 import f1 from "../Event/Flag/f1.jpg";
 import f2 from "../Event/Flag/f2.jpg";
 import f3 from "../Event/Flag/f3.jpg";
@@ -130,6 +160,15 @@ import w7 from "../Event/Wedding/w7.jpg";
 import w8 from "../Event/Wedding/w8.jpg";
 import w9 from "../Event/Wedding/w9.jpg";
 import w10 from "../Event/Wedding/w10.jpg";
+import w010 from "../Event/Wedding/w010.jpg";
+import w0010 from "../Event/Wedding/w0010.jpg";
+import w00010 from "../Event/Wedding/w00010.jpg";
+import w000010 from "../Event/Wedding/w000010.jpg";
+import w0000010 from "../Event/Wedding/w0000010.jpg";
+import w0000010a from "../Event/Wedding/w0000010a.jpg";
+import w0000010b from "../Event/Wedding/w0000010b.jpg";
+import w0000010c from "../Event/Wedding/w0000010c.jpg";
+import w0000010d from "../Event/Wedding/w0000010d.jpg";
 import w11 from "../Event/Wedding/w11.jpg";
 import w12 from "../Event/Wedding/w12.jpg";
 import w13 from "../Event/Wedding/w13.jpg";
@@ -147,6 +186,13 @@ import w24 from "../Event/Wedding/w24.jpg";
 import w25 from "../Event/Wedding/w25.jpg";
 import w26 from "../Event/Wedding/w26.jpg";
 import w27 from "../Event/Wedding/w27.jpg";
+import w28 from "../Event/Wedding/w28.jpg";
+import w29 from "../Event/Wedding/w29.jpg";
+import w30 from "../Event/Wedding/w30.jpg";
+import w31 from "../Event/Wedding/w31.jpg";
+import w32 from "../Event/Wedding/w32.jpg";
+import w33 from "../Event/Wedding/w33.jpg";
+import w34 from "../Event/Wedding/w34.jpg";
 
 // Yagan imports
 import y1 from "../Event/Yagan/y1.jpg";
@@ -232,7 +278,12 @@ import h7 from "../Festival/Holi/h7.jpg";
 import h8 from "../Festival/Holi/h8.jpg";
 import h9 from "../Festival/Holi/h9.jpg";
 
-// Krishna imports
+// Krishna imports'
+import js0 from "../Festival/Krishna/js0.jpg";
+import js0a from "../Festival/Krishna/js0a.jpg";
+import js0b from "../Festival/Krishna/js0b.jpg";
+import js0c from "../Festival/Krishna/js0c.jpg";
+import js0d from "../Festival/Krishna/js0d.jpg";
 import js1 from "../Festival/Krishna/js1.jpg";
 import js2 from "../Festival/Krishna/js2.jpg";
 import js3 from "../Festival/Krishna/js3.jpg";
@@ -255,16 +306,22 @@ import k3 from "../Kids/k3.jpg";
 import k4 from "../Kids/k4.jpg";
 import k5 from "../Kids/k5.jpg";
 import k04 from "../Kids/k04.jpg";
+import k004 from "../Kids/k004.jpg";
+import k0004 from "../Kids/k0004.jpg";
 import k6 from "../Kids/k6.jpg";
 import k7 from "../Kids/k7.jpg";
 import k9 from "../Kids/k9.jpg";
 import k10 from "../Kids/k10.jpg";
+import k010 from "../Kids/k010.jpg";
+import k0010 from "../Kids/k0010.jpg";
+import k00010 from "../Kids/k00010.jpg";
+import k000010 from "../Kids/k000010.jpg";
+import k0000010 from "../Kids/k0000010.jpg";
 import k11 from "../Kids/k11.jpg";
 import k011 from "../Kids/k011.jpg";
 import k0011 from "../Kids/k0011.jpg";
 import k00011 from "../Kids/k00011.jpg";
 import k12 from "../Kids/k12.jpg";
-import k13 from "../Kids/k13.jpg";
 import k14 from "../Kids/k14.jpg";
 import k15 from "../Kids/k15.jpg";
 import k015 from "../Kids/k015.jpg";
@@ -291,7 +348,8 @@ import k28 from "../Kids/k28.jpg";
 import k29 from "../Kids/k29.jpg";
 import k30 from "../Kids/k30.jpg";
 import k31 from "../Kids/k31.jpg";
-import k32 from "../Kids/k32.jpg";  
+import k32 from "../Kids/k32.jpg"; 
+
 // Creative & Fantasy imports
 import cf1 from "../CreativeFantasy/cf1.jpg";
 import cf2 from "../CreativeFantasy/cf2.jpg";
@@ -303,6 +361,10 @@ import cf7 from "../CreativeFantasy/cf7.jpg";
 import cf8 from "../CreativeFantasy/cf8.jpg";
 import cf9 from "../CreativeFantasy/cf9.jpg";
 import cf10 from "../CreativeFantasy/cf10.jpg";
+import cf010 from "../CreativeFantasy/cf010.jpg";
+import cf010a from "../CreativeFantasy/cf010a.jpg";
+import cf010b from "../CreativeFantasy/cf010b.jpg";
+
 import cf11 from "../CreativeFantasy/cf11.jpg";
 import cf12 from "../CreativeFantasy/cf12.jpg";
 import cf13 from "../CreativeFantasy/cf13.jpg";
@@ -332,9 +394,26 @@ import cf34 from "../CreativeFantasy/cf34.jpg";
 import cf35 from "../CreativeFantasy/cf35.jpg";
 import cf36 from "../CreativeFantasy/cf36.jpg";
 import cf37 from "../CreativeFantasy/cf37.jpg";
+import cf38 from "../CreativeFantasy/cf38.jpg";
+import cf39 from "../CreativeFantasy/cf37.jpg";
+import cf40 from "../CreativeFantasy/cf40.jpg";
+import cf41 from "../CreativeFantasy/cf41.jpg";
+import cf42 from "../CreativeFantasy/cf42.jpg";
+import cf43 from "../CreativeFantasy/cf43.jpg";
+
 
 // Prewedding & maternity imports
-import pm from "../PreweddingMaternity/pm.jpg";
+import pm0 from "../PreweddingMaternity/pm0.jpg";
+import pm0a from "../PreweddingMaternity/pm0a.jpg";
+import pm0b from "../PreweddingMaternity/pm0b.jpg";
+import pm0c from "../PreweddingMaternity/pm0c.jpg";
+import pm0d from "../PreweddingMaternity/pm0d.jpg";
+import pm0e from "../PreweddingMaternity/pm0e.jpg";
+import pm0f from "../PreweddingMaternity/pm0f.jpg";
+import pm0g from "../PreweddingMaternity/pm0g.jpg";
+import pm0h from "../PreweddingMaternity/pm0h.jpg";
+import pm0i from "../PreweddingMaternity/pm0i.jpg";
+import pm1 from "../PreweddingMaternity/pm1.jpg";
 import pm4 from "../PreweddingMaternity/pm4.jpg";
 import pm6 from "../PreweddingMaternity/pm6.jpg";
 import pm7 from "../PreweddingMaternity/pm7.jpg";
@@ -597,12 +676,18 @@ export type AlbumData = {
 export const albumData: AlbumData = {
   "Photo Studio": {
     "Portrait shoot": [
+      on0,
+      on1,
+      on2,
+      on3,
+      on4,
+      on5,
+      on6,   
       op0,
       op1,
       op2,
       op3,
-      op4,
-      op5,
+      op00005,
       op6,
       op7,
       op8,
@@ -610,6 +695,20 @@ export const albumData: AlbumData = {
       op10,
       op11,
       op12,
+      npt1,
+      npt2,
+      npt3,
+      npt4,
+      npt5,
+      npt6,
+      npt7,
+      npt8,
+      npt9,
+      npt10,
+      npt11,
+      npt12,
+      npt13,
+      npt14,
       op13,
       op14,
       op15,
@@ -683,7 +782,12 @@ export const albumData: AlbumData = {
       p63,
       p64,
       p65,
-
+      p66,
+      p67,
+      p68,
+      p69,
+      p70,
+      p71,
     ],
     "Event shoot": {
       Wedding: [
@@ -698,6 +802,15 @@ export const albumData: AlbumData = {
         w8,
         w9,
         w10,
+        w010,
+        w0010,
+        w00010,
+        w000010,
+        w0000010,
+        w0000010a,
+        w0000010b,
+        w0000010c,
+        w0000010d,
         w11,
         w12,
         w13,
@@ -715,8 +828,23 @@ export const albumData: AlbumData = {
         w25,
         w26,
         w27,
+        w28,
+        w29,
+        w30,
+        w31,
+        w32,
+        w33,
+        w34,
+
+
       ],
       Flag: [
+        f0,
+        f0a,
+        f0b,
+        f0c,
+        f0c,
+        f0d,
         f1,
         f2,
         f3,
@@ -792,7 +920,8 @@ export const albumData: AlbumData = {
         g38,
       ],
       Holi: [h0, h1, h2, h3, h4, h5, h6, h7, h8, h9],
-      Janmashtami: [js1, js2, js3, js4, js5, js6,ks1, ks2, ks3, ks4, ks5, ks6, ks7, ks8],
+      Janmashtami: [
+        js0, js0a,js0b,js0c, js0d, js1, js2, js3, js4, js5, js6,ks1, ks2, ks3, ks4, ks5, ks6, ks7, ks8],
     },
     "Kids photography": [
      k1,
@@ -800,17 +929,24 @@ export const albumData: AlbumData = {
       k3,
       k4,
       k04,
+      k004,
+      k0004,
       k5,
       k6,
       k7,
       k9,
       k10,
+      k010,
+      k0010,
+      k00010,
+      k000010,
+      k0000010,
+      // k00011,
       k11,
       k011,
       k0011,
       k00011,
       k12,
-      k13,
       k14,
       k15,
       k015,
@@ -852,6 +988,9 @@ export const albumData: AlbumData = {
       cf8,
       cf9,
       cf10,
+      cf010,
+      cf010a,
+      cf010b,
       cf11,
       cf12,
       cf13,
@@ -881,9 +1020,25 @@ export const albumData: AlbumData = {
       cf35,
       cf36,
       cf37,
+      cf38,
+      cf39,
+      cf40,
+      cf41,
+      cf42,
+      cf43
     ],
     "Prewedding Shoot": [
-      pm,
+      pm0,
+      pm0a,
+      pm0b,
+      pm0c,
+      pm0d,
+      pm0e,
+      pm0f,
+      pm0g,
+      pm0h,
+      pm0i,
+      pm1,
       pm4,
       pm6,
       pm7,
